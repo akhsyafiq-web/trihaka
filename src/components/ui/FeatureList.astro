@@ -1,0 +1,23 @@
+---
+/**
+ * Daftar fitur tanpa kartu: ikon kecil berwarna brand, lalu judul tebal dan penjelas abu-abu.
+ * Bawaan tiga kolom, menjadi satu kolom di seluler.
+ */
+import Icon from './Icon.astro';
+
+export interface FeatureItem { icon?: string; title: string; text: string }
+interface Props {
+  items: readonly FeatureItem[];
+  columns?: 2 | 3 | 4;
+  class?: string;
+}
+const { items, columns = 3, class: className } = Astro.props;
+---
+<ul class:list={['th-fl', className]} style={`--cols: ${columns}`}>
+  {items.map((it) => (
+    <li class="th-fl-item">
+      {it.icon && <Icon name={it.icon} size={20} />}
+      <p class="th-fl-text"><b>{it.title}.</b> {it.text}</p>
+    </li>
+  ))}
+</ul>

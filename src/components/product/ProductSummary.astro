@@ -1,0 +1,48 @@
+---
+/**
+ * Halaman ringkasan produk (Willa, Navapos) dengan susunan v2: hero (Headline display, lalu Showcase),
+ * tiga manfaat (FeatureList), tautan ke situs produk dengan UTM (F5), lalu penutup "Hubungi Kami".
+ */
+import Headline from '../ui/Headline.astro';
+import Button from '../ui/Button.astro';
+import FeatureList from '../ui/FeatureList.astro';
+import Showcase from '../blocks/Showcase.astro';
+import CtaBlock from '../blocks/CtaBlock.astro';
+import { withUtm } from '../../data/site';
+import type { SummaryProduct } from '../../data/produk';
+
+interface Props { page: SummaryProduct }
+const { page } = Astro.props;
+const host = new URL(page.site.url).host;
+const contactHref = `/kontak?produk=${page.id}`;
+---
+<section class="hero" aria-labelledby="produk-h1">
+  <div class="container-page flex flex-col gap-8">
+    <Headline id="produk-h1" size="display" tag={`Produk · ${page.name}`} lead={page.h1} body={page.lead}>
+      <Fragment slot="actions">
+        <Button href={contactHref} variant="primary" size="lg" arrow>Hubungi Kami</Button>
+        <Button href={withUtm(page.site.url, `${page.id}_hero`)} variant="secondary" size="lg" external
+          data-track="outbound_click" data-track-location="hero">{page.site.label}</Button>
+      </Fragment>
+    </Headline>
+    <Showcase eager views={[{ value: page.id, label: page.name, title: page.name, slot: page.shot }]} />
+  </div>
+</section>
+
+<section class="section" aria-labelledby="manfaat-title">
+  <div class="container-page flex flex-col gap-7">
+    <Headline id="manfaat-title" lead={page.benefits.title} />
+    <FeatureList class="reveal" items={page.benefits.items.map((it) => ({ icon: it.icon, title: it.title, text: it.desc }))} />
+    <p class="small text-ink-muted">
+      Informasi lengkap, fitur, dan harga {page.name} tersedia di
+      <a href={withUtm(page.site.url, `${page.id}_cta`)} target="_blank" rel="noopener" class="text-ink underline underline-offset-2"
+        data-track="outbound_click" data-track-location="body">{host}<span class="sr-only-focusable"> (membuka tab baru)</span></a>.
+    </p>
+  </div>
+</section>
+
+<CtaBlock
+  title={`Pelajari ${page.name} lebih lengkap.`}
+  sub={`Kunjungi situs ${page.name} untuk melihat seluruh fitur, atau hubungi kami lewat WhatsApp bila Anda ingin berdiskusi lebih dulu.`}
+  href={contactHref}
+/>

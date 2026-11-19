@@ -1,0 +1,47 @@
+---
+/**
+ * Grid sel yang berbagi garis tepi untuk ekosistem produk, tanpa kartu dan bayangan.
+ * Tiap sel: ikon 20px, nama, satu kalimat fungsi, dan segmen pengguna (mono) di kaki sel.
+ * Sel bertaut menampilkan panah di pojok kanan atas dan berlatar canvas saat hover.
+ */
+import Icon from './Icon.astro';
+
+export interface ProductGridItem {
+  /** Anchor opsional, misalnya #website. */
+  id?: string;
+  name: string;
+  icon?: string;
+  description?: string;
+  /** Daftar fitur opsional, ditampilkan kecil di bawah deskripsi. */
+  features?: readonly string[];
+  audience?: string;
+  href?: string;
+}
+interface Props {
+  items: ProductGridItem[];
+  columns?: number;
+  class?: string;
+}
+const { items, columns = 4, class: className } = Astro.props;
+---
+<ul class:list={['th-pg list-none m-0 p-0', className]} style={`--cols: ${columns}`}>
+  {items.map((it) => {
+    const Cell = it.href ? 'a' : 'div';
+    return (
+      <li class="contents">
+        <Cell id={it.id} class:list={['th-pg-cell', it.id && 'scroll-mt-9']} href={it.href}>
+          {it.icon && <Icon name={it.icon} size={20} />}
+          {it.href && <Icon name="arrow-up-right" size={16} class="th-pg-go" />}
+          <span class="th-pg-name">{it.name}</span>
+          {it.description && <span class="th-pg-desc">{it.description}</span>}
+          {it.features && (
+            <ul class="th-pg-list">
+              {it.features.map((f) => <li>{f}</li>)}
+            </ul>
+          )}
+          {it.audience && <span class="th-pg-for">{it.audience}</span>}
+        </Cell>
+      </li>
+    );
+  })}
+</ul>

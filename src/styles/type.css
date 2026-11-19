@@ -1,0 +1,24 @@
+/*
+ * Tipografi responsif v2. Tidak berlapis agar bisa menimpa kelas tipe di tokens.css (juga tidak berlapis).
+ * Ukuran desktop dari tokens.css: display 56/60, title 40/46, title-s 28/34, lead 18/28, body 15/24.
+ */
+@media (max-width: 767px) {
+  .display { font-size: 40px; line-height: 44px; }
+  .title { font-size: 30px; line-height: 36px; }
+  .title-s { font-size: 24px; line-height: 30px; }
+  .lead { font-size: 16px; line-height: 24px; }
+  .th-hl-title { font-size: 30px; line-height: 36px; }
+  .th-hl-title.th-hl-display { font-size: 40px; line-height: 44px; }
+  .th-hl-body { font-size: 16px; line-height: 24px; }
+  .th-quote blockquote { font-size: 24px; line-height: 32px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .display { font-size: 48px; line-height: 52px; }
+  .title { font-size: 36px; line-height: 42px; }
+  .th-hl-title { font-size: 36px; line-height: 42px; }
+  .th-hl-title.th-hl-display { font-size: 48px; line-height: 52px; }
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+.tabular { font-variant-numeric: tabular-nums; }

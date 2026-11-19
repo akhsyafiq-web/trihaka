@@ -1,0 +1,153 @@
+---
+/**
+ * Layanan pengembangan dengan susunan v2: hero, lima layanan dalam grid bergaris
+ * (ditambah satu sel ajakan), proses kerja, teknologi, lalu penutup "Hubungi Kami".
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Headline from '../components/ui/Headline.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+import ProductGrid from '../components/ui/ProductGrid.astro';
+import CtaBlock from '../components/blocks/CtaBlock.astro';
+
+const projectHref = '/kontak?keperluan=proyek';
+const waMessage = 'Halo Trihaka, saya ingin mendiskusikan proyek pengembangan.';
+
+const services = [
+  {
+    id: 'website',
+    icon: 'code',
+    name: 'Website',
+    desc: 'Situs perusahaan dan landing page yang cepat, mudah ditemukan di mesin pencari, dan mudah dikelola tim Anda.',
+    items: ['Situs profil perusahaan', 'Landing page produk atau kampanye', 'Situs multi-bahasa'],
+  },
+  {
+    id: 'cms',
+    icon: 'layout-template',
+    name: 'CMS',
+    desc: 'Sistem pengelolaan konten yang disesuaikan dengan alur kerja tim, sehingga konten bisa diperbarui tanpa bantuan developer.',
+    items: ['Pengelolaan artikel dan halaman', 'Peran dan hak akses editor', 'Alur persetujuan konten'],
+  },
+  {
+    id: 'admin',
+    icon: 'layout-dashboard',
+    name: 'Admin tool',
+    desc: 'Dasbor internal untuk mengelola data dan proses operasional yang belum tertangani sistem yang ada.',
+    items: ['Dasbor data operasional', 'Formulir dan alur kerja internal', 'Laporan yang bisa diunduh'],
+  },
+  {
+    id: 'iot',
+    icon: 'cpu',
+    name: 'IoT',
+    desc: 'Integrasi perangkat dan sensor dengan sistem yang Anda pakai, agar data dari lapangan bisa dipantau dari satu tempat.',
+    items: ['Integrasi perangkat dan sensor', 'Pemantauan data perangkat', 'Notifikasi berbasis kondisi'],
+  },
+  {
+    id: 'uiux',
+    icon: 'pen-tool',
+    name: 'UI/UX',
+    desc: 'Riset dan desain antarmuka agar produk digital Anda mudah dipahami dan dipakai.',
+    items: ['Riset pengguna', 'Wireframe dan prototipe', 'Design system'],
+  },
+];
+
+const process = [
+  { name: 'Brief', desc: 'Kami mendengarkan tujuan, kebutuhan, dan batasan proyek Anda.' },
+  { name: 'Rancang', desc: 'Kami menyusun alur, desain, dan rencana kerja untuk disetujui bersama.' },
+  { name: 'Bangun', desc: 'Kami membangun sistem secara bertahap dan menunjukkan kemajuannya secara berkala.' },
+  { name: 'Uji', desc: 'Kami menguji sistem bersama tim Anda sebelum dipakai sepenuhnya.' },
+  { name: 'Dampingi', desc: 'Kami mendampingi tim Anda setelah sistem berjalan.' },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<BaseLayout
+  title="Layanan pengembangan"
+  description="Trihaka membangun website, CMS, admin tool, solusi IoT, dan desain UI/UX sesuai kebutuhan usaha Anda, dengan proses Brief, Rancang, Bangun, Uji, dan Dampingi."
+  whatsappMessage={waMessage}
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="layanan-h1">
+    <div class="container-page">
+      <Headline
+        id="layanan-h1"
+        size="display"
+        tag="Layanan"
+        lead="Layanan pengembangan"
+        body="Ceritakan kebutuhan Anda, lalu kami cocokkan dengan solusi yang tepat: produk yang sudah ada, sistem yang dibangun khusus, atau gabungan keduanya."
+      >
+        <Fragment slot="actions">
+          <Button href={projectHref} variant="primary" size="lg" arrow>Hubungi Kami</Button>
+          <Button href="#proses" variant="secondary" size="lg">Lihat Proses Kerja</Button>
+        </Fragment>
+      </Headline>
+    </div>
+  </section>
+
+  <!-- Lima layanan -->
+  <section class="section" aria-labelledby="daftar-title">
+    <div class="container-page flex flex-col gap-7">
+      <Headline id="daftar-title" lead="Lima layanan untuk kebutuhan digital usaha Anda." />
+      <ProductGrid
+        class="reveal"
+        columns={3}
+        items={[
+          ...services.map((s) => ({ id: s.id, name: s.name, icon: s.icon, description: s.desc, features: s.items })),
+          {
+            name: 'Belum yakin layanan mana yang Anda butuhkan?',
+            icon: 'message-circle',
+            description: 'Ceritakan masalah yang ingin diselesaikan. Kami akan membantu memetakan solusinya.',
+            audience: 'Ceritakan kebutuhan Anda',
+            href: projectHref,
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- Proses kerja -->
+  <section id="proses" class="section scroll-mt-9" aria-labelledby="proses-title">
+    <div class="container-page flex flex-col gap-7">
+      <Headline
+        id="proses-title"
+        lead="Lima tahap, dari brief hingga pendampingan."
+        rest="Anda terlibat di setiap tahap, sehingga hasil akhirnya sesuai dengan cara kerja tim Anda."
+      />
+      <ol class="cols sm:grid-cols-2 lg:grid-cols-5">
+        {process.map((p, i) => (
+          <li class="reveal">
+            <span class="step-num" aria-hidden="true">[{pad(i + 1)}]</span>
+            <h3 class="item-title">{p.name}</h3>
+            <p class="item-text">{p.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Teknologi -->
+  <section class="section" aria-labelledby="teknologi-title">
+    <div class="container-page grid gap-7 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <Headline
+          id="teknologi-title"
+          lead="Teknologi yang kami gunakan."
+          rest="Kami memilih teknologi berdasarkan kebutuhan proyek dan kemudahan pemeliharaannya setelah rilis."
+        />
+      </div>
+      <div class="lg:col-span-6">
+        <ul class="flex flex-wrap gap-2 list-none m-0 p-0">
+          {Array.from({ length: 8 }).map(() => (
+            <li><Tag tone="neutral">[TEKNOLOGI]</Tag></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock
+    title="Punya proyek yang ingin diwujudkan."
+    sub="Ceritakan tujuan dan kebutuhan Anda. Tim kami akan menghubungi Anda untuk membahas langkah berikutnya."
+    href={projectHref}
+  />
+</BaseLayout>

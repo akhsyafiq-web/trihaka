@@ -1,0 +1,58 @@
+---
+/**
+ * Tombol atau tautan bergaya tombol.
+ * - primary: gelap, satu per tampilan, labelnya "Hubungi Kami".
+ * - secondary: putih bergaris, di sebelah primary.
+ * - soft: satu-satunya tombol ungu, hanya untuk "Jadwalkan Demo". Jangan dipakai bersama primary dalam satu kelompok.
+ * - ghost dan link: navigasi ringan dan tautan teks dengan panah.
+ */
+import Icon from './Icon.astro';
+
+type Variant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'link';
+interface Props {
+  href?: string;
+  variant?: Variant;
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  arrow?: boolean;
+  icon?: string;
+  external?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  arrow = false,
+  icon,
+  external = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = ['th-btn', `th-btn-${variant}`, size !== 'md' && `th-btn-${size}`, className];
+const iconSize = 16;
+---
+{href ? (
+  <a
+    href={href}
+    class:list={classes}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener' : undefined}
+    {...rest}
+  >
+    {icon && <Icon name={icon} size={iconSize} />}
+    <slot />
+    {arrow && <span class="th-arrow"><Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={iconSize} /></span>}
+    {external && <span class="sr-only-focusable">(membuka tab baru)</span>}
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    {icon && <Icon name={icon} size={iconSize} />}
+    <slot />
+    {arrow && <span class="th-arrow"><Icon name="arrow-right" size={iconSize} /></span>}
+  </button>
+)}

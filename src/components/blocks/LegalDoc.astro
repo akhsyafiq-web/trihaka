@@ -1,0 +1,49 @@
+---
+/**
+ * Kerangka dokumen legal: judul, status draf, daftar isi di kiri (desktop), lalu bagian bernomor.
+ * Isi bagian berupa paragraf atau daftar. Teks dalam kurung siku menunggu tinjauan hukum.
+ */
+import Headline from '../ui/Headline.astro';
+import Tag from '../ui/Tag.astro';
+
+export interface LegalSection { id: string; title: string; body: readonly (string | readonly string[])[] }
+interface Props {
+  title: string;
+  intro: string;
+  updated: string;
+  sections: readonly LegalSection[];
+}
+const { title, intro, updated, sections } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="hero" aria-labelledby="legal-h1">
+  <div class="container-page flex flex-col gap-5">
+    <Headline id="legal-h1" size="display" lead={title} body={intro} />
+    <div class="flex flex-wrap items-center gap-3">
+      <Tag tone="warning">Draf</Tag>
+      <p class="small text-ink-muted">Menunggu tinjauan hukum. Terakhir diperbarui: <span class="mono">{updated}</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="Isi dokumen">
+  <div class="container-page grid gap-8 lg:grid-cols-12">
+    <nav class="lg:col-span-4" aria-label="Daftar isi">
+      <ol class="toc lg:sticky lg:top-9">
+        {sections.map((s, i) => (
+          <li><a href={`#${s.id}`}><span class="step-num">[{pad(i + 1)}]</span>{s.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="lg:col-span-8 legal">
+      {sections.map((s, i) => (
+        <section id={s.id} class="scroll-mt-9" aria-labelledby={`${s.id}-title`}>
+          <h2 id={`${s.id}-title`}><span class="step-num">[{pad(i + 1)}]</span>{s.title}</h2>
+          {s.body.map((b) =>
+            typeof b === 'string' ? <p>{b}</p> : <ul>{b.map((li) => <li>{li}</li>)}</ul>,
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</section>

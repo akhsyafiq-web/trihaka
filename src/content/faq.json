@@ -1,0 +1,139 @@
+[
+  {
+    "id": "produk",
+    "order": 1,
+    "page": [
+      "beranda"
+    ],
+    "q": "Apa saja produk Trihaka?",
+    "a": "Kami memiliki empat produk: Willa untuk hotel, Navapos untuk kasir F&B dan ritel, IPTV untuk hotel dan rumah sakit, serta HRIS untuk pengelolaan karyawan. Selain itu, kami juga membangun sistem khusus sesuai kebutuhan Anda."
+  },
+  {
+    "id": "bertahap",
+    "order": 2,
+    "page": [
+      "beranda"
+    ],
+    "q": "Apakah saya harus memakai semua produk sekaligus?",
+    "a": "Tidak. Anda dapat memulai dari produk yang paling dibutuhkan, lalu menambahkan produk lain saat bisnis Anda berkembang."
+  },
+  {
+    "id": "demo",
+    "order": 3,
+    "page": [
+      "beranda"
+    ],
+    "q": "Bagaimana cara melihat demo produk?",
+    "a": "Hubungi kami lewat formulir kontak atau WhatsApp dan sebutkan produk yang Anda minati. Tim kami akan menjadwalkan demo bersama Anda."
+  },
+  {
+    "id": "kustom",
+    "order": 4,
+    "page": [
+      "beranda"
+    ],
+    "q": "Apakah Trihaka menerima proyek pengembangan khusus?",
+    "a": "Ya. Kami membangun website, CMS, admin tool, solusi IoT, serta desain UI/UX. Ceritakan kebutuhan Anda, lalu kami susun rancangan dan langkah kerjanya bersama."
+  },
+  {
+    "id": "lokasi",
+    "order": 5,
+    "page": [
+      "beranda"
+    ],
+    "q": "Di mana lokasi Trihaka?",
+    "a": "Kantor kami berada di Yogyakarta, dengan klien di Yogyakarta dan Jambi. Bila usaha Anda berada di kota lain, hubungi kami untuk membicarakan kebutuhannya."
+  },
+  {
+    "id": "keamanan",
+    "order": 6,
+    "page": [
+      "beranda"
+    ],
+    "q": "Bagaimana Trihaka menjaga keamanan data?",
+    "a": "[JAWABAN MENUNGGU KONFIRMASI: praktik keamanan data dan status pendaftaran PSE Kominfo.]"
+  },
+  {
+    "id": "dukungan",
+    "order": 7,
+    "page": [
+      "beranda"
+    ],
+    "q": "Bagaimana dukungan setelah sistem berjalan?",
+    "a": "Kami mendampingi tim Anda setelah sistem berjalan. [DETAIL KANAL DAN JAM DUKUNGAN MENUNGGU KONFIRMASI]"
+  },
+  {
+    "id": "hris-modul",
+    "order": 11,
+    "page": [
+      "hris"
+    ],
+    "q": "Modul apa saja yang ada di HRIS?",
+    "a": "HRIS memuat modul absensi, cuti, jadwal shift, payroll, data karyawan, dan laporan."
+  },
+  {
+    "id": "hris-terpisah",
+    "order": 12,
+    "page": [
+      "hris",
+      "iptv"
+    ],
+    "q": "Apakah produk ini bisa dipakai tanpa produk Trihaka lain?",
+    "a": "Ya. Anda dapat memulai dari satu produk, lalu menambahkan produk lain saat bisnis Anda berkembang."
+  },
+  {
+    "id": "hris-penyiapan",
+    "order": 13,
+    "page": [
+      "hris"
+    ],
+    "q": "Berapa lama proses penyiapan HRIS?",
+    "a": "[DURASI PENYIAPAN MENUNGGU KONFIRMASI]"
+  },
+  {
+    "id": "hris-keamanan",
+    "order": 14,
+    "page": [
+      "hris"
+    ],
+    "q": "Bagaimana data karyawan diamankan?",
+    "a": "[JAWABAN MENUNGGU KONFIRMASI: hak akses, penyimpanan data, dan status PSE Kominfo.]"
+  },
+  {
+    "id": "iptv-lokasi",
+    "order": 21,
+    "page": [
+      "iptv"
+    ],
+    "q": "Di mana IPTV bisa dipakai?",
+    "a": "IPTV dapat dipakai di kamar hotel, ruang rawat rumah sakit, dan area tunggu."
+  },
+  {
+    "id": "iptv-perangkat",
+    "order": 22,
+    "page": [
+      "iptv"
+    ],
+    "q": "Apakah saya perlu mengganti televisi yang ada?",
+    "a": "[KEBUTUHAN PERANGKAT MENUNGGU KONFIRMASI]"
+  },
+  {
+    "id": "iptv-konten",
+    "order": 23,
+    "page": [
+      "iptv"
+    ],
+    "q": "Bagaimana cara memperbarui konten di layar?",
+    "a": "[CARA PENGELOLAAN KONTEN MENUNGGU KONFIRMASI]"
+  },
+  {
+    "id": "demo-produk",
+    "order": 30,
+    "page": [
+      "hris",
+      "iptv"
+    ],
+    "q": "Bagaimana cara melihat demo?",
+    "a": "Pilih Jadwalkan Demo atau hubungi kami lewat WhatsApp. Tim kami akan mengatur waktu demo bersama Anda."
+  }
+]

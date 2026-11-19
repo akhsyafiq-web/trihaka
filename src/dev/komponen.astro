@@ -1,0 +1,85 @@
+---
+/** Pratinjau komponen. Hanya tersedia saat `npm run dev` (lihat astro.config.mjs). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Tag from '../components/ui/Tag.astro';
+import ProductGrid from '../components/ui/ProductGrid.astro';
+import Icon from '../components/ui/Icon.astro';
+import IconTile from '../components/ui/IconTile.astro';
+import Headline from '../components/ui/Headline.astro';
+import Stat from '../components/ui/Stat.astro';
+import TextField from '../components/ui/TextField.astro';
+
+const icons = Object.keys(import.meta.glob('/design-system/icons/*.svg')).map((p) => p.split('/').pop()!.replace('.svg', ''));
+---
+<BaseLayout title="Pratinjau komponen" noindex>
+  <div class="container-page section flex flex-col gap-8">
+    <Headline tag="Dev" lead="Pratinjau komponen." body="Halaman ini tidak ikut dibuild untuk produksi." />
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">Button</h2>
+      <div class="flex flex-wrap gap-3 items-center">
+        <Button>Hubungi Kami</Button>
+        <Button variant="secondary">Lihat Produk</Button>
+        <Button variant="soft">Jadwalkan Demo</Button>
+        <Button variant="ghost">Masuk</Button>
+        <Button variant="link" href="#" arrow>Pelajari</Button>
+        <Button size="sm" variant="secondary">Kecil</Button>
+        <Button size="lg" arrow>Besar</Button>
+        <Button disabled>Nonaktif</Button>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">Tag</h2>
+      <div class="flex flex-wrap gap-2">
+        <Tag>Produk</Tag><Tag tone="neutral">Netral</Tag><Tag tone="success">Aktif</Tag><Tag tone="warning" icon="clock">Tertunda</Tag>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">Headline</h2>
+      <Headline lead="Satu ekosistem." rest="Reservasi, kasir, hiburan kamar, hingga absensi saling terhubung." />
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">ProductGrid</h2>
+      <ProductGrid items={[
+        { name: 'Willa', icon: 'hotel', description: 'Contoh deskripsi satu kalimat.', audience: 'Hotel', href: '#' },
+        { name: 'Navapos', icon: 'store', description: 'Contoh deskripsi satu kalimat.', audience: 'F&B dan ritel', href: '#' },
+        { name: 'IPTV', icon: 'tv', description: 'Contoh deskripsi satu kalimat.', audience: 'Hotel dan rumah sakit', href: '#' },
+        { name: 'HRIS', icon: 'users', description: 'Contoh deskripsi satu kalimat.', audience: 'Hospitality', href: '#' },
+      ]} />
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">Stat</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <Stat value="2020" label="Tahun berdiri" /><Stat value="[ANGKA]" label="Label contoh" />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">TextField</h2>
+      <div class="grid md:grid-cols-2 gap-5 max-w-text">
+        <TextField id="n" label="Nama" required autocomplete="name" />
+        <TextField id="e" label="Email" type="email" required error="Masukkan alamat email yang valid." />
+        <TextField id="j" label="Jenis usaha" as="select" options={[{ value: 'hotel', label: 'Hotel' }]} />
+        <TextField id="p" label="Pesan" as="textarea" hint="Ceritakan kebutuhan Anda secara singkat." />
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="title-s">Ikon ({icons.length})</h2>
+      <div class="flex gap-3"><IconTile name="hotel" /><IconTile name="handshake" /></div>
+      <ul class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 gap-2 list-none m-0 p-0">
+        {icons.map((n) => (
+          <li class="flex flex-col items-center gap-2 p-3 rounded-md border border-line-subtle">
+            <Icon name={n} size={24} />
+            <span class="micro text-ink-muted text-center break-all">{n}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

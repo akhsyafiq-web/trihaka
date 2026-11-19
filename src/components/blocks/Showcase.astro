@@ -1,0 +1,68 @@
+---
+/**
+ * Panel kanvas beradius 24px yang membingkai tangkapan layar produk asli,
+ * dengan Segmented (maksimal empat tampilan) dan caption satu kalimat.
+ * Selama gambar belum ada, slot menampilkan nama placeholder dari docs/TODO-konten.md.
+ * Tidak menggambar UI tiruan dari div.
+ */
+export interface ShowcaseView {
+  value: string;
+  label: string;
+  title: string;
+  /** Caption satu kalimat. Kosongkan bila sama dengan teks hero. */
+  caption?: string;
+  /** Nama placeholder, misalnya "Willa PMS" menjadi [TANGKAPAN LAYAR WILLA PMS]. */
+  slot: string;
+  src?: string;
+  alt?: string;
+}
+interface Props {
+  views: readonly ShowcaseView[];
+  ratio?: string;
+  label?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { views, ratio = '16 / 9', label = 'Pilih tampilan', eager = false, class: className } = Astro.props;
+const multi = views.length > 1;
+---
+<figure class:list={['th-show m-0', className]} data-showcase>
+  <div class="th-show-panel">
+    {views.map((v, i) => (
+      <div class="th-show-shot" style={`--ratio: ${ratio}`} data-view={v.value} hidden={i !== 0}>
+        {v.src ? (
+          <img src={v.src} alt={v.alt ?? ''} loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        ) : (
+          <span class="th-slot" role="img" aria-label={`Tempat tangkapan layar ${v.slot}`}>[TANGKAPAN LAYAR {v.slot.toUpperCase()}]</span>
+        )}
+      </div>
+    ))}
+    {multi && (
+      <div class="th-seg" role="group" aria-label={label}>
+        {views.map((v, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-view={v.value}>{v.label}</button>
+        ))}
+      </div>
+    )}
+  </div>
+  {views.filter((v) => v.caption).map((v, i) => (
+    <figcaption class="th-show-cap" data-view={v.value} hidden={i !== 0} aria-live={multi ? 'polite' : undefined}>
+      <b>{v.title}.</b> {v.caption}
+    </figcaption>
+  ))}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('.th-seg button');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.view;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        root.querySelectorAll<HTMLElement>('.th-show-shot, .th-show-cap').forEach((el) => {
+          el.hidden = el.dataset.view !== value;
+        });
+      }),
+    );
+  });
+</script>

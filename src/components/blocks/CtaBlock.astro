@@ -1,0 +1,28 @@
+---
+/**
+ * CTA penutup tepat sebelum footer: Headline rata tengah dengan satu tombol "Hubungi Kami".
+ * `href` boleh membawa parameter prefill formulir, misalnya /kontak?produk=hris.
+ */
+import Headline from '../ui/Headline.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  title?: string;
+  sub?: string;
+  href?: string;
+}
+const {
+  title = 'Ceritakan kebutuhan bisnis Anda.',
+  sub = 'Tim kami akan mempelajari kebutuhan Anda dan menyarankan kombinasi produk atau layanan yang paling sesuai.',
+  href = '/kontak',
+} = Astro.props;
+---
+<section class="section" aria-labelledby="cta-penutup">
+  <div class="container-page">
+    <Headline id="cta-penutup" align="center" lead={title} body={sub}>
+      <Fragment slot="actions">
+        <Button href={href} variant="primary" size="lg" arrow>Hubungi Kami</Button>
+      </Fragment>
+    </Headline>
+  </div>
+</section>

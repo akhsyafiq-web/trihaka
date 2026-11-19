@@ -1,0 +1,13 @@
+---
+/** Strip logo klien. Slot kosong ditampilkan sebagai placeholder sampai logo dan izinnya dikonfirmasi. */
+interface Logo { name: string; src?: string }
+interface Props { logos: readonly Logo[] }
+const { logos } = Astro.props;
+---
+<ul class="logo-strip list-none m-0 p-0">
+  {logos.map((l) => (
+    <li class="logo-slot">
+      {l.src ? <img src={l.src} alt={l.name} class="max-h-7 w-auto" loading="lazy" decoding="async" /> : <span>{l.name}</span>}
+    </li>
+  ))}
+</ul>

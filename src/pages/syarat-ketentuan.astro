@@ -1,0 +1,71 @@
+---
+/** Syarat dan Ketentuan penggunaan situs. Draf; wajib ditinjau tim hukum sebelum rilis. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalDoc from '../components/blocks/LegalDoc.astro';
+import { SITE } from '../data/site';
+
+const sections = [
+  {
+    id: 'penerimaan',
+    title: 'Penerimaan ketentuan',
+    body: [`Dengan mengakses ${SITE.url.replace('https://', '')}, Anda menyetujui syarat dan ketentuan ini. Bila tidak setuju, mohon untuk tidak menggunakan situs ini.`],
+  },
+  {
+    id: 'penggunaan',
+    title: 'Penggunaan situs',
+    body: [
+      'Situs ini menyajikan informasi tentang Trihaka, produk, dan layanan kami. Anda setuju untuk tidak:',
+      ['Menggunakan situs untuk tujuan yang melanggar hukum.', 'Mengirim data palsu atau milik orang lain melalui formulir.', 'Mengganggu keamanan atau ketersediaan situs.'],
+    ],
+  },
+  {
+    id: 'informasi',
+    title: 'Informasi produk',
+    body: [
+      'Informasi di situs ini bersifat umum. Fitur, harga, dan ketentuan layanan yang berlaku adalah yang tercantum dalam penawaran atau perjanjian resmi dengan kami, atau di situs masing-masing produk.',
+    ],
+  },
+  {
+    id: 'hki',
+    title: 'Hak kekayaan intelektual',
+    body: [`Konten, desain, dan merek di situs ini dimiliki atau dilisensikan oleh ${SITE.legalName}. [KEPEMILIKAN MEREK WILLA, NAVAPOS, IPTV, DAN HRIS MENUNGGU KONFIRMASI]`],
+  },
+  {
+    id: 'tautan',
+    title: 'Tautan ke situs lain',
+    body: ['Situs ini memuat tautan ke situs lain, termasuk situs produk dan WhatsApp. Kami tidak bertanggung jawab atas isi dan kebijakan situs tersebut.'],
+  },
+  {
+    id: 'tanggung-jawab',
+    title: 'Batasan tanggung jawab',
+    body: ['[KETENTUAN BATASAN TANGGUNG JAWAB MENUNGGU TINJAUAN HUKUM]'],
+  },
+  {
+    id: 'hukum',
+    title: 'Hukum yang berlaku',
+    body: ['[HUKUM YANG BERLAKU DAN PENYELESAIAN SENGKETA MENUNGGU TINJAUAN HUKUM]'],
+  },
+  {
+    id: 'perubahan',
+    title: 'Perubahan ketentuan',
+    body: ['Kami dapat memperbarui ketentuan ini. Versi terbaru selalu tersedia di halaman ini beserta tanggal pembaruannya.'],
+  },
+  {
+    id: 'kontak',
+    title: 'Hubungi kami',
+    body: [`Pertanyaan tentang ketentuan ini dapat dikirim ke ${SITE.email || '[EMAIL MENUNGGU KONFIRMASI]'}.`],
+  },
+];
+---
+<BaseLayout
+  title="Syarat dan Ketentuan"
+  description={`Syarat dan Ketentuan penggunaan situs ${SITE.legalName} (trihaka.id).`}
+  whatsappMessage="Halo Trihaka, saya punya pertanyaan tentang Syarat dan Ketentuan."
+>
+  <LegalDoc
+    title="Syarat dan Ketentuan"
+    intro="Ketentuan yang berlaku saat Anda menggunakan situs ini."
+    updated="[TANGGAL BERLAKU]"
+    sections={sections}
+  />
+</BaseLayout>

@@ -1,0 +1,6 @@
+[
+  { "id": "berdiri", "order": 1, "value": "2020", "label": "Tahun Trihaka berdiri di Yogyakarta", "confirmed": true },
+  { "id": "properti", "order": 2, "value": "[ANGKA]", "label": "Properti yang memakai Willa", "confirmed": false },
+  { "id": "outlet", "order": 3, "value": "[ANGKA]", "label": "Outlet yang memakai Navapos", "confirmed": false },
+  { "id": "proyek", "order": 4, "value": "[ANGKA]", "label": "Proyek pengembangan khusus", "confirmed": false }
+]

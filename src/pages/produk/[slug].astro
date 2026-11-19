@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductFull from '../../components/product/ProductFull.astro';
+import ProductSummary from '../../components/product/ProductSummary.astro';
+import { PRODUCT_PAGES, type ProductPage } from '../../data/produk';
+
+export function getStaticPaths() {
+  return Object.values(PRODUCT_PAGES).map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+interface Props { page: ProductPage }
+const { page } = Astro.props;
+---
+<BaseLayout title={page.metaTitle} description={page.metaDescription} whatsappMessage={page.whatsappMessage}>
+  {page.kind === 'full' ? <ProductFull page={page} /> : <ProductSummary page={page} />}
+</BaseLayout>

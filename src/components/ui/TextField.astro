@@ -1,0 +1,52 @@
+---
+/**
+ * Kolom formulir berlabel: input, select, atau textarea.
+ * Label selalu terlihat. Galat ditampilkan di bawah kolom dan dihubungkan lewat aria-describedby.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  label: string;
+  as?: 'input' | 'select' | 'textarea';
+  type?: 'text' | 'email' | 'tel' | 'url' | 'number';
+  name?: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  options?: readonly { value: string; label: string }[];
+  class?: string;
+}
+const {
+  id, label, as = 'input', type = 'text', name = id, required = false,
+  hint, error, placeholder, autocomplete, options = [], class: className,
+} = Astro.props;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+---
+<div class:list={['th-field', className]}>
+  <label class="th-label" for={id}>
+    {label}{required && <span class="th-req" aria-hidden="true">*</span>}
+  </label>
+  {as === 'textarea' ? (
+    <textarea id={id} name={name} class="th-input" required={required} placeholder={placeholder}
+      aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined} />
+  ) : as === 'select' ? (
+    <div class="th-select-wrap">
+      <select id={id} name={name} class="th-input" required={required}
+        aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined}>
+        <option value="">Pilih salah satu</option>
+        {options.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+      <span class="th-chev"><Icon name="chevron-down" size={16} /></span>
+    </div>
+  ) : (
+    <input id={id} name={name} type={type} class="th-input" required={required} placeholder={placeholder}
+      autocomplete={autocomplete} aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined} />
+  )}
+  {hint && <p id={hintId} class="th-hint">{hint}</p>}
+  <p id={errorId} class="th-error" hidden={!error}>{error}</p>
+</div>

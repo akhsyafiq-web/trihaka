@@ -1,0 +1,12 @@
+---
+/** Angka kunci di atas garis tipis. Hanya untuk angka yang sudah dikonfirmasi. */
+interface Props {
+  value: string;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+<div class="th-stat">
+  <span class="th-stat-value">{value}</span>
+  <span class="th-stat-label">{label}</span>
+</div>

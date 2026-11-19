@@ -1,0 +1,14 @@
+[
+  {
+    "id": "sorotan-1",
+    "industry": "Hotel",
+    "client": "[NAMA KLIEN]",
+    "metric": "[METRIK HASIL]",
+    "title": "[JUDUL STUDI KASUS MENUNGGU KONFIRMASI]",
+    "summary": "[RINGKASAN KONTEKS, SOLUSI, DAN HASIL MENUNGGU DATA DARI TIM]",
+    "quote": "[KUTIPAN KLIEN MENUNGGU IZIN]",
+    "quoteBy": "[NAMA DAN JABATAN]",
+    "products": ["willa", "iptv"],
+    "featured": true
+  }
+]

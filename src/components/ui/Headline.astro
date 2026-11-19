@@ -1,0 +1,30 @@
+---
+/**
+ * Judul section dua nada: `lead` berwarna ink, `rest` berwarna ink-quiet dalam judul yang sama.
+ * `size="display"` hanya untuk H1 hero (otomatis h1). Section lain memakai ukuran bawaan (h2).
+ * `body` untuk paragraf terpisah, maksimal 20 kata. Rata tengah hanya untuk hero dan CTA penutup.
+ */
+import Tag from './Tag.astro';
+
+interface Props {
+  lead: string;
+  rest?: string;
+  tag?: string;
+  body?: string;
+  size?: 'section' | 'display';
+  align?: 'start' | 'center';
+  as?: 'h1' | 'h2' | 'h3';
+  id?: string;
+  class?: string;
+}
+const { lead, rest, tag, body, size = 'section', align = 'start', as, id, class: className } = Astro.props;
+const Heading = as ?? (size === 'display' ? 'h1' : 'h2');
+---
+<header class:list={['th-hl', align === 'center' && 'th-hl-center', className]}>
+  {tag && <Tag>{tag}</Tag>}
+  <Heading id={id} class:list={['th-hl-title', size === 'display' && 'th-hl-display']}>
+    {lead}{rest && <> <span class="th-hl-rest">{rest}</span></>}
+  </Heading>
+  {body && <p class="th-hl-body">{body}</p>}
+  {Astro.slots.has('actions') && <div class="th-hl-actions"><slot name="actions" /></div>}
+</header>

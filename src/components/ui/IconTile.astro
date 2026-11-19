@@ -1,0 +1,17 @@
+---
+/**
+ * Ikon 18px di tile 32px berlatar brand-soft.
+ * Hanya untuk item mega-menu dan blok empat kata. Jangan dipakai di FeatureList atau ProductGrid.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  label?: string;
+  class?: string;
+}
+const { name, label, class: className } = Astro.props;
+---
+<span class:list={['th-icon-tile', className]}>
+  <Icon name={name} size={18} label={label} />
+</span>

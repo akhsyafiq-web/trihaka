@@ -1,0 +1,19 @@
+---
+/**
+ * Tag: label kecil di atas judul section, tanda ungu yang paling sering muncul.
+ * Pakai paling banyak di satu dari tiga section. `neutral` untuk label tanpa penekanan,
+ * `success` dan `warning` hanya untuk status. Ikon opsional, 14px.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  tone?: 'brand' | 'neutral' | 'success' | 'warning';
+  icon?: string;
+  class?: string;
+}
+const { tone = 'brand', icon, class: className } = Astro.props;
+---
+<span class:list={['th-tag', tone !== 'brand' && `th-tag-${tone}`, className]}>
+  {icon && <Icon name={icon} size={14} />}
+  <slot />
+</span>

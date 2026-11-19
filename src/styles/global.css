@@ -1,0 +1,85 @@
+/*
+ * Stylesheet global Trihaka.
+ * Sumber nilai: design-system/tokens.css. Jangan menulis hex di sini atau di komponen.
+ */
+@import "tailwindcss";
+@import "../../design-system/tokens.css";
+@import "./type.css";
+@import "./components.css" layer(components);
+@import "./site.css" layer(components);
+
+/*
+ * Pemetaan token v2 ke Tailwind.
+ * Palet, radius, bayangan, dan spasi bawaan Tailwind dihapus agar hanya token yang bisa dipakai.
+ * Contoh: bg-canvas, text-ink-quiet, border-line, rounded-xl, shadow-shot, p-5 (= --space-5, 24px).
+ * Ungu (brand) hanya untuk enam tempat di design-system/README.md. Warna sub brand hanya untuk logo dan ilustrasi produk.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-quiet: var(--ink-quiet);
+  --color-line-subtle: var(--line-subtle);
+  --color-line: var(--line);
+  --color-line-control: var(--line-control);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-willa: var(--willa);
+  --color-navapos: var(--navapos);
+  --color-iptv: var(--iptv);
+  --color-hris: var(--hris);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Spasi mengikuti skala token v2: 1=4, 2=8, 3=12, 4=16, 5=24, 6=32, 7=48, 8=64, 9=96, 10=128 (px). */
+  --spacing-*: initial;
+  --spacing-px: 1px;
+  --spacing-0: 0px;
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+
+  /* Radius: sm 6, md 8 (kolom formulir), lg 10 (tombol), xl 16 (kartu), 2xl 24 (panel), full. */
+  --radius-*: initial;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  --shadow-*: initial;
+  --shadow-xs: var(--shadow-xs);
+  --shadow-card: var(--shadow-card);
+  --shadow-shot: var(--shadow-shot);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Kolom konten 1200px di antara dua rel. */
+  --container-text: 720px;
+  --container-sub: 560px;
+  --container-page: 1200px;
+}

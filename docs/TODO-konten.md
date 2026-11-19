@@ -1,0 +1,126 @@
+# TODO konten
+
+Daftar placeholder di situs yang menunggu data atau konfirmasi tim Trihaka. Cari teks dalam kurung siku (misalnya `[LOGO KLIEN]`) atau komentar `PLACEHOLDER` di kode.
+
+## Identitas dan kontak
+
+| Item | Lokasi | Status |
+| --- | --- | --- |
+| Logo resmi Trihaka (SVG, versi ikon dan wordmark) | `src/components/layout/Navbar.astro`, `Footer.astro`, `public/favicon.svg` | Sementara memakai kotak ungu |
+| Nomor WhatsApp bisnis | `src/data/site.ts` (`whatsappNumber`) | Kosong. Tombol WhatsApp membuka pemilih kontak |
+| Email kontak | `src/data/site.ts` (`email`) | Kosong |
+| Alamat kantor Yogyakarta | `src/data/site.ts` (`address`) | Placeholder |
+| Gambar Open Graph final | `public/og/default.png` | Versi sementara dengan logo pengganti |
+
+## Beranda
+
+| Section | Item | Lokasi | Status |
+| --- | --- | --- | --- |
+| 1. Hero | Tangkapan layar Willa PMS, Navapos, IPTV, HRIS (Showcase empat tampilan) | `src/content/products.json` (`shot`) | Slot `[TANGKAPAN LAYAR WILLA PMS]` dan seterusnya |
+| 2. Strip logo | 6 sampai 12 logo klien beserta izin penggunaannya | `src/content/clients.json` | 6 slot `[LOGO KLIEN]` |
+| 2. Strip logo | Kalimat "Dipakai oleh properti dan usaha di Yogyakarta dan Jambi." | `src/pages/index.astro` | Dari PRD, perlu dicek ulang |
+| 3. Ekosistem | Deskripsi, kemampuan, dan segmen tiap produk | `src/content/products.json` | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk |
+| 4. Fitur per produk | Kalimat bab dan dua modul per produk (ProductTour) | `src/pages/index.astro` (`tour`) | Dari PRODUCTTOUR-SPEC. Perlu dikonfirmasi tim produk. Gambar lihat "Ditambahkan selama build" |
+| 5. Solusi | Kombinasi produk per industri | `src/pages/index.astro` (`solutions`) | Perlu dikonfirmasi. Belum ditautkan karena halaman Solusi masuk Fase 2 |
+| 6. Layanan | Deskripsi lima layanan | `src/pages/index.astro` (`services`) | Perlu dikonfirmasi |
+| 7. Mengapa Trihaka | Kalimat penjelas empat kata | `src/pages/index.astro` (`values`) | Perlu diselaraskan dengan Brand Foundation |
+| 8. Angka | Jumlah properti Willa, outlet Navapos, proyek kustom | `src/content/stats.json` | `[ANGKA]`. Hanya "2020" yang sudah pasti |
+| 8. Studi kasus | Nama klien, metrik, judul, ringkasan, kutipan, nama dan jabatan | `src/content/cases.json` | Seluruhnya placeholder |
+| 9. FAQ | Jawaban keamanan data dan status PSE | `src/content/faq.json` (`keamanan`) | Placeholder |
+| 9. FAQ | Kanal dan jam dukungan | `src/content/faq.json` (`dukungan`) | Placeholder |
+| 9. FAQ | Jawaban "memakai produk secara bertahap" | `src/content/faq.json` (`bertahap`) | Perlu dikonfirmasi |
+
+## Halaman produk
+
+Isi halaman ada di `src/data/produk.ts`. FAQ per produk ada di `src/content/faq.json` (kolom `page`).
+
+| Halaman | Item | Status |
+| --- | --- | --- |
+| Semua | Tangkapan layar Willa PMS, Navapos, IPTV, HRIS | Slot `[TANGKAPAN LAYAR ...]` di Showcase hero |
+| HRIS, IPTV | Tiga langkah penerapan (Pelajari kebutuhan, Siapkan sistem, Latih dan dampingi) | Perlu dikonfirmasi |
+| HRIS, IPTV | Modul, masalah yang diselesaikan, dan segmen pengguna | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk |
+| HRIS | Alur integrasi dengan Willa dan Navapos | Placeholder |
+| HRIS | Blok keamanan: hak akses, praktik keamanan data, status PSE dan UU PDP | Placeholder |
+| HRIS | Testimoni pengguna beserta izin | Placeholder |
+| HRIS | FAQ: durasi penyiapan, keamanan data karyawan | Placeholder |
+| IPTV | Detail panel pengelolaan konten | Placeholder |
+| IPTV | Alur integrasi dengan Willa | Placeholder |
+| IPTV | Testimoni pengguna beserta izin | Placeholder |
+| IPTV | FAQ: kebutuhan perangkat, cara memperbarui konten | Placeholder |
+| Willa, Navapos | Tiga manfaat utama | Perlu dikonfirmasi |
+| Willa, Navapos | Alamat situs produk (willahotels.com, navapos.com) | Dari PRD. Tautan memakai parameter UTM |
+
+## Layanan (`src/pages/layanan.astro`)
+
+| Item | Status |
+| --- | --- |
+| Deskripsi lima layanan dan contoh pekerjaan di tiap kartu | Disusun dari PRD. Perlu dikonfirmasi, terutama "Situs multi-bahasa" dan "Notifikasi berbasis kondisi" |
+| Penjelasan lima tahap proses (Brief, Rancang, Bangun, Uji, Dampingi) | Nama tahap dari PRD. Penjelasannya perlu dikonfirmasi |
+| Daftar teknologi yang digunakan | 8 slot `[TEKNOLOGI]` |
+
+## Tentang Kami (`src/pages/tentang.astro`)
+
+| Item | Status |
+| --- | --- |
+| Brand statement lengkap dari Brand Foundation | Placeholder |
+| Kalimat penjelas empat kata | Sama dengan Beranda. Perlu diselaraskan dengan Brand Foundation |
+| Cerita [01]: kisah awal pendirian 2020 | Tahun pasti, ceritanya placeholder |
+| Cerita [02]: produk pertama dan tahunnya | Placeholder |
+| Cerita [03]: tahun ekosistem terbentuk | Placeholder |
+| Empat sifat kepribadian brand beserta penjelasannya | Placeholder |
+| Tim inti: nama, jabatan, dan foto (4 orang) | Placeholder |
+| Angka kunci | Memakai `src/content/stats.json` yang sama dengan Beranda |
+| Alamat kantor | Memakai `SITE.address` |
+
+## Analitik (`src/components/layout/Analytics.astro`)
+
+| Item | Lokasi | Status |
+| --- | --- | --- |
+| ID pengukuran GA4 | `.env` (`PUBLIC_GA4_ID`), contoh di `.env.example` | Kosong. Tanpa ID, analitik dan banner cookie tidak aktif |
+| Verifikasi Google Search Console | Belum | Perlu akses domain trihaka.id |
+
+## Kontak (`src/pages/kontak.astro`)
+
+| Item | Lokasi | Status |
+| --- | --- | --- |
+| Endpoint penerima formulir (kirim ke email tim dan simpan ke CMS atau spreadsheet, F1) | `.env` (`PUBLIC_FORM_ENDPOINT`), contoh di `.env.example` | Kosong. Pengiriman disimulasikan dan hanya dicatat di konsol |
+| Rentang skala usaha (jumlah kamar atau outlet) | `src/pages/kontak.astro` (`skala`) | `[RENTANG SKALA 1]` sampai `[RENTANG SKALA 3]` |
+| Kutipan klien di kolom kiri | `src/pages/kontak.astro` | `[KUTIPAN KLIEN MENUNGGU IZIN]` |
+| URL sematan Google Maps | `src/data/site.ts` (`mapEmbedUrl`) | Kosong. Panel menampilkan `[PETA LOKASI KANTOR]` |
+| Proteksi spam tambahan selain honeypot (misalnya Turnstile) | `src/pages/kontak.astro` | Belum. Bergantung pada layanan endpoint |
+
+## Halaman legal (`src/pages/kebijakan-privasi.astro`, `src/pages/syarat-ketentuan.astro`)
+
+Kedua halaman masih draf yang disusun dari cara kerja situs saat ini, ditandai "Draf" di halaman, dan wajib ditinjau tim hukum sebelum rilis.
+
+| Item | Status |
+| --- | --- |
+| Tanggal berlaku | `[TANGGAL BERLAKU]` |
+| Alat analitik dan cookie | Sudah ditulis sesuai implementasi GA4 dengan persetujuan. Perlu ditinjau tim hukum |
+| Dasar pemrosesan selain persetujuan | Placeholder |
+| Lokasi penyimpanan dan masa simpan data | Placeholder |
+| Daftar penyedia layanan pemroses data | Placeholder |
+| Jangka waktu menanggapi permintaan hak subjek data | Placeholder |
+| Kepemilikan merek Willa, Navapos, IPTV, dan HRIS | Placeholder |
+| Batasan tanggung jawab, hukum yang berlaku, dan penyelesaian sengketa | Placeholder |
+
+## Ditambahkan selama build
+
+### Beranda, section 4 (ProductTour, `src/pages/index.astro` `tour`)
+
+Gambar besar rasio 16:10, gambar modul rasio 4:3. Isi `src` dan `alt` di data `tour` bila gambar sudah ada.
+
+| Placeholder | Isi yang dibutuhkan | Status |
+| --- | --- | --- |
+| `[TANGKAPAN LAYAR WILLA PMS]` | Layar utama Willa PMS: status kamar, reservasi, tagihan | Sudah tercatat di Hero, dipakai ulang |
+| `[TANGKAPAN LAYAR BOOKING ENGINE]` | Halaman pemesanan Booking Engine Willa | Placeholder |
+| `[TANGKAPAN LAYAR CMS]` | Panel landing page dan CMS Willa | Placeholder |
+| `[TANGKAPAN LAYAR NAVAPOS]` | Layar kasir Navapos | Placeholder |
+| `[TANGKAPAN LAYAR NAVAPOS F&B]` | Navapos untuk F&B: pesanan dapur dan kasir | Placeholder |
+| `[TANGKAPAN LAYAR NAVAPOS RITEL]` | Navapos untuk ritel: transaksi dan stok | Placeholder |
+| `[FOTO TAMPILAN IPTV]` | Foto tampilan IPTV di layar | Placeholder |
+| `[FOTO IPTV HOTEL]` | Foto IPTV di kamar hotel | Placeholder |
+| `[FOTO IPTV RUMAH SAKIT]` | Foto IPTV di ruang rawat rumah sakit | Placeholder |
+| `[TANGKAPAN LAYAR HRIS]` | Layar utama HRIS | Placeholder |
+| `[TANGKAPAN LAYAR ABSENSI]` | Absensi HRIS di ponsel | Placeholder |
+| `[TANGKAPAN LAYAR CUTI]` | Pengajuan cuti dan izin HRIS | Placeholder |

@@ -1,0 +1,108 @@
+---
+/**
+ * Layout dasar setiap halaman: SEO (title, description, canonical, Open Graph),
+ * schema Organization, skip link, header, footer, dan tombol WhatsApp.
+ */
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppButton from '../components/layout/WhatsAppButton.astro';
+import Analytics from '../components/layout/Analytics.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  /** Judul halaman tanpa nama situs. Kosongkan untuk Beranda. */
+  title?: string;
+  description?: string;
+  /** Path gambar Open Graph di /public. */
+  ogImage?: string;
+  /** Pesan pembuka WhatsApp sesuai halaman asal (F2). */
+  whatsappMessage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.defaultDescription,
+  ogImage = '/og/default.png',
+  whatsappMessage = 'Halo Trihaka, saya ingin berdiskusi tentang kebutuhan bisnis saya.',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: teknologi hospitality yang terintegrasi`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? SITE.url).toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.legalName,
+  alternateName: SITE.name,
+  url: SITE.url,
+  foundingDate: String(SITE.foundingYear),
+  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'ID' },
+};
+---
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="white" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+    <Navbar />
+    <main id="konten" class="page-frame" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton message={whatsappMessage} />
+    <Analytics />
+
+    <script>
+      // Reveal ringan saat scroll. Dilewati bila pengguna memilih gerak berkurang.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll<HTMLElement>('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

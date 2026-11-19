@@ -1,0 +1,145 @@
+---
+/**
+ * Navigasi utama: logo, mega-menu Produk, tautan, dan satu CTA primer.
+ * Desktop (>= 1024px): mega-menu muncul saat tombol Produk diklik, ditutup dengan Escape atau klik di luar.
+ * Seluler: tombol menu membuka panel di bawah header.
+ */
+import Icon from '../ui/Icon.astro';
+import IconTile from '../ui/IconTile.astro';
+import Button from '../ui/Button.astro';
+import { NAV } from '../../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isProduk = path.startsWith('/produk');
+---
+<header class="site-header" data-nav>
+  <nav class="th-nav" aria-label="Navigasi utama">
+    <a href="/" class="th-nav-brand" aria-label="Trihaka, ke beranda">
+      <!-- PLACEHOLDER: ganti dengan logo resmi Trihaka (SVG) -->
+      <span class="th-nav-mark" aria-hidden="true"></span>
+      <span>trihaka</span>
+    </a>
+
+    <ul class="th-nav-links nav-desktop">
+      <li class="nav-item">
+        <button
+          type="button"
+          class="th-nav-link"
+          aria-expanded="false"
+          aria-controls="mega-produk"
+          aria-current={isProduk ? 'page' : undefined}
+          data-mega-toggle
+        >
+          Produk
+          <Icon name="chevron-down" size={14} class="nav-chev" />
+        </button>
+        <div id="mega-produk" class="mega" hidden data-mega>
+          {NAV.products.map((p) => (
+            <a href={p.href} class="mega-item" aria-current={path === p.href ? 'page' : undefined}>
+              <IconTile name={p.icon} />
+              <span class="flex flex-col gap-1">
+                <span class="mega-item-name">{p.name}</span>
+                <span class="mega-item-desc">{p.desc}</span>
+              </span>
+            </a>
+          ))}
+          <div class="mega-foot">
+            <span>Satu ekosistem untuk hotel, F&B, ritel, dan rumah sakit.</span>
+            <a href="/#produk" class="th-btn th-btn-link th-btn-sm">
+              Lihat ekosistem <span class="th-arrow"><Icon name="arrow-right" size={16} /></span>
+            </a>
+          </div>
+        </div>
+      </li>
+      {NAV.links.map((l) => (
+        <li>
+          <a href={l.href} class="th-nav-link" aria-current={path === l.href ? 'page' : undefined}>{l.name}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="th-nav-end">
+      <Button href="/kontak" variant="primary" class="nav-desktop">Hubungi Kami</Button>
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-mobile-toggle
+      >
+        <span data-icon-open><Icon name="menu" size={20} label="Buka menu" /></span>
+        <span data-icon-close hidden><Icon name="x" size={20} label="Tutup menu" /></span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-nav" class="mobile-nav" hidden data-mobile-nav>
+    <div class="mobile-nav-inner">
+      <p class="mobile-nav-group">Produk</p>
+      {NAV.products.map((p) => (
+        <a href={p.href} class="mobile-nav-link">
+          <IconTile name={p.icon} />
+          <span class="flex flex-col">
+            <span>{p.name}</span>
+            <span class="small text-ink-muted">{p.desc}</span>
+          </span>
+        </a>
+      ))}
+      <p class="mobile-nav-group">Perusahaan</p>
+      {NAV.links.map((l) => (
+        <a href={l.href} class="mobile-nav-link">{l.name}</a>
+      ))}
+      <div class="mobile-nav-cta">
+        <Button href="/kontak" variant="primary" size="lg">Hubungi Kami</Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]');
+  if (header) {
+    // Mega-menu Produk
+    const toggle = header.querySelector<HTMLButtonElement>('[data-mega-toggle]');
+    const panel = header.querySelector<HTMLElement>('[data-mega]');
+    const setMega = (open: boolean) => {
+      if (!toggle || !panel) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    toggle?.addEventListener('click', () => setMega(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => {
+      if (panel && !panel.hidden && !toggle?.contains(e.target as Node) && !panel.contains(e.target as Node)) setMega(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (panel && !panel.hidden) {
+        setMega(false);
+        toggle?.focus();
+      }
+      if (mobile && !mobile.hidden) {
+        setMobile(false);
+        mobileToggle?.focus();
+      }
+    });
+    panel?.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !panel.contains(next) && next !== toggle) setMega(false);
+    });
+
+    // Menu seluler
+    const mobileToggle = header.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+    const mobile = header.querySelector<HTMLElement>('[data-mobile-nav]');
+    const setMobile = (open: boolean) => {
+      if (!mobileToggle || !mobile) return;
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobile.hidden = !open;
+      mobileToggle.querySelector<HTMLElement>('[data-icon-open]')!.hidden = open;
+      mobileToggle.querySelector<HTMLElement>('[data-icon-close]')!.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    mobileToggle?.addEventListener('click', () => setMobile(mobileToggle.getAttribute('aria-expanded') !== 'true'));
+    mobile?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMobile(false)));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setMobile(false));
+  }
+</script>

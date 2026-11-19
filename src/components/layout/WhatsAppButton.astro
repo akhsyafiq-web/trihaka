@@ -1,0 +1,24 @@
+---
+/**
+ * Tombol WhatsApp melayang (F2). Pesan pembuka mengikuti halaman asal.
+ * Memakai logo resmi WhatsApp (glyph dari simple-icons, CC0) dalam satu warna, bukan ikon Lucide.
+ */
+import WhatsAppGlyph from '../ui/WhatsAppGlyph.astro';
+import { whatsappUrl } from '../../data/site';
+
+interface Props {
+  message: string;
+}
+const { message } = Astro.props;
+---
+<a
+  class="wa-float"
+  href={whatsappUrl(message)}
+  target="_blank"
+  rel="noopener"
+  data-track="whatsapp_click"
+  data-track-location="floating"
+>
+  <WhatsAppGlyph class="wa-glyph" size={24} />
+  <span class="wa-float-text">Chat WhatsApp</span>
+</a>

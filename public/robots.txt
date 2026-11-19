@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trihaka.id/sitemap-index.xml

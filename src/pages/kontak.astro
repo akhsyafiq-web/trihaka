@@ -1,0 +1,243 @@
+---
+/**
+ * Kontak (pola Attio "Talk to Sales"): dua kolom, judul, kutipan, dan jalur kontak di kiri, formulir di kanan.
+ * Formulir divalidasi di browser, punya honeypot anti-spam, dan dikirim ke PUBLIC_FORM_ENDPOINT.
+ * Selama endpoint belum diisi, pengiriman disimulasikan agar alurnya bisa diuji (lihat docs/TODO-konten.md).
+ * Prefill: ?produk=willa|navapos|iptv|hris dan ?keperluan=proyek.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Headline from '../components/ui/Headline.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import TextField from '../components/ui/TextField.astro';
+import WhatsAppGlyph from '../components/ui/WhatsAppGlyph.astro';
+import Quote from '../components/blocks/Quote.astro';
+import { SITE, whatsappUrl } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const waMessage = 'Halo Trihaka, saya ingin berdiskusi tentang kebutuhan bisnis saya.';
+
+const jenisUsaha = [
+  { value: 'hotel', label: 'Hotel atau penginapan' },
+  { value: 'fnb', label: 'Restoran atau kafe' },
+  { value: 'ritel', label: 'Ritel' },
+  { value: 'rumah-sakit', label: 'Rumah sakit atau klinik' },
+  { value: 'lainnya', label: 'Lainnya' },
+];
+// PLACEHOLDER: rentang skala perlu dikonfirmasi tim penjualan.
+const skala = [
+  { value: 'kecil', label: '[RENTANG SKALA 1]' },
+  { value: 'sedang', label: '[RENTANG SKALA 2]' },
+  { value: 'besar', label: '[RENTANG SKALA 3]' },
+  { value: 'grup', label: 'Lebih dari satu properti atau outlet' },
+];
+const produk = [
+  { value: 'willa', label: 'Willa' },
+  { value: 'navapos', label: 'Navapos' },
+  { value: 'iptv', label: 'IPTV' },
+  { value: 'hris', label: 'HRIS' },
+  { value: 'proyek', label: 'Layanan pengembangan' },
+  { value: 'belum-tahu', label: 'Belum tahu' },
+];
+---
+<BaseLayout
+  title="Hubungi Kami"
+  description="Ceritakan kebutuhan usaha Anda kepada tim Trihaka melalui formulir, WhatsApp, atau email. Kami melayani hotel, F&B, ritel, dan rumah sakit."
+  whatsappMessage={waMessage}
+>
+  <section class="hero" aria-labelledby="kontak-h1">
+    <div class="container-page grid gap-8 lg:grid-cols-12">
+      <!-- Kiri: judul, kutipan, jalur kontak -->
+      <div class="lg:col-span-5 flex flex-col gap-7">
+        <Headline
+          id="kontak-h1"
+          size="display"
+          lead="Hubungi Kami"
+          body="Ceritakan kebutuhan usaha Anda. Tim kami akan mempelajarinya dan menghubungi Anda untuk membahas langkah berikutnya."
+        />
+
+        <Quote class="quote-start" quote="[KUTIPAN KLIEN MENUNGGU IZIN]" name="[NAMA]" role="[JABATAN, NAMA USAHA]" />
+
+        <ul class="rows">
+          <li>
+            <h2 class="item-title">WhatsApp</h2>
+            <p class="item-text">
+              <a class="contact-link" href={whatsappUrl(waMessage)} target="_blank" rel="noopener"
+                data-track="whatsapp_click" data-track-location="kontak">
+                <WhatsAppGlyph size={16} />Chat WhatsApp<span class="sr-only-focusable"> (membuka tab baru)</span>
+              </a>
+            </p>
+          </li>
+          <li>
+            <h2 class="item-title">Email</h2>
+            <p class="item-text">
+              {SITE.email ? (
+                <a class="contact-link" href={`mailto:${SITE.email}`}><Icon name="mail" size={16} />{SITE.email}</a>
+              ) : (
+                <span>[EMAIL MENUNGGU KONFIRMASI]</span>
+              )}
+            </p>
+          </li>
+          <li>
+            <h2 class="item-title">Kantor</h2>
+            <p class="item-text">{SITE.address}</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kanan: formulir -->
+      <div class="lg:col-span-7">
+        <div class="form-panel">
+          <form id="form-kontak" action={endpoint || undefined} method="post" novalidate data-endpoint={endpoint} aria-labelledby="form-title">
+            <h2 id="form-title" class="title-s">Ceritakan kebutuhan Anda.</h2>
+            <p class="small text-ink-muted mt-1">Kolom bertanda <span class="th-req" aria-hidden="true">*</span><span class="sr-only-focusable">bintang</span> wajib diisi.</p>
+
+            <div class="grid gap-5 md:grid-cols-2 mt-6">
+              <TextField id="nama" label="Nama" required autocomplete="name" />
+              <TextField id="perusahaan" label="Perusahaan" autocomplete="organization" />
+              <TextField id="email" label="Email" type="email" required autocomplete="email" />
+              <TextField id="whatsapp" label="Nomor WhatsApp" type="tel" autocomplete="tel" hint="Contoh: 0812 3456 7890" />
+              <TextField id="jenis_usaha" label="Jenis usaha" as="select" options={jenisUsaha} />
+              <TextField id="skala" label="Skala" as="select" options={skala} hint="Jumlah kamar atau outlet." />
+              <TextField id="produk" label="Produk atau layanan yang diminati" as="select" options={produk} class="md:col-span-2" />
+              <TextField id="pesan" label="Pesan" as="textarea" required class="md:col-span-2"
+                hint="Ceritakan kebutuhan atau masalah yang ingin diselesaikan." />
+            </div>
+
+            <!-- Honeypot anti-spam: disembunyikan dari pengguna dan pembaca layar. -->
+            <div class="hp" aria-hidden="true">
+              <label for="situs_web">Jangan isi kolom ini</label>
+              <input id="situs_web" name="situs_web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="flex flex-col gap-4 mt-6 md:flex-row md:items-center md:justify-between">
+              <p class="small text-ink-muted max-w-[380px]">
+                Dengan mengirim formulir ini, Anda menyetujui pemrosesan data sesuai
+                <a href="/kebijakan-privasi" class="text-ink underline underline-offset-2">Kebijakan Privasi</a> kami.
+              </p>
+              <Button type="submit" variant="primary" size="lg" data-submit>Kirim Pesan</Button>
+            </div>
+            <p class="th-error mt-3" role="alert" data-form-error hidden></p>
+          </form>
+
+          <div class="form-done" data-form-done hidden tabindex="-1" role="status">
+            <Icon name="check" size={24} class="text-success" />
+            <h2 class="title-s">Terima kasih, pesan Anda sudah kami terima.</h2>
+            <p class="body text-ink-secondary">Tim kami akan menghubungi Anda melalui email atau WhatsApp.</p>
+            <div><Button href="/" variant="secondary">Kembali ke Beranda</Button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Peta: dimuat hanya setelah diklik, agar tidak memasang cookie pihak ketiga sejak awal -->
+  <section class="section" aria-labelledby="peta-title">
+    <div class="container-page flex flex-col gap-7">
+      <Headline id="peta-title" lead={`Kantor kami di ${SITE.city}.`} rest={SITE.address} />
+      <div class="map-panel" data-map={SITE.mapEmbedUrl}>
+        {SITE.mapEmbedUrl ? (
+          <Button variant="secondary" data-map-load>Tampilkan peta</Button>
+        ) : (
+          <span class="th-slot">[PETA LOKASI KANTOR]</span>
+        )}
+      </div>
+      {SITE.mapEmbedUrl && <p class="small text-ink-muted">Peta disediakan oleh Google Maps dan dimuat setelah Anda menekan tombol.</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#form-kontak');
+  if (form) {
+    const field = (id: string) => form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`#${id}`)!;
+
+    // Prefill dari URL: ?produk= dan ?keperluan=proyek
+    const params = new URLSearchParams(location.search);
+    const pilihan = params.get('keperluan') === 'proyek' ? 'proyek' : params.get('produk');
+    if (pilihan && [...field('produk').querySelectorAll('option')].some((o) => o.value === pilihan)) {
+      field('produk').value = pilihan;
+    }
+
+    const rules: Record<string, (v: string) => string> = {
+      nama: (v) => (v.trim() ? '' : 'Isi nama Anda.'),
+      email: (v) =>
+        !v.trim() ? 'Isi alamat email Anda.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Periksa kembali format email, misalnya nama@perusahaan.com.',
+      whatsapp: (v) => (!v.trim() || /^[+0-9][0-9\s-]{8,16}$/.test(v.trim()) ? '' : 'Periksa kembali nomor WhatsApp, cukup angka, spasi, atau tanda hubung.'),
+      pesan: (v) => (v.trim().length >= 10 ? '' : 'Ceritakan kebutuhan Anda minimal dalam satu kalimat singkat.'),
+    };
+
+    const setError = (id: string, msg: string) => {
+      const el = field(id);
+      const err = form.querySelector<HTMLElement>(`#${id}-error`)!;
+      err.textContent = msg;
+      err.hidden = !msg;
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+      return !msg;
+    };
+
+    // Validasi ulang saat kolom ditinggalkan, setelah pengguna sempat mengisi.
+    Object.keys(rules).forEach((id) => {
+      field(id).addEventListener('blur', () => {
+        if (field(id).value || field(id).getAttribute('aria-invalid')) setError(id, rules[id](field(id).value));
+      });
+    });
+
+    const formError = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const done = document.querySelector<HTMLElement>('[data-form-done]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formError.hidden = true;
+      const results = Object.keys(rules).map((id) => ({ id, ok: setError(id, rules[id](field(id).value)) }));
+      const firstBad = results.find((r) => !r.ok);
+      if (firstBad) {
+        field(firstBad.id).focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      // Honeypot terisi berarti kemungkinan bot: tampilkan sukses tanpa mengirim.
+      const isBot = Boolean(data.get('situs_web'));
+      data.delete('situs_web');
+      data.set('halaman_asal', document.referrer || location.href);
+
+      submit.disabled = true;
+      submit.textContent = 'Mengirim…';
+      try {
+        const endpoint = form.dataset.endpoint;
+        if (!isBot && endpoint) {
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+        } else if (!isBot) {
+          // PLACEHOLDER: endpoint belum diisi. Simulasi agar alur sukses bisa diuji.
+          console.info('[kontak] PUBLIC_FORM_ENDPOINT kosong, pengiriman disimulasikan.', Object.fromEntries(data));
+          await new Promise((r) => setTimeout(r, 400));
+        }
+        window.dispatchEvent(new CustomEvent('trihaka:track', { detail: { event: 'form_submit', form: 'kontak', produk: data.get('produk') || '' } }));
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        formError.textContent = 'Pesan belum terkirim. Coba lagi beberapa saat, atau hubungi kami lewat WhatsApp.';
+        formError.hidden = false;
+        submit.disabled = false;
+        submit.textContent = 'Kirim Pesan';
+      }
+    });
+  }
+
+  // Peta dimuat setelah diklik.
+  document.querySelector<HTMLButtonElement>('[data-map-load]')?.addEventListener('click', (e) => {
+    const panel = (e.currentTarget as HTMLElement).closest<HTMLElement>('[data-map]');
+    if (!panel?.dataset.map) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = panel.dataset.map;
+    iframe.title = 'Peta lokasi kantor Trihaka';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    panel.replaceChildren(iframe);
+  });
+</script>

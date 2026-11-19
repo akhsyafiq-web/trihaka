@@ -1,0 +1,17 @@
+---
+/**
+ * Kutipan besar berwarna ink-quiet di tengah halaman, dengan nama dan jabatan di bawahnya.
+ * Hanya kutipan asli dengan izin. Selama belum ada, isi dengan placeholder bernama.
+ */
+interface Props {
+  quote: string;
+  name: string;
+  role?: string;
+  class?: string;
+}
+const { quote, name, role, class: className } = Astro.props;
+---
+<figure class:list={['th-quote', className]}>
+  <blockquote>“{quote}”</blockquote>
+  <figcaption><b>{name}</b>{role}</figcaption>
+</figure>

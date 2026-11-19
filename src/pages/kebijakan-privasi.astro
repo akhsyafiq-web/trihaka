@@ -1,0 +1,95 @@
+---
+/** Kebijakan Privasi. Draf berdasarkan cara kerja situs saat ini; wajib ditinjau tim hukum sebelum rilis (UU PDP). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalDoc from '../components/blocks/LegalDoc.astro';
+import { SITE } from '../data/site';
+
+const kontak = SITE.email || '[EMAIL MENUNGGU KONFIRMASI]';
+const sections = [
+  {
+    id: 'pengendali',
+    title: 'Siapa kami',
+    body: [
+      `${SITE.legalName} ("Trihaka", "kami") berkedudukan di ${SITE.city} dan mengelola situs ${SITE.url.replace('https://', '')}. Kebijakan ini menjelaskan bagaimana kami memproses data pribadi yang Anda berikan melalui situs ini.`,
+    ],
+  },
+  {
+    id: 'data',
+    title: 'Data yang kami kumpulkan',
+    body: [
+      'Saat Anda mengisi formulir kontak, kami menerima data berikut:',
+      ['Nama, nama perusahaan, alamat email, dan nomor WhatsApp.', 'Jenis usaha, skala usaha, serta produk atau layanan yang Anda minati.', 'Isi pesan Anda dan halaman asal tempat Anda membuka formulir.'],
+      'Bila Anda menghubungi kami lewat WhatsApp, percakapan tersebut juga diproses oleh WhatsApp sesuai kebijakan privasinya.',
+      'Bila Anda menyetujui cookie analitik, Google Analytics 4 mencatat halaman yang Anda buka serta klik ke WhatsApp, klik ke situs produk, dan pengiriman formulir. Isi formulir tidak dikirim ke Google Analytics.',
+    ],
+  },
+  {
+    id: 'tujuan',
+    title: 'Tujuan pemrosesan',
+    body: [
+      ['Menanggapi pertanyaan dan permintaan Anda.', 'Menyiapkan demo, penawaran, atau diskusi proyek yang Anda minta.', 'Memahami cara situs digunakan agar kami dapat memperbaikinya.'],
+    ],
+  },
+  {
+    id: 'dasar',
+    title: 'Dasar pemrosesan',
+    body: [
+      'Kami memproses data dari formulir berdasarkan persetujuan yang Anda berikan saat mengirim formulir. [DASAR PEMROSESAN LAIN MENUNGGU TINJAUAN HUKUM]',
+    ],
+  },
+  {
+    id: 'penyimpanan',
+    title: 'Penyimpanan dan keamanan',
+    body: [
+      'Kami menyimpan data hanya selama diperlukan untuk tujuan di atas. [LOKASI PENYIMPANAN DAN MASA SIMPAN DATA MENUNGGU KONFIRMASI]',
+      'Kami menerapkan langkah teknis dan organisasi yang wajar untuk melindungi data dari akses yang tidak sah.',
+    ],
+  },
+  {
+    id: 'berbagi',
+    title: 'Berbagi data',
+    body: [
+      'Kami tidak menjual data pribadi Anda. Data dapat diproses oleh penyedia layanan yang membantu kami menjalankan situs dan menanggapi pesan: [DAFTAR PENYEDIA LAYANAN MENUNGGU KONFIRMASI].',
+    ],
+  },
+  {
+    id: 'cookie',
+    title: 'Cookie dan layanan pihak ketiga',
+    body: [
+      'Peta lokasi kantor disediakan oleh Google Maps dan baru dimuat setelah Anda menekan tombol untuk menampilkannya.',
+      'Cookie analitik Google Analytics 4 hanya aktif setelah Anda menekan "Terima" pada banner cookie. Bila Anda menolak, skrip analitik tidak dimuat. Anda dapat mengubah pilihan kapan saja melalui tautan "Pengaturan cookie" di bagian bawah halaman.',
+    ],
+  },
+  {
+    id: 'hak',
+    title: 'Hak Anda',
+    body: [
+      'Sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda dapat meminta kami untuk:',
+      ['Memberikan akses dan salinan data pribadi Anda.', 'Memperbaiki data yang tidak akurat.', 'Menghapus data atau menghentikan pemrosesannya.', 'Menarik persetujuan yang telah Anda berikan.'],
+      `Kirim permintaan ke ${kontak}. [JANGKA WAKTU TANGGAPAN MENUNGGU TINJAUAN HUKUM]`,
+    ],
+  },
+  {
+    id: 'perubahan',
+    title: 'Perubahan kebijakan',
+    body: ['Kami dapat memperbarui kebijakan ini. Versi terbaru selalu tersedia di halaman ini beserta tanggal pembaruannya.'],
+  },
+  {
+    id: 'kontak',
+    title: 'Hubungi kami',
+    body: [`Pertanyaan tentang kebijakan ini dapat dikirim ke ${kontak} atau ke kantor kami di ${SITE.address}.`],
+  },
+];
+---
+<BaseLayout
+  title="Kebijakan Privasi"
+  description={`Kebijakan Privasi ${SITE.legalName}: data apa yang kami kumpulkan melalui trihaka.id, untuk apa, dan hak Anda atas data tersebut.`}
+  whatsappMessage="Halo Trihaka, saya punya pertanyaan tentang Kebijakan Privasi."
+>
+  <LegalDoc
+    title="Kebijakan Privasi"
+    intro="Cara kami mengumpulkan, memakai, dan melindungi data pribadi Anda di situs ini."
+    updated="[TANGGAL BERLAKU]"
+    sections={sections}
+  />
+</BaseLayout>

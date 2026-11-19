@@ -1,0 +1,96 @@
+/* Trihaka v2 - generated from tokens.json */
+:root, [data-theme="light"] {
+  --page: #FFFFFF;
+  --canvas: #F8FAFC;
+  --canvas-deep: #EEF2F6;
+  --raised: #FFFFFF;
+  --ink: #1C1D1F;
+  --ink-secondary: #55585E;
+  --ink-muted: #686B71;
+  --ink-quiet: #8E9196;
+  --line-subtle: #EEEFF1;
+  --line: #E6E7EA;
+  --line-control: #8A8D93;
+  --primary: #1C1D1F;
+  --primary-hover: #34363A;
+  --on-primary: #FFFFFF;
+  --brand: #A71281;
+  --brand-soft: #FBF2F8;
+  --brand-line: #F0D4E7;
+  --success: #167A46;
+  --success-soft: #E9F6EE;
+  --warning: #9A5B00;
+  --warning-soft: #FDF4E3;
+  --danger: #C2283A;
+  --danger-soft: #FDEEEF;
+  --willa: #2F87B8;
+  --navapos: #B98200;
+  --iptv: #D24A60;
+  --hris: #7B61E0;
+  --shadow-xs: 0 1px 2px 0 rgba(16,24,40,0.05);
+  --shadow-card: 0 1px 2px 0 rgba(16,24,40,0.04), 0 12px 32px -16px rgba(16,24,40,0.14);
+  --shadow-shot: 0 0 0 1px rgba(15,23,42,0.06), 0 24px 48px -24px rgba(15,23,42,0.22);
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #A71281;
+}
+[data-theme="dark"] {
+  --page: #0F1011;
+  --canvas: #141517;
+  --canvas-deep: #1B1D20;
+  --raised: #18191B;
+  --ink: #EDEEF0;
+  --ink-secondary: #A4A7AD;
+  --ink-muted: #8C8F96;
+  --ink-quiet: #6F727A;
+  --line-subtle: #1F2124;
+  --line: #26282C;
+  --line-control: #62656C;
+  --primary: #EDEEF0;
+  --primary-hover: #D4D6DA;
+  --on-primary: #0F1011;
+  --brand: #E58BCB;
+  --brand-soft: #2A1424;
+  --brand-line: #4A2140;
+  --success: #4CC38A;
+  --success-soft: #10291C;
+  --warning: #F0B04A;
+  --warning-soft: #2E2110;
+  --danger: #F07A86;
+  --danger-soft: #311317;
+  --willa: #5FB3E0;
+  --navapos: #F2C14E;
+  --iptv: #EF7A8C;
+  --hris: #B7A7FF;
+  --shadow-xs: 0 0 0 1px rgba(255,255,255,0.05);
+  --shadow-card: 0 0 0 1px rgba(255,255,255,0.06), 0 16px 40px -16px rgba(0,0,0,0.6);
+  --shadow-shot: 0 0 0 1px rgba(255,255,255,0.08), 0 24px 48px -24px rgba(0,0,0,0.7);
+  --focus-ring: 0 0 0 2px #0F1011, 0 0 0 4px #E58BCB;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+  --font-sans: Geist, "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 500; letter-spacing: -0.035em; }
+.title { font-family: var(--font-sans); font-size: 40px; line-height: 46px; font-weight: 450; letter-spacing: -0.025em; }
+.title-s { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 450; letter-spacing: -0.02em; }
+.lead { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: -0.01em; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; letter-spacing: -0.005em; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.005em; }
+.small { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.micro { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.mono { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }

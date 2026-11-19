@@ -1,0 +1,176 @@
+---
+/**
+ * Tentang Kami dengan susunan v2: hero, empat kata (IconTile), cerita bernomor, kepribadian (FeatureList),
+ * tim inti, angka kunci (Stat) dan lokasi, lalu penutup "Hubungi Kami". Blok investor tidak dipakai.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Headline from '../components/ui/Headline.astro';
+import Button from '../components/ui/Button.astro';
+import IconTile from '../components/ui/IconTile.astro';
+import Icon from '../components/ui/Icon.astro';
+import Stat from '../components/ui/Stat.astro';
+import FeatureList from '../components/ui/FeatureList.astro';
+import CtaBlock from '../components/blocks/CtaBlock.astro';
+import { SITE } from '../data/site';
+
+const stats = (await getCollection('stats')).sort((a, b) => a.data.order - b.data.order).map((s) => s.data);
+
+const values = [
+  { icon: 'handshake', name: 'Kolaboratif', desc: 'Kami bekerja bersama tim Anda sejak tahap kebutuhan hingga sistem berjalan.' },
+  { icon: 'workflow', name: 'Terintegrasi', desc: 'Produk kami dirancang untuk saling terhubung, sehingga data tidak perlu dicatat dua kali.' },
+  { icon: 'sliders-horizontal', name: 'Adaptif', desc: 'Sistem menyesuaikan cara kerja usaha Anda, bukan sebaliknya.' },
+  { icon: 'shield-check', name: 'Andal', desc: 'Kami menjaga sistem tetap berjalan dan data Anda tetap aman.' },
+];
+
+const story = [
+  {
+    period: String(SITE.foundingYear),
+    title: 'Berawal di Yogyakarta',
+    desc: `Trihaka berdiri di Yogyakarta pada ${SITE.foundingYear}. [CERITA AWAL PENDIRIAN MENUNGGU KONFIRMASI]`,
+  },
+  {
+    period: '[TAHUN]',
+    title: 'Produk pertama',
+    desc: '[CERITA PRODUK PERTAMA MENUNGGU KONFIRMASI]',
+  },
+  {
+    period: '[TAHUN]',
+    title: 'Membangun ekosistem',
+    desc: 'Willa, Navapos, IPTV, dan HRIS tumbuh menjadi satu keluarga produk untuk hospitality, yang dirancang untuk saling terhubung.',
+  },
+  {
+    period: 'Hari ini',
+    title: 'Tumbuh bersama klien',
+    desc: 'Kami melayani klien di Yogyakarta dan Jambi, dan membangun sistem khusus untuk kebutuhan yang belum terjawab oleh produk kami.',
+  },
+];
+
+const team = Array.from({ length: 4 }, () => ({ name: '[NAMA]', role: '[JABATAN]' }));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<BaseLayout
+  title="Tentang Kami"
+  description={`${SITE.legalName} (Trihaka) adalah perusahaan teknologi berakar di hospitality yang berdiri di Yogyakarta pada ${SITE.foundingYear}. Kenali cerita, nilai, dan tim kami.`}
+  whatsappMessage="Halo Trihaka, saya ingin mengenal Trihaka lebih jauh."
+>
+  <!-- Pernyataan misi -->
+  <section class="hero" aria-labelledby="tentang-h1">
+    <div class="container-page flex flex-col gap-5">
+      <Headline
+        id="tentang-h1"
+        size="display"
+        tag="Tentang Kami"
+        lead="Tentang Trihaka"
+        body="Kami membangun teknologi yang tumbuh bersama bisnis Anda, berawal dari kebutuhan nyata di industri hospitality."
+      />
+      <p class="lead text-ink-muted max-w-sub text-pretty">
+        [BRAND STATEMENT LENGKAP DARI BRAND FOUNDATION MENUNGGU KONFIRMASI]
+      </p>
+    </div>
+  </section>
+
+  <!-- Empat kata -->
+  <section class="section" aria-labelledby="nilai-title">
+    <div class="container-page flex flex-col gap-7">
+      <Headline id="nilai-title" tag="Brand Foundation" lead="Empat kata yang memandu cara kami bekerja." />
+      <ul class="words">
+        {values.map((v) => (
+          <li class="reveal">
+            <IconTile name={v.icon} />
+            <h3 class="item-title">{v.name}</h3>
+            <p class="item-text">{v.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cerita bernomor -->
+  <section class="section" aria-labelledby="cerita-title">
+    <div class="container-page grid gap-7 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-9">
+          <Headline id="cerita-title" lead="Dari Yogyakarta, untuk bisnis yang terus tumbuh." />
+        </div>
+      </div>
+      <ol class="rows lg:col-span-7">
+        {story.map((s, i) => (
+          <li class="reveal">
+            <div class="flex md:flex-col gap-3 md:gap-1">
+              <span class="step-num">[{pad(i + 1)}]</span>
+              <span class="mono text-ink-muted">{s.period}</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 class="item-title">{s.title}</h3>
+              <p class="item-text">{s.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kepribadian -->
+  <section class="section" aria-labelledby="kepribadian-title">
+    <div class="container-page grid gap-7 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5">
+        <Headline
+          id="kepribadian-title"
+          lead="Cara kami hadir untuk klien."
+          rest="Kepribadian ini membentuk cara kami berbicara, bekerja, dan mengambil keputusan."
+        />
+      </div>
+      <FeatureList
+        class="lg:col-span-7 reveal"
+        columns={2}
+        items={Array.from({ length: 4 }, () => ({ title: '[SIFAT]', text: '[PENJELASAN KEPRIBADIAN DARI BRAND FOUNDATION]' }))}
+      />
+    </div>
+  </section>
+
+  <!-- Tim inti -->
+  <section class="section" aria-labelledby="tim-title">
+    <div class="container-page flex flex-col gap-7">
+      <Headline id="tim-title" lead="Orang-orang di balik Trihaka." />
+      <ul class="grid gap-5 grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
+        {team.map((m) => (
+          <li class="flex flex-col gap-3 reveal">
+            <div class="aspect-square rounded-xl bg-canvas border border-line-subtle grid place-items-center text-ink-quiet">
+              <Icon name="users" size={24} label="Foto belum tersedia" />
+            </div>
+            <div class="flex flex-col">
+              <span class="item-title">{m.name}</span>
+              <span class="item-text">{m.role}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Angka kunci dan lokasi -->
+  <section class="section" aria-labelledby="fakta-title">
+    <div class="container-page flex flex-col gap-8">
+      <Headline id="fakta-title" lead="Trihaka dalam angka." />
+      <div class="th-stats reveal">
+        {stats.map((s) => <Stat value={s.value} label={s.label} />)}
+      </div>
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-y border-line py-5 reveal">
+        <div class="flex gap-3">
+          <Icon name="map-pin" size={20} class="text-ink-secondary mt-[2px]" />
+          <div class="flex flex-col">
+            <h3 class="item-title">Kantor {SITE.city}</h3>
+            <p class="item-text">{SITE.address}</p>
+          </div>
+        </div>
+        <Button href="/kontak" variant="secondary" arrow>Lihat Kontak</Button>
+      </div>
+    </div>
+  </section>
+
+  <CtaBlock
+    title="Mari tumbuh bersama."
+    sub="Ceritakan kebutuhan usaha Anda. Kami akan membantu menemukan kombinasi produk atau layanan yang sesuai."
+  />
+</BaseLayout>

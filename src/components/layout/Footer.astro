@@ -1,0 +1,54 @@
+---
+/**
+ * Footer v2: latar canvas, blok merek di kiri, empat kolom tautan sesuai sitemap, lalu baris legal.
+ */
+import Icon from '../ui/Icon.astro';
+import { FOOTER, SITE } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="th-foot" style={`--cols: ${FOOTER.length}`}>
+    <div class="th-foot-brand">
+      <a href="/" class="th-nav-brand" aria-label="Trihaka, ke beranda">
+        <!-- PLACEHOLDER: ganti dengan logo resmi Trihaka (SVG) -->
+        <span class="th-nav-mark" aria-hidden="true"></span>
+        <span>trihaka</span>
+      </a>
+      <p>Teknologi yang tumbuh bersama bisnis Anda. Berakar di hospitality sejak {SITE.foundingYear}.</p>
+      <ul class="foot-contact">
+        <li>
+          <Icon name="map-pin" size={16} />
+          <span>{SITE.address}</span>
+        </li>
+        <li>
+          <Icon name="mail" size={16} />
+          {SITE.email ? (
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          ) : (
+            <span>[EMAIL MENUNGGU KONFIRMASI]</span>
+          )}
+        </li>
+      </ul>
+    </div>
+
+    {FOOTER.map((col) => (
+      <nav aria-label={col.title}>
+        <h2>{col.title}</h2>
+        <ul>
+          {col.links.map((l) => (
+            <li><a href={l.href}>{l.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+
+    <div class="th-foot-legal">
+      <span>© {year} {SITE.legalName}. Hak cipta dilindungi.</span>
+      <span class="flex gap-4">
+        <button type="button" class="foot-consent" data-consent-open hidden>Pengaturan cookie</button>
+        <span>{SITE.city}, Indonesia</span>
+      </span>
+    </div>
+  </div>
+</footer>

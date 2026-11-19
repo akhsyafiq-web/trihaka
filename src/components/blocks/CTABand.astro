@@ -1,0 +1,15 @@
+---
+/**
+ * Blok ajakan di tengah halaman: judul dan satu kalimat di kiri, tombol di kanan.
+ * Maksimal sekali per halaman. Tombolnya memakai label CTA utama halaman.
+ */
+interface Props { title: string; text?: string; class?: string }
+const { title, text, class: className } = Astro.props;
+---
+<div class:list={['th-cta', className]}>
+  <div>
+    <h3>{title}</h3>
+    {text && <p>{text}</p>}
+  </div>
+  <div class="flex flex-wrap gap-2"><slot /></div>
+</div>

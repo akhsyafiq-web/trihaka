@@ -1,0 +1,100 @@
+---
+/**
+ * Google Analytics 4 dengan persetujuan cookie.
+ * - Aktif hanya bila PUBLIC_GA4_ID diisi. Tanpa ID, tidak ada banner dan tidak ada skrip pihak ketiga.
+ * - gtag.js baru dimuat setelah pengunjung menekan "Terima". Pilihan disimpan di localStorage.
+ * - Event: whatsapp_click dan outbound_click dari atribut data-track, form_submit dari event "trihaka:track".
+ * - Tautan "Pengaturan cookie" di footer (data-consent-open) membuka banner lagi.
+ */
+const gaId = import.meta.env.PUBLIC_GA4_ID ?? '';
+---
+{gaId && (
+  <div class="consent" data-consent data-ga={gaId} hidden role="region" aria-labelledby="consent-title">
+    <p id="consent-title" class="item-title">Cookie analitik</p>
+    <p class="item-text">
+      Kami memakai cookie analitik untuk memahami cara situs ini digunakan. Cookie hanya aktif bila Anda setuju.
+      <a href="/kebijakan-privasi#cookie" class="text-ink underline underline-offset-2">Kebijakan Privasi</a>
+    </p>
+    <div class="flex gap-2 mt-2">
+      <button type="button" class="th-btn th-btn-secondary" data-consent-choice="granted">Terima</button>
+      <button type="button" class="th-btn th-btn-secondary" data-consent-choice="denied">Tolak</button>
+    </div>
+  </div>
+)}
+
+<script>
+  type Params = Record<string, string>;
+  const KEY = 'trihaka-consent';
+  const banner = document.querySelector<HTMLElement>('[data-consent]');
+  const gaId = banner?.dataset.ga;
+
+  const w = window as unknown as { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+  let loaded = false;
+
+  const read = () => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+  const save = (v: string) => {
+    try { localStorage.setItem(KEY, v); } catch { /* penyimpanan diblokir: pilihan berlaku untuk sesi ini saja */ }
+  };
+
+  function load() {
+    if (!gaId || loaded) return;
+    loaded = true;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    w.gtag('js', new Date());
+    w.gtag('config', gaId);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(s);
+  }
+
+  function track(event: string, params: Params = {}) {
+    if (loaded) w.gtag('event', event, params);
+  }
+
+  if (gaId && banner) {
+    const choice = read();
+    let current = choice;
+    if (choice === 'granted') load();
+    else if (!choice) banner.hidden = false;
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.consentChoice!;
+        save(value);
+        banner.hidden = true;
+        if (value === 'granted') load();
+        // Menarik persetujuan setelah GA dimuat: muat ulang agar skrip tidak aktif lagi.
+        else if (current === 'granted' && loaded) location.reload();
+        current = value;
+      }),
+    );
+
+    document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((el) => {
+      el.hidden = false;
+      el.addEventListener('click', () => {
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>('[data-consent-choice]')?.focus();
+      });
+    });
+  }
+
+  // Klik WhatsApp dan tautan keluar.
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-track]');
+    if (!el) return;
+    const params: Params = { location: el.dataset.trackLocation ?? '', page: location.pathname };
+    if (el instanceof HTMLAnchorElement) params.link_url = el.href;
+    track(el.dataset.track!, params);
+  });
+
+  // Event dari komponen, misalnya form_submit di halaman Kontak.
+  window.addEventListener('trihaka:track', (e) => {
+    const { event, ...rest } = (e as CustomEvent<Params & { event: string }>).detail;
+    track(event, { ...rest, page: location.pathname });
+  });
+</script>

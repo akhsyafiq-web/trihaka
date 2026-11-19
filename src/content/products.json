@@ -1,0 +1,74 @@
+[
+  {
+    "id": "willa",
+    "order": 1,
+    "name": "Willa",
+    "icon": "hotel",
+    "dot": "willa",
+    "href": "/produk/willa",
+    "desc": "Sistem hotel untuk mengelola kamar, reservasi, dan pemesanan langsung.",
+    "features": ["PMS dan reservasi", "Booking engine untuk pemesanan langsung", "Situs properti, mail, dan hosting"],
+    "segment": "Untuk hotel dan penginapan",
+    "headline": "Kelola kamar, reservasi, dan pemesanan langsung dari satu sistem.",
+    "shot": "Willa PMS",
+    "modules": [
+      { "icon": "bed-double", "title": "Kamar dan inventori", "desc": "Status kamar dan ketersediaan terlihat dalam satu tampilan." },
+      { "icon": "calendar-check", "title": "Reservasi", "desc": "Catat dan atur reservasi tamu di satu tempat." },
+      { "icon": "globe", "title": "Booking engine", "desc": "Terima pemesanan langsung dari situs properti Anda." }
+    ]
+  },
+  {
+    "id": "navapos",
+    "order": 2,
+    "name": "Navapos",
+    "icon": "store",
+    "dot": "navapos",
+    "href": "/produk/navapos",
+    "desc": "Sistem kasir untuk mencatat transaksi, stok, dan pesanan.",
+    "features": ["Transaksi dan struk", "Pengelolaan stok", "Pemesanan lewat QR"],
+    "segment": "Untuk usaha F&B dan ritel",
+    "headline": "Catat transaksi, stok, dan pesanan tanpa berpindah aplikasi.",
+    "shot": "Navapos",
+    "modules": [
+      { "icon": "receipt", "title": "Transaksi dan struk", "desc": "Proses penjualan dan cetak struk dari satu layar kasir." },
+      { "icon": "package", "title": "Stok", "desc": "Pantau persediaan produk dari sistem kasir yang sama." },
+      { "icon": "qr-code", "title": "Pemesanan lewat QR", "desc": "Pelanggan memesan langsung dari meja dengan memindai kode QR." }
+    ]
+  },
+  {
+    "id": "iptv",
+    "order": 3,
+    "name": "IPTV",
+    "icon": "tv",
+    "dot": "iptv",
+    "href": "/produk/iptv",
+    "desc": "Televisi berbasis internet untuk kamar tamu, ruang rawat, dan area tunggu.",
+    "features": ["Konten dan hiburan", "Informasi untuk tamu atau pasien", "Untuk kamar hotel dan ruang rawat"],
+    "segment": "Untuk hotel dan rumah sakit",
+    "headline": "Hadirkan hiburan dan informasi di setiap layar.",
+    "shot": "IPTV",
+    "modules": [
+      { "icon": "monitor-play", "title": "Konten dan hiburan", "desc": "Saluran televisi dan konten pilihan dalam satu antarmuka." },
+      { "icon": "info", "title": "Informasi tamu atau pasien", "desc": "Sampaikan pengumuman dan informasi layanan langsung di layar." },
+      { "icon": "hospital", "title": "Ruang rawat dan area tunggu", "desc": "Dapat dipakai di rumah sakit, selain di kamar hotel." }
+    ]
+  },
+  {
+    "id": "hris",
+    "order": 4,
+    "name": "HRIS",
+    "icon": "users",
+    "dot": "hris",
+    "href": "/produk/hris",
+    "desc": "Sistem SDM untuk absensi, cuti, jadwal shift, dan payroll.",
+    "features": ["Absensi dan jadwal shift", "Pengajuan cuti", "Payroll dan laporan"],
+    "segment": "Untuk tim operasional",
+    "headline": "Urus absensi hingga payroll di satu tempat.",
+    "shot": "HRIS",
+    "modules": [
+      { "icon": "fingerprint", "title": "Absensi", "desc": "Rekam kehadiran karyawan dan pantau rekapnya." },
+      { "icon": "clock", "title": "Jadwal shift", "desc": "Susun shift untuk tim yang bekerja bergantian." },
+      { "icon": "wallet", "title": "Payroll", "desc": "Hitung dan rekap gaji karyawan." }
+    ]
+  }
+]
