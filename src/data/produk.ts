@@ -10,9 +10,11 @@ interface Item {
   icon: string;
   title: string;
   desc: string;
-  /** Tangkapan layar fitur untuk FeatureSpotlight. Selama kosong, slot placeholder yang tampil. */
-  src?: string;
-  alt?: string;
+  /**
+   * Khusus item masalah: judul fitur yang menjawab masalah ini. Dipakai tabel "Sekarang / Dengan produk".
+   * PLACEHOLDER: pasangan masalah dan fitur disusun dari isi halaman, perlu dikonfirmasi tim produk.
+   */
+  fix?: string;
 }
 
 interface Base {
@@ -75,9 +77,9 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
       title: 'Administrasi karyawan tidak seharusnya menyita waktu tim Anda.',
       sub: 'Usaha dengan tim shift menghadapi pekerjaan administrasi yang berulang setiap bulan.',
       items: [
-        { icon: 'clock', title: 'Rekap absensi dari banyak shift', desc: 'Data kehadiran tersebar di beberapa catatan dan perlu direkap secara manual.' },
-        { icon: 'calendar-days', title: 'Cuti diajukan lewat banyak jalur', desc: 'Pengajuan lewat pesan atau kertas sulit dilacak saat menyusun jadwal.' },
-        { icon: 'wallet', title: 'Payroll memakan waktu di akhir bulan', desc: 'Perhitungan gaji menunggu rekap kehadiran dan cuti selesai lebih dulu.' },
+        { icon: 'clock', title: 'Rekap absensi dari banyak shift', desc: 'Data kehadiran tersebar di beberapa catatan dan perlu direkap secara manual.', fix: 'Absensi' },
+        { icon: 'calendar-days', title: 'Cuti diajukan lewat banyak jalur', desc: 'Pengajuan lewat pesan atau kertas sulit dilacak saat menyusun jadwal.', fix: 'Cuti' },
+        { icon: 'wallet', title: 'Payroll memakan waktu di akhir bulan', desc: 'Perhitungan gaji menunggu rekap kehadiran dan cuti selesai lebih dulu.', fix: 'Payroll' },
       ],
     },
     features: {
@@ -137,9 +139,9 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
       title: 'Tamu bertanya, TV kamar yang menjawab.',
       sub: 'Jam sarapan, kata sandi Wi-Fi, jadwal besuk. Informasi seperti ini sering hanya ada di kertas atau diketahui petugas.',
       items: [
-        { icon: 'info', title: 'Informasi sulit ditemukan', desc: 'Informasi layanan masih tercetak di kertas atau harus ditanyakan ke petugas.' },
-        { icon: 'monitor-play', title: 'Konten tidak seragam', desc: 'Setiap televisi menampilkan pilihan dan tampilan yang berbeda-beda.' },
-        { icon: 'wrench', title: 'Perubahan konten memakan waktu', desc: 'Pengumuman baru perlu diatur satu per satu di setiap layar.' },
+        { icon: 'info', title: 'Informasi sulit ditemukan', desc: 'Informasi layanan masih tercetak di kertas atau harus ditanyakan ke petugas.', fix: 'Informasi tamu atau pasien' },
+        { icon: 'monitor-play', title: 'Konten tidak seragam', desc: 'Setiap televisi menampilkan pilihan dan tampilan yang berbeda-beda.', fix: 'Konten dan hiburan' },
+        { icon: 'wrench', title: 'Perubahan konten memakan waktu', desc: 'Pengumuman baru perlu diatur satu per satu di setiap layar.', fix: 'Pengelolaan terpusat' },
       ],
     },
     features: {

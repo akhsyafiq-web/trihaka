@@ -1,19 +1,29 @@
 ---
 /**
- * Hero halaman produk: H1 di kiri, kalimat pembuka dan tombol di kanan, lalu Showcase selebar kolom
- * (acuan: hero terbelah wonder.design). Berbeda dari hero Beranda yang rata tengah, agar halaman produk
- * punya bentuk sendiri.
+ * Hero halaman produk: H1 di kiri, kalimat pembuka dan tombol di kanan, lalu strip ringkasan.
+ *
+ * Tanpa Showcase: pratinjau UI setiap produk sudah ada di Beranda (hero dan ProductTour).
+ * Halaman produk dipakai untuk memutuskan, jadi bagian atasnya menjawab pertanyaan pertama
+ * pengunjung: untuk siapa, isinya apa, terhubung dengan apa (review 22 Nov, lanjutan 2).
+ * Strip ringkasan mengikuti pola strip fitur di bawah hero clerk.com.
  */
-import Showcase from '../blocks/Showcase.astro';
+import ProductMark from '../ui/ProductMark.astro';
 
+interface Fact {
+  label: string;
+  value: string;
+  /** Tampilkan ProductMark untuk produk-produk ini di depan nilai. */
+  mark?: string[];
+  /** Tautan keluar, misalnya situs resmi produk. */
+  href?: string;
+  track?: string;
+}
 interface Props {
-  id: string;
-  name: string;
   h1: string;
   lead: string;
-  shot: string;
+  facts: Fact[];
 }
-const { id, name, h1, lead, shot } = Astro.props;
+const { h1, lead, facts } = Astro.props;
 ---
 <section class="hero" aria-labelledby="produk-h1">
   <div class="container-page flex flex-col gap-8">
@@ -24,7 +34,23 @@ const { id, name, h1, lead, shot } = Astro.props;
         <div class="th-hl-actions"><slot name="actions" /></div>
       </div>
     </div>
-    <Showcase eager views={[{ value: id, label: name, title: name, slot: shot }]} />
+    <dl class="pfacts" style={`--n: ${facts.length}`}>
+      {facts.map((f) => (
+        <div class="pfact">
+          <dt>{f.label}</dt>
+          <dd>
+            {f.mark && <ProductMark products={f.mark} decorative />}
+            {f.href ? (
+              <a href={f.href} target="_blank" rel="noopener" data-track={f.track ? 'outbound_click' : undefined} data-track-location={f.track}>
+                {f.value}<span class="sr-only-focusable"> (membuka tab baru)</span>
+              </a>
+            ) : (
+              <span>{f.value}</span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
 
@@ -34,10 +60,28 @@ const { id, name, h1, lead, shot } = Astro.props;
   .phero-side { display: flex; flex-direction: column; gap: 16px; }
   .phero-lead { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink-secondary); text-wrap: pretty; }
   .phero-side .th-hl-actions { margin-top: 0; }
-  @media (max-width: 767px) { .phero-lead { font-size: 16px; line-height: 24px; } }
+
+  .pfacts { margin: 0; display: grid; border-top: 1px solid var(--line); }
+  .pfact { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .pfact dt { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+  .pfact dd { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 22px; color: var(--ink); text-wrap: pretty; }
+  .pfact a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-control); }
+  .pfact a:hover { text-decoration-color: var(--ink); }
+
+  @media (max-width: 767px) {
+    .phero-lead { font-size: 16px; line-height: 24px; }
+    .pfact a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  @media (min-width: 768px) {
+    .pfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  }
   @media (min-width: 1024px) {
     .phero { grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
     /* Kalimat pembuka sejajar dengan baris pertama H1 (tinggi baris display 60px, teks 28px). */
     .phero-side { padding-top: 10px; }
+    .pfacts { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 0; border-bottom: 1px solid var(--line); }
+    .pfact { padding: 20px 24px; border-bottom: 0; }
+    .pfact:first-child { padding-left: 0; }
+    .pfact + .pfact { border-left: 1px solid var(--line); }
   }
 </style>

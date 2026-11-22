@@ -36,9 +36,10 @@ Isi halaman ada di `src/data/produk.ts`. FAQ per produk ada di `src/content/faq.
 
 | Halaman | Item | Status |
 | --- | --- | --- |
-| Semua | Tangkapan layar Willa PMS, Navapos, IPTV, HRIS | Slot `[TANGKAPAN LAYAR ...]` di Showcase hero |
+| Semua | Tangkapan layar produk | Tidak dipakai di halaman produk sejak 22 Nov. Pratinjau UI hanya di Beranda (hero dan ProductTour) |
 | HRIS, IPTV | Tiga langkah penerapan (`steps` di `src/data/produk.ts`) | Tidak ditampilkan sejak 22 Nov. Proses kerja dijelaskan di halaman Layanan |
 | HRIS, IPTV | Modul, masalah yang diselesaikan, dan segmen pengguna | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk |
+| HRIS, IPTV | Pasangan masalah dan modul di tabel "Sekarang / Dengan produk" (`fix` di `src/data/produk.ts`) | Disusun dari isi halaman. Perlu dikonfirmasi tim produk |
 | HRIS | Alur integrasi dengan Willa dan Navapos | Placeholder |
 | HRIS | Blok keamanan: hak akses, praktik keamanan data, status PSE dan UU PDP | Placeholder |
 | HRIS | Testimoni pengguna beserta izin | Placeholder |
@@ -124,25 +125,3 @@ Gambar besar rasio 16:10, gambar modul rasio 4:3. Isi `src` dan `alt` di data `t
 | `[TANGKAPAN LAYAR HRIS]` | Layar utama HRIS | Placeholder |
 | `[TANGKAPAN LAYAR ABSENSI]` | Absensi HRIS di ponsel | Placeholder |
 | `[TANGKAPAN LAYAR CUTI]` | Pengajuan cuti dan izin HRIS | Placeholder |
-
-### Halaman produk, FeatureSpotlight (`src/components/blocks/FeatureSpotlight.astro`)
-
-Nama slot dibentuk otomatis dari nama produk dan judul fitur di `src/data/produk.ts`. Isi `src` dan `alt` per fitur bila gambar sudah ada.
-
-| Placeholder | Isi yang dibutuhkan | Status |
-| --- | --- | --- |
-| `[TANGKAPAN LAYAR HRIS ABSENSI]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR HRIS CUTI]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR HRIS JADWAL SHIFT]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR HRIS PAYROLL]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR HRIS DATA KARYAWAN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR HRIS LAPORAN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR IPTV KONTEN DAN HIBURAN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR IPTV INFORMASI TAMU ATAU PASIEN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR IPTV PENGELOLAAN TERPUSAT]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR WILLA KAMAR DAN RESERVASI]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR WILLA PEMESANAN LANGSUNG]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR WILLA SITUS, MAIL, DAN HOSTING]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR NAVAPOS TRANSAKSI DAN STRUK]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR NAVAPOS STOK]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
-| `[TANGKAPAN LAYAR NAVAPOS PEMESANAN LEWAT QR]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
