@@ -59,17 +59,9 @@ export const FOOTER = [
     links: NAV.products.map((p) => ({ name: p.name, href: p.href })),
   },
   {
-    title: 'Layanan',
-    links: [
-      { name: 'Website', href: '/layanan#website' },
-      { name: 'CMS dan admin tool', href: '/layanan#cms' },
-      { name: 'IoT', href: '/layanan#iot' },
-      { name: 'UI/UX', href: '/layanan#uiux' },
-    ],
-  },
-  {
     title: 'Perusahaan',
     links: [
+      { name: 'Layanan pengembangan', href: '/layanan' },
       { name: 'Tentang Kami', href: '/tentang' },
       { name: 'Kontak', href: '/kontak' },
     ],

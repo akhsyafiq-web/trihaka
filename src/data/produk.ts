@@ -62,7 +62,7 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
     name: 'HRIS',
     icon: 'users',
     h1: 'HRIS untuk hospitality',
-    lead: 'Kelola absensi, cuti, jadwal shift, dan payroll karyawan dalam satu sistem, termasuk untuk tim yang bekerja bergantian.',
+    lead: 'Absensi, cuti, jadwal shift, dan payroll untuk tim yang bekerja bergantian, dari ponsel masing-masing karyawan.',
     metaTitle: 'HRIS untuk hospitality',
     metaDescription:
       'HRIS Trihaka membantu hotel, usaha F&B, ritel, dan rumah sakit mengelola absensi, cuti, jadwal shift, dan payroll karyawan dalam satu sistem.',
@@ -78,8 +78,8 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
       ],
     },
     features: {
-      title: 'Modul yang menangani siklus kerja karyawan.',
-      sub: 'Setiap modul menangani satu pekerjaan, dan datanya tersimpan di satu tempat.',
+      title: 'Enam modul, dari absen pagi sampai slip gaji.',
+      sub: 'Absensi, cuti, shift, payroll, data karyawan, dan laporan berada di sistem yang sama.',
       items: [
         { icon: 'fingerprint', title: 'Absensi', desc: 'Rekam kehadiran karyawan dan pantau rekapnya.' },
         { icon: 'calendar-days', title: 'Cuti', desc: 'Ajukan dan setujui cuti, lalu lihat sisa jatahnya.' },
@@ -92,7 +92,7 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
     steps: implementationSteps('HRIS'),
     integration: {
       title: 'Terhubung dengan produk Trihaka lainnya.',
-      sub: 'HRIS menjadi bagian dari ekosistem yang sama dengan sistem hotel, kasir, dan IPTV.',
+      sub: 'HRIS bisa dipakai bersama sistem hotel, kasir, dan IPTV dari Trihaka.',
       notes: {
         willa: '[ALUR INTEGRASI HRIS DENGAN WILLA MENUNGGU KONFIRMASI]',
         navapos: '[ALUR INTEGRASI HRIS DENGAN NAVAPOS MENUNGGU KONFIRMASI]',
@@ -107,8 +107,8 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
       ],
     },
     trust: {
-      title: 'Data karyawan Anda dijaga dengan serius.',
-      sub: 'Data karyawan bersifat pribadi. Berikut cara kami menjaganya.',
+      title: 'Cara kami menjaga data karyawan.',
+      sub: 'Data karyawan bersifat pribadi. Berikut yang perlu Anda ketahui sebelum memakai HRIS.',
       items: [
         { icon: 'lock', title: 'Hak akses per peran', desc: '[DETAIL HAK AKSES MENUNGGU KONFIRMASI]' },
         { icon: 'shield-check', title: 'Keamanan data', desc: '[PRAKTIK KEAMANAN DATA MENUNGGU KONFIRMASI]' },
@@ -131,8 +131,8 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
     shot: 'IPTV',
     whatsappMessage: 'Halo Trihaka, saya ingin menjadwalkan demo IPTV.',
     problems: {
-      title: 'Layar di kamar bisa melakukan lebih dari sekadar menampilkan siaran.',
-      sub: 'Tamu dan pasien membutuhkan informasi layanan yang mudah ditemukan, bukan hanya saluran televisi.',
+      title: 'TV kamar bisa menjawab pertanyaan tamu sebelum mereka menelepon resepsionis.',
+      sub: 'Jam sarapan, kata sandi Wi-Fi, jadwal besuk. Informasi seperti ini sering tersebar di kertas atau hanya diketahui petugas.',
       items: [
         { icon: 'info', title: 'Informasi sulit ditemukan', desc: 'Informasi layanan masih tercetak di kertas atau harus ditanyakan ke petugas.' },
         { icon: 'monitor-play', title: 'Konten tidak seragam', desc: 'Setiap televisi menampilkan pilihan dan tampilan yang berbeda-beda.' },
@@ -140,8 +140,8 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
       ],
     },
     features: {
-      title: 'Satu antarmuka untuk hiburan dan informasi.',
-      sub: 'Kelola konten untuk semua layar dari satu tempat.',
+      title: 'Hiburan dan informasi di layar yang sama.',
+      sub: 'Konten untuk semua layar diatur dari panel yang sama.',
       items: [
         { icon: 'monitor-play', title: 'Konten dan hiburan', desc: 'Saluran televisi dan konten pilihan dalam satu antarmuka.' },
         { icon: 'info', title: 'Informasi tamu atau pasien', desc: 'Sampaikan pengumuman dan informasi layanan langsung di layar.' },
@@ -151,7 +151,7 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
     steps: implementationSteps('IPTV'),
     integration: {
       title: 'Terhubung dengan produk Trihaka lainnya.',
-      sub: 'IPTV menjadi bagian dari ekosistem yang sama dengan sistem hotel, kasir, dan HRIS.',
+      sub: 'IPTV bisa dipakai bersama sistem hotel, kasir, dan HRIS dari Trihaka.',
       notes: {
         willa: '[ALUR INTEGRASI IPTV DENGAN WILLA MENUNGGU KONFIRMASI]',
       },

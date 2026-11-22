@@ -7,10 +7,11 @@
  * dari docs/TODO-konten.md.
  */
 interface Module { title: string; text: string; src?: string; alt?: string; slot: string }
-interface Chapter { id: string; name: string; lead: string; rest: string; src?: string; alt?: string; slot: string; modules: Module[] }
+interface Chapter { id: string; dot?: string; name: string; lead: string; rest: string; src?: string; alt?: string; slot: string; modules: Module[] }
 interface Props { items: Chapter[]; offset?: number; label?: string; class?: string }
 // offset: tinggi Navbar (.th-nav 60px + garis bawah 1px).
 const { items, offset = 61, label = 'Produk', class: className } = Astro.props;
+import ProductMark from '../ui/ProductMark.astro';
 ---
 <div class:list={['tour', className]} style={`--tour-top:${offset}px`} data-tour-root>
   <nav class="tour-nav" aria-label={label}>
@@ -23,7 +24,10 @@ const { items, offset = 61, label = 'Produk', class: className } = Astro.props;
   <div class="tour-body">
     {items.map((it) => (
       <section id={it.id} class="tour-ch" data-tour-ch={it.id} aria-labelledby={`${it.id}-lead`}>
-        <h3 id={`${it.id}-lead`} class="tour-lead">{it.lead} <span>{it.rest}</span></h3>
+        <div class="tour-head">
+          {it.dot && <ProductMark products={[it.dot]} decorative />}
+          <h3 id={`${it.id}-lead`} class="tour-lead">{it.lead} <span>{it.rest}</span></h3>
+        </div>
         <div class="tour-stage">
           <div class="tour-shot">
             {it.src
@@ -93,7 +97,8 @@ const { items, offset = 61, label = 'Produk', class: className } = Astro.props;
 
   .tour-ch { border-bottom: 1px solid var(--line); scroll-margin-top: var(--tour-top); }
   .tour-ch:last-child { border-bottom: 0; }
-  .tour-lead { margin: 0; padding: 64px 48px; max-width: 34em; font-size: 20px; line-height: 28px; font-weight: 450; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
+  .tour-head { display: flex; flex-direction: column; gap: 16px; padding: 64px 48px; }
+  .tour-lead { margin: 0; max-width: 29em; font-size: 20px; line-height: 28px; font-weight: 450; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
   .tour-lead span { color: var(--ink-muted); }
   .tour-stage { display: flex; justify-content: center; padding: 48px; background: var(--canvas); border-block: 1px solid var(--line); }
   .tour-shot { width: 100%; max-width: 720px; aspect-ratio: 16 / 10; border-radius: var(--radius-xl); background: var(--raised); box-shadow: var(--shadow-shot); overflow: hidden; display: grid; place-items: center; }
@@ -110,13 +115,14 @@ const { items, offset = 61, label = 'Produk', class: className } = Astro.props;
     /* Penuh selebar layar: batalkan padding .container-page agar padding 16px tidak berlipat. */
     .tour { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--space-4)); }
     .tour-nav { position: sticky; top: var(--tour-top); z-index: 1; background: var(--page); border-right: 0; border-bottom: 1px solid var(--line); }
-    .tour-nav ul { position: static; flex-direction: row; gap: 16px; overflow-x: auto; padding: 12px 16px; scrollbar-width: none; }
+    .tour-nav ul { position: static; flex-direction: row; gap: 16px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }
     .tour-nav ul::-webkit-scrollbar { display: none; }
-    .tour-nav a { white-space: nowrap; }
-    .tour-nav a::before { left: 0; right: 0; top: auto; bottom: -9px; width: auto; height: 1px; }
-    /* Tinggi baris tab: 12 + 28 + 12 + garis 1px = 53px (spesifikasi menyebut 52px, kurang satu garis). */
-    .tour-ch { scroll-margin-top: calc(var(--tour-top) + 53px); }
-    .tour-lead { padding: 40px 16px; font-size: 18px; line-height: 26px; }
+    .tour-nav a { white-space: nowrap; display: flex; align-items: center; min-height: 44px; padding: 0; }
+    .tour-nav a::before { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 1px; }
+    /* Tinggi baris tab: tab 44px (target sentuh, review no. 24) + garis 1px = 45px. */
+    .tour-ch { scroll-margin-top: calc(var(--tour-top) + 45px); }
+    .tour-head { padding: 40px 16px; }
+    .tour-lead { font-size: 18px; line-height: 26px; }
     .tour-stage { padding: 24px 16px; }
     .tour-cells { grid-template-columns: 1fr; }
     .tour-cell { padding: 24px 16px; }

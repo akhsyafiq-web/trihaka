@@ -113,6 +113,11 @@
 .foot-contact { margin-top: var(--space-4) !important; }
 .foot-contact li { display: flex; gap: var(--space-2); font-size: 13px; line-height: 20px; color: var(--ink-muted); }
 .foot-contact .th-icon { margin-top: 2px; }
+/* Target sentuh 44px untuk tautan footer di seluler (review no. 23). */
+@media (max-width: 767px) {
+  .th-foot ul:not(.foot-contact) { gap: 0; }
+  .th-foot ul:not(.foot-contact) a { display: flex; align-items: center; min-height: 44px; }
+}
 @media (min-width: 768px) and (max-width: 1023px) { .site-footer .th-foot { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } .th-foot-brand { grid-column: 1 / -1; } }
 @media (max-width: 767px) { .th-foot-legal { flex-direction: column; } }
 
@@ -128,16 +133,24 @@
 @media (max-width: 767px) { .wa-float { width: 52px; height: 52px; padding: 0; justify-content: center; } .wa-float-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .wa-glyph { width: 24px; height: 24px; flex: none; }
 
-/* ---------- Reveal ringan saat scroll ---------- */
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
 
 /* ---------- Hormati preferensi gerak berkurang ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Target sentuh 44px di seluler (review no. 24, 25) ---------- */
+@media (max-width: 767px) {
+  .th-seg button { height: 44px; padding: 0 14px; }
+  .th-btn-lg { height: 44px; }
+  .nav-mobile-toggle { width: 44px; height: 44px; }
+  .th-nav-brand { min-height: 44px; }
+  .th-btn, .th-btn-link, .skip-link { min-height: 44px; }
+  .th-btn-link { display: inline-flex; align-items: center; }
+  .th-input { min-height: 44px; }
+  .toc a { display: flex; align-items: center; min-height: 44px; }
+  .foot-consent { min-height: 44px; }
 }
 
 /* ---------- Nomor langkah [01] ---------- */

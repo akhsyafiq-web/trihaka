@@ -5,6 +5,10 @@
  * - secondary: putih bergaris, di sebelah primary.
  * - soft: satu-satunya tombol ungu, hanya untuk "Jadwalkan Demo". Jangan dipakai bersama primary dalam satu kelompok.
  * - ghost dan link: navigasi ringan dan tautan teks dengan panah.
+ *
+ * Panah hanya tampil di varian `link`: di tautan teks, panah memberi tanda bahwa tautan
+ * membawa ke halaman lain. Di tombol, label sudah cukup jelas, jadi `arrow` diabaikan
+ * (antislop R-08: panah bukan hiasan default di setiap tombol).
  */
 import Icon from './Icon.astro';
 
@@ -34,6 +38,7 @@ const {
 } = Astro.props;
 
 const classes = ['th-btn', `th-btn-${variant}`, size !== 'md' && `th-btn-${size}`, className];
+const showArrow = arrow && variant === 'link';
 const iconSize = 16;
 ---
 {href ? (
@@ -46,13 +51,13 @@ const iconSize = 16;
   >
     {icon && <Icon name={icon} size={iconSize} />}
     <slot />
-    {arrow && <span class="th-arrow"><Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={iconSize} /></span>}
+    {showArrow && <span class="th-arrow"><Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={iconSize} /></span>}
     {external && <span class="sr-only-focusable">(membuka tab baru)</span>}
   </a>
 ) : (
   <button type={type} class:list={classes} {...rest}>
     {icon && <Icon name={icon} size={iconSize} />}
     <slot />
-    {arrow && <span class="th-arrow"><Icon name="arrow-right" size={iconSize} /></span>}
+    {showArrow && <span class="th-arrow"><Icon name="arrow-right" size={iconSize} /></span>}
   </button>
 )}

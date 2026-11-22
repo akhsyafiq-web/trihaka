@@ -19,11 +19,11 @@ Daftar placeholder di situs yang menunggu data atau konfirmasi tim Trihaka. Cari
 | 1. Hero | Tangkapan layar Willa PMS, Navapos, IPTV, HRIS (Showcase empat tampilan) | `src/content/products.json` (`shot`) | Slot `[TANGKAPAN LAYAR WILLA PMS]` dan seterusnya |
 | 2. Strip logo | 6 sampai 12 logo klien beserta izin penggunaannya | `src/content/clients.json` | 6 slot `[LOGO KLIEN]` |
 | 2. Strip logo | Kalimat "Dipakai oleh properti dan usaha di Yogyakarta dan Jambi." | `src/pages/index.astro` | Dari PRD, perlu dicek ulang |
-| 3. Ekosistem | Deskripsi, kemampuan, dan segmen tiap produk | `src/content/products.json` | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk |
+| Mega-menu | Deskripsi, kemampuan, dan segmen tiap produk | `src/content/products.json` | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk. ProductGrid dihapus dari Beranda pada 22 Nov |
 | 4. Fitur per produk | Kalimat bab dan dua modul per produk (ProductTour) | `src/pages/index.astro` (`tour`) | Dari PRODUCTTOUR-SPEC. Perlu dikonfirmasi tim produk. Gambar lihat "Ditambahkan selama build" |
 | 5. Solusi | Kombinasi produk per industri | `src/pages/index.astro` (`solutions`) | Perlu dikonfirmasi. Belum ditautkan karena halaman Solusi masuk Fase 2 |
 | 6. Layanan | Deskripsi lima layanan | `src/pages/index.astro` (`services`) | Perlu dikonfirmasi |
-| 7. Mengapa Trihaka | Kalimat penjelas empat kata | `src/pages/index.astro` (`values`) | Perlu diselaraskan dengan Brand Foundation |
+| (dihapus) | Empat kata | Pindah sepenuhnya ke Tentang Kami pada 22 Nov | |
 | 8. Angka | Jumlah properti Willa, outlet Navapos, proyek kustom | `src/content/stats.json` | `[ANGKA]`. Hanya "2020" yang sudah pasti |
 | 8. Studi kasus | Nama klien, metrik, judul, ringkasan, kutipan, nama dan jabatan | `src/content/cases.json` | Seluruhnya placeholder |
 | 9. FAQ | Jawaban keamanan data dan status PSE | `src/content/faq.json` (`keamanan`) | Placeholder |
@@ -37,7 +37,7 @@ Isi halaman ada di `src/data/produk.ts`. FAQ per produk ada di `src/content/faq.
 | Halaman | Item | Status |
 | --- | --- | --- |
 | Semua | Tangkapan layar Willa PMS, Navapos, IPTV, HRIS | Slot `[TANGKAPAN LAYAR ...]` di Showcase hero |
-| HRIS, IPTV | Tiga langkah penerapan (Pelajari kebutuhan, Siapkan sistem, Latih dan dampingi) | Perlu dikonfirmasi |
+| HRIS, IPTV | Tiga langkah penerapan (`steps` di `src/data/produk.ts`) | Tidak ditampilkan sejak 22 Nov. Proses kerja dijelaskan di halaman Layanan |
 | HRIS, IPTV | Modul, masalah yang diselesaikan, dan segmen pengguna | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk |
 | HRIS | Alur integrasi dengan Willa dan Navapos | Placeholder |
 | HRIS | Blok keamanan: hak akses, praktik keamanan data, status PSE dan UU PDP | Placeholder |

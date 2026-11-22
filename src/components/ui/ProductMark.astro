@@ -1,0 +1,50 @@
+---
+/**
+ * ProductMark: motif identitas Trihaka. Empat kotak kecil dengan urutan tetap
+ * Willa, Navapos, IPTV, HRIS. Kotak terisi berarti produk itu dipakai.
+ *
+ * Alasan (antislop R-31): Trihaka adalah empat produk yang bisa dipakai sendiri atau digabung.
+ * Tanda ini menunjukkan kombinasinya sekilas, dengan tinta netral (tanpa warna tambahan),
+ * dan muncul di setiap tempat yang membicarakan kombinasi produk: solusi per industri,
+ * studi kasus, bab ProductTour, dan hero halaman produk.
+ *
+ * Bila `label` aktif, nama produk ditulis di sebelahnya dan kotak disembunyikan dari pembaca layar.
+ * Tanpa label, tanda dibaca sebagai gambar dengan nama produk sebagai teks alternatif.
+ */
+import { NAV } from '../../data/site';
+
+interface Props {
+  /** Id produk yang dipakai: 'willa' | 'navapos' | 'iptv' | 'hris'. */
+  products: readonly string[];
+  label?: boolean;
+  /** Sembunyikan dari pembaca layar bila nama produk sudah ada di teks sekitarnya. */
+  decorative?: boolean;
+  class?: string;
+}
+const { products, label = false, decorative = false, class: className } = Astro.props;
+const silent = label || decorative;
+const all = NAV.products;
+const used = all.filter((p) => products.includes(p.dot));
+const names = used.map((p) => p.name).join(' · ');
+---
+<span class:list={['pmark', className]}>
+  <span
+    class="pmark-boxes"
+    role={silent ? undefined : 'img'}
+    aria-label={silent ? undefined : `Produk: ${used.map((p) => p.name).join(', ')}`}
+    aria-hidden={silent ? 'true' : undefined}
+  >
+    {all.map((p) => (
+      <span class:list={['pmark-box', products.includes(p.dot) && 'is-on']} title={p.name}></span>
+    ))}
+  </span>
+  {label && <span class="pmark-label">{names}</span>}
+</span>
+
+<style>
+  .pmark { display: inline-flex; align-items: center; gap: 8px; }
+  .pmark-boxes { display: inline-flex; gap: 3px; flex: none; }
+  .pmark-box { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line-control); }
+  .pmark-box.is-on { background: var(--ink); box-shadow: none; }
+  .pmark-label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+</style>

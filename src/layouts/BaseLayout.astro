@@ -46,7 +46,7 @@ const orgSchema = {
 };
 ---
 <!doctype html>
-<html lang="id" class="no-js">
+<html lang="id">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,7 +70,6 @@ const orgSchema = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
     <slot name="head" />
   </head>
   <body>
@@ -82,27 +81,5 @@ const orgSchema = {
     <Footer />
     <WhatsAppButton message={whatsappMessage} />
     <Analytics />
-
-    <script>
-      // Reveal ringan saat scroll. Dilewati bila pengguna memilih gerak berkurang.
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const items = document.querySelectorAll<HTMLElement>('.reveal');
-      if (reduce || !('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('is-visible');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -10% 0px' },
-        );
-        items.forEach((el) => io.observe(el));
-      }
-    </script>
   </body>
 </html>

@@ -3,9 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
-import IconTile from '../components/ui/IconTile.astro';
 import Icon from '../components/ui/Icon.astro';
-import ProductGrid from '../components/ui/ProductGrid.astro';
+import ProductMark from '../components/ui/ProductMark.astro';
 import Stat from '../components/ui/Stat.astro';
 import Showcase from '../components/blocks/Showcase.astro';
 import ProductTour from '../components/blocks/ProductTour.astro';
@@ -23,7 +22,6 @@ const stats = (await getCollection('stats')).sort(byOrder).map((s) => s.data);
 const faq = (await getCollection('faq', (f) => f.data.page.includes('beranda'))).sort(byOrder).map((f) => f.data);
 const featuredCase = (await getCollection('cases', (c) => c.data.featured))[0]?.data;
 
-const productName = Object.fromEntries(products.map((p) => [p.dot, p.name]));
 
 const views = products.map((p, i) => ({
   value: productIds[i],
@@ -37,6 +35,7 @@ const views = products.map((p, i) => ({
 const tour = [
   {
     id: 'tur-willa',
+    dot: 'willa',
     name: 'Willa',
     lead: 'Willa PMS.',
     rest: 'Status kamar, reservasi, dan tagihan tamu dalam satu layar untuk resepsionis dan manajer.',
@@ -48,6 +47,7 @@ const tour = [
   },
   {
     id: 'tur-navapos',
+    dot: 'navapos',
     name: 'Navapos',
     lead: 'Navapos.',
     rest: 'Kasir untuk restoran, kedai kopi, toko, dan ritel, dengan menu dan stok di satu tempat.',
@@ -59,6 +59,7 @@ const tour = [
   },
   {
     id: 'tur-iptv',
+    dot: 'iptv',
     name: 'IPTV',
     lead: 'IPTV.',
     rest: 'Hiburan dan informasi di layar kamar hotel dan ruang rawat rumah sakit.',
@@ -70,6 +71,7 @@ const tour = [
   },
   {
     id: 'tur-hris',
+    dot: 'hris',
     name: 'HRIS',
     lead: 'HRIS.',
     rest: 'Absensi, cuti, dan jadwal shift karyawan hospitality, dari ponsel masing-masing.',
@@ -103,18 +105,11 @@ const solutions = [
 ] as const;
 
 const services = [
-  { icon: 'code', name: 'Website', desc: 'Situs perusahaan dan landing page yang cepat dan mudah dikelola.' },
-  { icon: 'layout-template', name: 'CMS', desc: 'Sistem pengelolaan konten yang disesuaikan dengan alur kerja tim Anda.' },
-  { icon: 'layout-dashboard', name: 'Admin tool', desc: 'Dasbor internal untuk mengelola data dan proses operasional.' },
-  { icon: 'cpu', name: 'IoT', desc: 'Integrasi perangkat dan sensor dengan sistem yang Anda pakai.' },
-  { icon: 'pen-tool', name: 'UI/UX', desc: 'Riset dan desain antarmuka yang mudah dipahami pengguna.' },
-];
-
-const values = [
-  { icon: 'handshake', name: 'Kolaboratif', desc: 'Kami bekerja bersama tim Anda sejak tahap kebutuhan hingga sistem berjalan.' },
-  { icon: 'workflow', name: 'Terintegrasi', desc: 'Produk kami dirancang untuk saling terhubung, sehingga data tidak perlu dicatat dua kali.' },
-  { icon: 'sliders-horizontal', name: 'Adaptif', desc: 'Sistem menyesuaikan cara kerja usaha Anda, bukan sebaliknya.' },
-  { icon: 'shield-check', name: 'Andal', desc: 'Kami menjaga sistem tetap berjalan dan data Anda tetap aman.' },
+  { name: 'Website', desc: 'Situs perusahaan dan landing page yang cepat dimuat dan bisa diperbarui tim Anda sendiri.' },
+  { name: 'CMS', desc: 'Pengelolaan konten yang mengikuti alur persetujuan di tim Anda.' },
+  { name: 'Admin tool', desc: 'Dasbor internal untuk data dan proses yang belum tertangani sistem yang ada.' },
+  { name: 'IoT', desc: 'Data dari perangkat dan sensor di lapangan, terbaca di sistem yang Anda pakai.' },
+  { name: 'UI/UX', desc: 'Riset pengguna dan desain antarmuka, sebelum satu baris kode ditulis.' },
 ];
 ---
 <BaseLayout
@@ -128,12 +123,11 @@ const values = [
         id="hero-title"
         size="display"
         align="center"
-        tag="Teknologi hospitality terintegrasi"
         lead="Teknologi yang tumbuh bersama bisnis Anda."
-        body="Kami menghubungkan sistem hotel, kasir, IPTV, dan HRIS dalam satu ekosistem, serta membangun solusi khusus sesuai cara kerja usaha Anda."
+        body="Reservasi hotel, kasir, TV kamar, dan absensi karyawan yang saling terhubung. Bila belum ada yang cocok, kami membangunnya."
       >
         <Fragment slot="actions">
-          <Button href="/kontak" variant="primary" size="lg" arrow>Hubungi Kami</Button>
+          <Button href="/kontak" variant="primary" size="lg">Hubungi Kami</Button>
           <Button href="#produk" variant="secondary" size="lg">Lihat Produk</Button>
         </Fragment>
       </Headline>
@@ -151,42 +145,20 @@ const values = [
     </div>
   </section>
 
-  <!-- 3. Ekosistem produk: Headline, lalu ProductGrid -->
+  <!-- 3. Produk: Headline, lalu ProductTour (daftar produk menempel, satu bab per produk).
+       ProductGrid dihapus dari Beranda agar produk tidak dijelaskan dua kali (review 22 Nov, no. 11). -->
   <section id="produk" class="section scroll-mt-9" aria-labelledby="produk-title">
     <div class="container-page flex flex-col gap-7">
       <Headline
         id="produk-title"
-        tag="Ekosistem produk"
-        lead="Satu keluarga produk, satu cara kerja."
-        rest="Setiap produk menangani satu bagian operasional, dan semuanya dirancang untuk saling terhubung."
+        lead="Empat produk untuk operasional hospitality."
+        rest="Reservasi, kasir, TV kamar, dan absensi karyawan. Datanya bisa saling terhubung bila Anda memakai lebih dari satu."
       />
-      <ProductGrid
-        class="reveal"
-        items={products.map((p) => ({
-          name: p.name,
-          icon: p.icon,
-          description: p.desc,
-          features: p.features,
-          audience: p.segment,
-          href: p.href,
-        }))}
-      />
+      <ProductTour items={tour} label="Produk Trihaka" />
     </div>
   </section>
 
-  <!-- 4. Fitur: Headline, lalu ProductTour (daftar produk menempel, satu bab per produk) -->
-  <section class="section" aria-labelledby="fitur-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline
-        id="fitur-title"
-        lead="Lihat cara setiap produk bekerja."
-        rest="Pilih produk untuk melihat modul utamanya."
-      />
-      <ProductTour items={tour} label="Pilih produk" />
-    </div>
-  </section>
-
-  <!-- 5. Solusi per industri -->
+  <!-- 4. Solusi per industri -->
   <section class="section" aria-labelledby="solusi-title">
     <div class="container-page flex flex-col gap-7">
       <Headline
@@ -196,35 +168,35 @@ const values = [
       />
       <ul class="cols md:grid-cols-3">
         {solutions.map((s) => (
-          <li class="reveal">
+          <li >
             <Icon name={s.icon} size={20} />
             <h3 class="item-title">{s.name}</h3>
             <p class="item-text">{s.desc}</p>
-            <p class="mono text-ink-muted mt-2">{s.products.map((id) => productName[id]).join(' · ')}</p>
+            <ProductMark products={s.products} label class="mt-2" />
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- 6. Layanan pengembangan -->
+  <!-- 5. Layanan pengembangan -->
   <section class="section" aria-labelledby="layanan-title">
     <div class="container-page grid gap-7 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <Headline
           id="layanan-title"
           lead="Sistem khusus, dibangun bersama tim Anda."
-          rest="Bila kebutuhan Anda belum terjawab oleh produk kami, tim kami merancang dan membangun solusinya dari awal."
+          rest="Bila kebutuhan Anda belum terjawab oleh produk kami, kami merancang dan membangunnya dari awal."
         >
           <Fragment slot="actions">
-            <Button href="/kontak?keperluan=proyek" variant="secondary" arrow>Diskusikan Proyek</Button>
+            <Button href="/kontak?keperluan=proyek" variant="secondary">Diskusikan Proyek</Button>
           </Fragment>
         </Headline>
       </div>
       <div class="lg:col-span-7 flex flex-col gap-5">
         <ul class="rows">
           {services.map((s) => (
-            <li class="reveal">
+            <li >
               <h3 class="item-title">{s.name}</h3>
               <p class="item-text">{s.desc}</p>
             </li>
@@ -235,32 +207,17 @@ const values = [
     </div>
   </section>
 
-  <!-- 7. Mengapa Trihaka: empat kata -->
-  <section class="section" aria-labelledby="nilai-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline id="nilai-title" lead="Empat hal yang kami pegang dalam setiap pekerjaan." />
-      <ul class="words">
-        {values.map((v) => (
-          <li class="reveal">
-            <IconTile name={v.icon} />
-            <h3 class="item-title">{v.name}</h3>
-            <p class="item-text">{v.desc}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <!-- 6. Bukti: Stat, studi kasus, lalu Quote. Empat nilai pindah sepenuhnya ke Tentang Kami (review no. 11). -->
 
-  <!-- 8. Bukti: Stat, studi kasus, lalu Quote -->
   <section class="section" aria-labelledby="bukti-title">
     <div class="container-page flex flex-col gap-8">
       <Headline id="bukti-title" tag="Bukti" lead="Hasil dari bisnis yang berjalan bersama kami." />
-      <div class="th-stats reveal">
+      <div class="th-stats">
         {stats.map((s) => <Stat value={s.value} label={s.label} />)}
       </div>
 
       {featuredCase && (
-        <article class="grid gap-5 md:grid-cols-12 border-y border-line py-6 reveal" aria-labelledby="kasus-title">
+        <article class="grid gap-5 md:grid-cols-12 border-y border-line py-6" aria-labelledby="kasus-title">
           <div class="md:col-span-5 flex flex-col gap-2">
             <p class="mono text-ink-muted">{featuredCase.industry} · {featuredCase.client}</p>
             <p class="title tabular">{featuredCase.metric}</p>
@@ -268,17 +225,17 @@ const values = [
           <div class="md:col-span-7 flex flex-col gap-3">
             <h3 id="kasus-title" class="title-s text-balance">{featuredCase.title}</h3>
             <p class="body text-ink-secondary">{featuredCase.summary}</p>
-            <p class="mono text-ink-muted">{featuredCase.products.map((id) => productName[id]).join(' · ')}</p>
+            <ProductMark products={featuredCase.products} label />
           </div>
         </article>
       )}
       {featuredCase?.quote && (
-        <Quote quote={featuredCase.quote} name={featuredCase.quoteBy ?? ''} class="reveal" />
+        <Quote quote={featuredCase.quote} name={featuredCase.quoteBy ?? ''} />
       )}
     </div>
   </section>
 
-  <!-- 9. FAQ -->
+  <!-- 7. FAQ -->
   <section class="section" aria-labelledby="faq-title">
     <div class="container-page grid gap-7 lg:grid-cols-12">
       <div class="lg:col-span-4">
@@ -294,6 +251,6 @@ const values = [
     </div>
   </section>
 
-  <!-- 10. Penutup -->
+  <!-- 8. Penutup -->
   <CtaBlock />
 </BaseLayout>

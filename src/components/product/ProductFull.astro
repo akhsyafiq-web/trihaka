@@ -1,7 +1,7 @@
 ---
 /**
  * Halaman produk lengkap (IPTV, HRIS) dengan susunan v2:
- * hero (Headline display, lalu Showcase), tantangan, FeatureList, cara kerja,
+ * hero (Headline display, lalu Showcase), tantangan, FeatureList,
  * integrasi (ProductGrid), segmen, keamanan, Quote, FAQ, lalu penutup "Hubungi Kami".
  * "Jadwalkan Demo" memakai tombol soft, satu-satunya tombol ungu.
  */
@@ -12,6 +12,7 @@ import Icon from '../ui/Icon.astro';
 import FeatureList from '../ui/FeatureList.astro';
 import ProductGrid from '../ui/ProductGrid.astro';
 import Showcase from '../blocks/Showcase.astro';
+import ProductMark from '../ui/ProductMark.astro';
 import Quote from '../blocks/Quote.astro';
 import FaqAccordion from '../blocks/FaqAccordion.astro';
 import CtaBlock from '../blocks/CtaBlock.astro';
@@ -26,17 +27,24 @@ const faq = (await getCollection('faq', (f) => f.data.page.includes(page.id)))
   .sort((a, b) => a.data.order - b.data.order)
   .map((f) => f.data);
 const others = NAV.products.filter((p) => p.dot !== page.id);
-const pad = (n: number) => String(n).padStart(2, '0');
+const otherList = NAV.products.filter((p) => p.dot !== page.id).map((p) => p.name);
+const otherNames = `${otherList.slice(0, -1).join(', ')}, dan ${otherList.at(-1)}`;
 ---
 <!-- Hero produk -->
 <section class="hero" aria-labelledby="produk-h1">
   <div class="container-page flex flex-col gap-8">
-    <Headline id="produk-h1" size="display" tag={`Produk · ${page.name}`} lead={page.h1} body={page.lead}>
+    <div class="flex flex-col gap-6">
+      <Headline id="produk-h1" size="display" lead={page.h1} body={page.lead}>
       <Fragment slot="actions">
-        <Button href={demoHref} variant="soft" size="lg" arrow>Jadwalkan Demo</Button>
+        <Button href={demoHref} variant="soft" size="lg">Jadwalkan Demo</Button>
         <Button href="#fitur" variant="secondary" size="lg">Lihat Fitur</Button>
       </Fragment>
     </Headline>
+      <p class="flex items-center gap-3 small text-ink-muted">
+        <ProductMark products={[page.id]} decorative />
+        Bisa dipakai sendiri atau bersama {otherNames}.
+      </p>
+    </div>
     <Showcase eager views={[{ value: page.id, label: page.name, title: page.name, slot: page.shot }]} />
   </div>
 </section>
@@ -47,7 +55,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <Headline id="masalah-title" lead={page.problems.title} rest={page.problems.sub} />
     <ul class="cols md:grid-cols-3">
       {page.problems.items.map((it) => (
-        <li class="reveal">
+        <li >
           <Icon name={it.icon} size={20} />
           <h3 class="item-title">{it.title}</h3>
           <p class="item-text">{it.desc}</p>
@@ -61,32 +69,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section id="fitur" class="section scroll-mt-9" aria-labelledby="fitur-title">
   <div class="container-page flex flex-col gap-7">
     <Headline id="fitur-title" lead={page.features.title} rest={page.features.sub} />
-    <FeatureList class="reveal" items={page.features.items.map((it) => ({ icon: it.icon, title: it.title, text: it.desc }))} />
+    <FeatureList items={page.features.items.map((it) => ({ icon: it.icon, title: it.title, text: it.desc }))} />
   </div>
 </section>
 
-<!-- Cara kerja -->
-<section class="section" aria-labelledby="langkah-title">
-  <div class="container-page flex flex-col gap-7">
-    <Headline id="langkah-title" lead={page.steps.title} />
-    <ol class="cols md:grid-cols-3">
-      {page.steps.items.map((s, i) => (
-        <li class="reveal">
-          <span class="step-num" aria-hidden="true">[{pad(i + 1)}]</span>
-          <h3 class="item-title">{s.title}</h3>
-          <p class="item-text">{s.desc}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
 
 <!-- Integrasi -->
 <section class="section" aria-labelledby="integrasi-title">
   <div class="container-page flex flex-col gap-7">
     <Headline id="integrasi-title" lead={page.integration.title} rest={page.integration.sub} />
     <ProductGrid
-      class="reveal"
       columns={others.length}
       items={others.map((p) => ({
         name: p.name,
@@ -107,7 +99,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
     <ul class="rows lg:col-span-7">
       {page.segments.items.map((it) => (
-        <li class="reveal">
+        <li >
           <h3 class="item-title flex items-center gap-2"><Icon name={it.icon} size={20} class="text-ink-secondary" />{it.title}</h3>
           <p class="item-text">{it.desc}</p>
         </li>
@@ -123,7 +115,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <Headline id="kepercayaan-title" lead={page.trust.title} rest={page.trust.sub} />
       <ul class="cols md:grid-cols-3">
         {page.trust.items.map((it) => (
-          <li class="reveal">
+          <li >
             <Icon name={it.icon} size={20} />
             <h3 class="item-title">{it.title}</h3>
             <p class="item-text">{it.desc}</p>
@@ -137,7 +129,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <!-- Testimoni -->
 <section class="section" aria-label="Testimoni pengguna">
   <div class="container-page">
-    <Quote quote={page.testimonial.quote} name={page.testimonial.name} role={page.testimonial.role} class="reveal" />
+    <Quote quote={page.testimonial.quote} name={page.testimonial.name} role={page.testimonial.role} />
   </div>
 </section>
 

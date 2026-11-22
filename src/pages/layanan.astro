@@ -1,13 +1,14 @@
 ---
 /**
- * Layanan pengembangan dengan susunan v2: hero, lima layanan dalam grid bergaris
- * (ditambah satu sel ajakan), proses kerja, teknologi, lalu penutup "Hubungi Kami".
+ * Layanan pengembangan dengan susunan v2: hero, lima layanan sebagai daftar bergaris
+ * (nama, penjelasan, contoh pekerjaan) dan satu ajakan, proses kerja, teknologi, lalu penutup.
+ * Daftar menggantikan grid kartu agar halaman tidak memakai susunan yang sama dengan Beranda (review no. 12).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
 import Tag from '../components/ui/Tag.astro';
-import ProductGrid from '../components/ui/ProductGrid.astro';
+import Icon from '../components/ui/Icon.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
 
 const projectHref = '/kontak?keperluan=proyek';
@@ -72,12 +73,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <Headline
         id="layanan-h1"
         size="display"
-        tag="Layanan"
-        lead="Layanan pengembangan"
-        body="Ceritakan kebutuhan Anda, lalu kami cocokkan dengan solusi yang tepat: produk yang sudah ada, sistem yang dibangun khusus, atau gabungan keduanya."
+        lead="Sistem yang dibangun untuk cara kerja Anda."
+        body="Website, CMS, dasbor internal, IoT, dan desain antarmuka. Kami mulai dari masalah yang ingin Anda selesaikan."
       >
         <Fragment slot="actions">
-          <Button href={projectHref} variant="primary" size="lg" arrow>Hubungi Kami</Button>
+          <Button href={projectHref} variant="primary" size="lg">Hubungi Kami</Button>
           <Button href="#proses" variant="secondary" size="lg">Lihat Proses Kerja</Button>
         </Fragment>
       </Headline>
@@ -87,21 +87,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- Lima layanan -->
   <section class="section" aria-labelledby="daftar-title">
     <div class="container-page flex flex-col gap-7">
-      <Headline id="daftar-title" lead="Lima layanan untuk kebutuhan digital usaha Anda." />
-      <ProductGrid
-        class="reveal"
-        columns={3}
-        items={[
-          ...services.map((s) => ({ id: s.id, name: s.name, icon: s.icon, description: s.desc, features: s.items })),
-          {
-            name: 'Belum yakin layanan mana yang Anda butuhkan?',
-            icon: 'message-circle',
-            description: 'Ceritakan masalah yang ingin diselesaikan. Kami akan membantu memetakan solusinya.',
-            audience: 'Ceritakan kebutuhan Anda',
-            href: projectHref,
-          },
-        ]}
-      />
+      <Headline id="daftar-title" lead="Lima jenis pekerjaan yang kami tangani." />
+      <ul class="svc">
+        {services.map((s) => (
+          <li id={s.id}>
+            <h3 class="item-title flex items-center gap-2"><Icon name={s.icon} size={20} class="text-ink-secondary" />{s.name}</h3>
+            <p class="svc-desc">{s.desc}</p>
+            <p class="svc-ex"><span class="sr-only-focusable">Contoh: </span>{s.items.join(' · ')}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <p class="body text-ink-secondary">Belum yakin layanan mana yang Anda butuhkan? Ceritakan masalahnya, kami bantu memetakannya.</p>
+        <Button href={projectHref} variant="link" arrow>Diskusikan proyek</Button>
+      </div>
     </div>
   </section>
 
@@ -110,12 +109,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="container-page flex flex-col gap-7">
       <Headline
         id="proses-title"
-        lead="Lima tahap, dari brief hingga pendampingan."
-        rest="Anda terlibat di setiap tahap, sehingga hasil akhirnya sesuai dengan cara kerja tim Anda."
+        lead="Cara kami mengerjakan proyek."
+        rest="Anda melihat dan menyetujui hasilnya di setiap tahap, bukan hanya di akhir."
       />
       <ol class="cols sm:grid-cols-2 lg:grid-cols-5">
         {process.map((p, i) => (
-          <li class="reveal">
+          <li >
             <span class="step-num" aria-hidden="true">[{pad(i + 1)}]</span>
             <h3 class="item-title">{p.name}</h3>
             <p class="item-text">{p.desc}</p>
@@ -146,8 +145,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <CtaBlock
-    title="Punya proyek yang ingin diwujudkan."
-    sub="Ceritakan tujuan dan kebutuhan Anda. Tim kami akan menghubungi Anda untuk membahas langkah berikutnya."
+    title="Ceritakan sistem yang ingin Anda bangun."
+    sub="Tujuan, pengguna, dan tenggat waktunya. Tim kami akan menghubungi Anda untuk membahas langkah berikutnya."
     href={projectHref}
   />
 </BaseLayout>
+
+<style>
+  /* Daftar layanan: nama, penjelasan, contoh pekerjaan. Tiga kolom di desktop, bertumpuk di seluler. */
+  .svc { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .svc > li { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  .svc-desc { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-secondary); text-wrap: pretty; }
+  .svc-ex { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+  @media (min-width: 1024px) {
+    .svc > li { grid-template-columns: 3fr 5fr 4fr; gap: var(--space-6); align-items: baseline; }
+  }
+</style>
