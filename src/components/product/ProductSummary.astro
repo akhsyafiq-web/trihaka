@@ -1,14 +1,19 @@
 ---
 /**
- * Halaman ringkasan produk (Willa, Navapos) dengan susunan v2: hero (Headline display, lalu Showcase),
- * tiga manfaat (FeatureList), tautan ke situs produk dengan UTM (F5), lalu penutup "Hubungi Kami".
+ * Halaman ringkasan produk (Willa, Navapos). Setiap section memakai komposisi berbeda:
+ *
+ * 1. Hero terbelah: H1 kiri, kalimat pembuka dan tombol kanan, lalu Showcase.
+ * 2. Manfaat: FeatureSpotlight, daftar pemilih dan pratinjau yang berganti.
+ * 3. Situs produk: CTABand ke situs resmi dengan UTM (F5).
+ * 4. Integrasi: ProductHub, diagram cabang ke produk lain.
+ * 5. Penutup "Hubungi Kami".
  */
 import Headline from '../ui/Headline.astro';
 import Button from '../ui/Button.astro';
-import FeatureList from '../ui/FeatureList.astro';
-import Showcase from '../blocks/Showcase.astro';
-import ProductMark from '../ui/ProductMark.astro';
-import { NAV } from '../../data/site';
+import ProductHero from './ProductHero.astro';
+import FeatureSpotlight from '../blocks/FeatureSpotlight.astro';
+import ProductHub from '../blocks/ProductHub.astro';
+import CTABand from '../blocks/CTABand.astro';
 import CtaBlock from '../blocks/CtaBlock.astro';
 import { withUtm } from '../../data/site';
 import type { SummaryProduct } from '../../data/produk';
@@ -17,42 +22,53 @@ interface Props { page: SummaryProduct }
 const { page } = Astro.props;
 const host = new URL(page.site.url).host;
 const contactHref = `/kontak?produk=${page.id}`;
-const otherList = NAV.products.filter((p) => p.dot !== page.id).map((p) => p.name);
-const otherNames = `${otherList.slice(0, -1).join(', ')}, dan ${otherList.at(-1)}`;
+const audience = page.id === 'willa' ? 'properti' : 'outlet';
+const slotFor = (title: string) => `[TANGKAPAN LAYAR ${page.name.toUpperCase()} ${title.toUpperCase()}]`;
 ---
-<section class="hero" aria-labelledby="produk-h1">
-  <div class="container-page flex flex-col gap-8">
-    <div class="flex flex-col gap-6">
-      <Headline id="produk-h1" size="display" lead={page.h1} body={page.lead}>
-      <Fragment slot="actions">
-        <Button href={contactHref} variant="primary" size="lg">Hubungi Kami</Button>
-        <Button href={withUtm(page.site.url, `${page.id}_hero`)} variant="secondary" size="lg" external
-          data-track="outbound_click" data-track-location="hero">{page.site.label}</Button>
-      </Fragment>
-    </Headline>
-      <p class="flex items-center gap-3 small text-ink-muted">
-        <ProductMark products={[page.id]} decorative />
-        Bisa dipakai sendiri atau bersama {otherNames}.
-      </p>
-    </div>
-    <Showcase eager views={[{ value: page.id, label: page.name, title: page.name, slot: page.shot }]} />
-  </div>
-</section>
+<ProductHero id={page.id} name={page.name} h1={page.h1} lead={page.lead} shot={page.shot}>
+  <Fragment slot="actions">
+    <Button href={contactHref} variant="primary" size="lg">Hubungi Kami</Button>
+    <Button href={withUtm(page.site.url, `${page.id}_hero`)} variant="secondary" size="lg" external
+      data-track="outbound_click" data-track-location="hero">{page.site.label}</Button>
+  </Fragment>
+</ProductHero>
 
+<!-- 2. Manfaat: daftar pemilih dan pratinjau -->
 <section class="section" aria-labelledby="manfaat-title">
   <div class="container-page flex flex-col gap-7">
     <Headline id="manfaat-title" lead={page.benefits.title} />
-    <FeatureList items={page.benefits.items.map((it) => ({ icon: it.icon, title: it.title, text: it.desc }))} />
-    <p class="small text-ink-muted">
-      Informasi lengkap, fitur, dan harga {page.name} tersedia di
-      <a href={withUtm(page.site.url, `${page.id}_cta`)} target="_blank" rel="noopener" class="text-ink underline underline-offset-2"
-        data-track="outbound_click" data-track-location="body">{host}<span class="sr-only-focusable"> (membuka tab baru)</span></a>.
-    </p>
+    <FeatureSpotlight
+      label={`Manfaat ${page.name}`}
+      items={page.benefits.items.map((it) => ({ ...it, slot: slotFor(it.title) }))}
+    />
+  </div>
+</section>
+
+<!-- 3. Situs produk -->
+<section class="section-tight" aria-label={`Situs ${page.name}`}>
+  <div class="container-page">
+    <CTABand title={`Fitur lengkap dan harga ${page.name} ada di ${host}.`} text={`Kunjungi situs resmi ${page.name} untuk melihat seluruh fiturnya.`}>
+      <Button href={withUtm(page.site.url, `${page.id}_cta`)} variant="secondary" external
+        data-track="outbound_click" data-track-location="body">{page.site.label}</Button>
+    </CTABand>
+  </div>
+</section>
+
+<!-- 4. Integrasi: diagram cabang -->
+<section class="section" aria-labelledby="integrasi-title">
+  <div class="container-page flex flex-col gap-8">
+    <Headline
+      id="integrasi-title"
+      align="center"
+      lead="Bisa dipakai bersama produk Trihaka lainnya."
+      rest={`Mulai dari ${page.name}, lalu tambahkan produk lain saat usaha Anda membutuhkannya.`}
+    />
+    <ProductHub current={page.id} />
   </div>
 </section>
 
 <CtaBlock
-  title={`Pelajari ${page.name} lebih lengkap.`}
-  sub={`Kunjungi situs ${page.name} untuk melihat seluruh fitur, atau hubungi kami lewat WhatsApp bila Anda ingin berdiskusi lebih dulu.`}
+  title={`Ceritakan kebutuhan ${audience} Anda.`}
+  sub={`Kami bantu menilai apakah ${page.name} cocok untuk ${audience} Anda, dan apa yang perlu disiapkan.`}
   href={contactHref}
 />

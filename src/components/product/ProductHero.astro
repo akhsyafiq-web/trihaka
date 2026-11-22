@@ -1,0 +1,43 @@
+---
+/**
+ * Hero halaman produk: H1 di kiri, kalimat pembuka dan tombol di kanan, lalu Showcase selebar kolom
+ * (acuan: hero terbelah wonder.design). Berbeda dari hero Beranda yang rata tengah, agar halaman produk
+ * punya bentuk sendiri.
+ */
+import Showcase from '../blocks/Showcase.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  h1: string;
+  lead: string;
+  shot: string;
+}
+const { id, name, h1, lead, shot } = Astro.props;
+---
+<section class="hero" aria-labelledby="produk-h1">
+  <div class="container-page flex flex-col gap-8">
+    <div class="phero">
+      <h1 id="produk-h1" class="th-hl-title th-hl-display text-balance">{h1}</h1>
+      <div class="phero-side">
+        <p class="phero-lead">{lead}</p>
+        <div class="th-hl-actions"><slot name="actions" /></div>
+      </div>
+    </div>
+    <Showcase eager views={[{ value: id, label: name, title: name, slot: shot }]} />
+  </div>
+</section>
+
+<style>
+  .phero { display: grid; gap: 24px; }
+  .phero h1 { margin: 0; }
+  .phero-side { display: flex; flex-direction: column; gap: 16px; }
+  .phero-lead { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink-secondary); text-wrap: pretty; }
+  .phero-side .th-hl-actions { margin-top: 0; }
+  @media (max-width: 767px) { .phero-lead { font-size: 16px; line-height: 24px; } }
+  @media (min-width: 1024px) {
+    .phero { grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+    /* Kalimat pembuka sejajar dengan baris pertama H1 (tinggi baris display 60px, teks 28px). */
+    .phero-side { padding-top: 10px; }
+  }
+</style>

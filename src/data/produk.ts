@@ -10,6 +10,9 @@ interface Item {
   icon: string;
   title: string;
   desc: string;
+  /** Tangkapan layar fitur untuk FeatureSpotlight. Selama kosong, slot placeholder yang tampil. */
+  src?: string;
+  alt?: string;
 }
 
 interface Base {
@@ -131,8 +134,8 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
     shot: 'IPTV',
     whatsappMessage: 'Halo Trihaka, saya ingin menjadwalkan demo IPTV.',
     problems: {
-      title: 'TV kamar bisa menjawab pertanyaan tamu sebelum mereka menelepon resepsionis.',
-      sub: 'Jam sarapan, kata sandi Wi-Fi, jadwal besuk. Informasi seperti ini sering tersebar di kertas atau hanya diketahui petugas.',
+      title: 'Tamu bertanya, TV kamar yang menjawab.',
+      sub: 'Jam sarapan, kata sandi Wi-Fi, jadwal besuk. Informasi seperti ini sering hanya ada di kertas atau diketahui petugas.',
       items: [
         { icon: 'info', title: 'Informasi sulit ditemukan', desc: 'Informasi layanan masih tercetak di kertas atau harus ditanyakan ke petugas.' },
         { icon: 'monitor-play', title: 'Konten tidak seragam', desc: 'Setiap televisi menampilkan pilihan dan tampilan yang berbeda-beda.' },

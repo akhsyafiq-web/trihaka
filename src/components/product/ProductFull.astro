@@ -1,22 +1,30 @@
 ---
 /**
- * Halaman produk lengkap (IPTV, HRIS) dengan susunan v2:
- * hero (Headline display, lalu Showcase), tantangan, FeatureList,
- * integrasi (ProductGrid), segmen, keamanan, Quote, FAQ, lalu penutup "Hubungi Kami".
+ * Halaman produk lengkap (IPTV, HRIS). Setiap section memakai komposisi berbeda agar halaman
+ * tidak berulang (review 22 Nov, acuan wonder.design, clerk.com, attio.com):
+ *
+ * 1. Hero terbelah: H1 kiri, kalimat pembuka dan tombol kanan, lalu Showcase.
+ * 2. Masalah: judul menempel di kiri, daftar pernyataan bernomor di kanan.
+ * 3. Fitur: FeatureSpotlight, daftar pemilih dan pratinjau yang berganti.
+ * 4. Integrasi: ProductHub, diagram cabang ke produk lain.
+ * 5. Segmen: band kanvas selebar layar dengan kolom bergaris vertikal.
+ * 6. Keamanan (bila ada): satu panel berbingkai, judul kiri dan daftar periksa kanan.
+ * 7. Testimoni: Quote rata tengah.
+ * 8. FAQ: judul dan tautan bantuan kiri, accordion kanan.
+ * 9. Penutup "Hubungi Kami".
+ *
  * "Jadwalkan Demo" memakai tombol soft, satu-satunya tombol ungu.
  */
 import { getCollection } from 'astro:content';
 import Headline from '../ui/Headline.astro';
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import FeatureList from '../ui/FeatureList.astro';
-import ProductGrid from '../ui/ProductGrid.astro';
-import Showcase from '../blocks/Showcase.astro';
-import ProductMark from '../ui/ProductMark.astro';
+import ProductHero from './ProductHero.astro';
+import FeatureSpotlight from '../blocks/FeatureSpotlight.astro';
+import ProductHub from '../blocks/ProductHub.astro';
 import Quote from '../blocks/Quote.astro';
 import FaqAccordion from '../blocks/FaqAccordion.astro';
 import CtaBlock from '../blocks/CtaBlock.astro';
-import { NAV } from '../../data/site';
 import type { FullProduct } from '../../data/produk';
 
 interface Props { page: FullProduct }
@@ -26,37 +34,66 @@ const demoHref = `/kontak?produk=${page.id}`;
 const faq = (await getCollection('faq', (f) => f.data.page.includes(page.id)))
   .sort((a, b) => a.data.order - b.data.order)
   .map((f) => f.data);
-const others = NAV.products.filter((p) => p.dot !== page.id);
-const otherList = NAV.products.filter((p) => p.dot !== page.id).map((p) => p.name);
-const otherNames = `${otherList.slice(0, -1).join(', ')}, dan ${otherList.at(-1)}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+const slotFor = (title: string) => `[TANGKAPAN LAYAR ${page.name.toUpperCase()} ${title.toUpperCase()}]`;
 ---
-<!-- Hero produk -->
-<section class="hero" aria-labelledby="produk-h1">
-  <div class="container-page flex flex-col gap-8">
-    <div class="flex flex-col gap-6">
-      <Headline id="produk-h1" size="display" lead={page.h1} body={page.lead}>
-      <Fragment slot="actions">
-        <Button href={demoHref} variant="soft" size="lg">Jadwalkan Demo</Button>
-        <Button href="#fitur" variant="secondary" size="lg">Lihat Fitur</Button>
-      </Fragment>
-    </Headline>
-      <p class="flex items-center gap-3 small text-ink-muted">
-        <ProductMark products={[page.id]} decorative />
-        Bisa dipakai sendiri atau bersama {otherNames}.
-      </p>
+<ProductHero id={page.id} name={page.name} h1={page.h1} lead={page.lead} shot={page.shot}>
+  <Fragment slot="actions">
+    <Button href={demoHref} variant="soft" size="lg">Jadwalkan Demo</Button>
+    <Button href="#fitur" variant="secondary" size="lg">Lihat Fitur</Button>
+  </Fragment>
+</ProductHero>
+
+<!-- 2. Masalah: judul menempel di kiri, pernyataan bernomor di kanan -->
+<section class="section" aria-labelledby="masalah-title">
+  <div class="container-page grid gap-7 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-9">
+        <Headline id="masalah-title" lead={page.problems.title} rest={page.problems.sub} />
+      </div>
     </div>
-    <Showcase eager views={[{ value: page.id, label: page.name, title: page.name, slot: page.shot }]} />
+    <ol class="pfull-problems lg:col-span-7">
+      {page.problems.items.map((it, i) => (
+        <li>
+          <span class="step-num" aria-hidden="true">[{pad(i + 1)}]</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="pfull-problem-title">{it.title}</h3>
+            <p class="body text-ink-secondary text-pretty">{it.desc}</p>
+          </div>
+          <Icon name={it.icon} size={20} class="text-ink-quiet hidden md:block" />
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
-<!-- Masalah yang diselesaikan -->
-<section class="section" aria-labelledby="masalah-title">
+<!-- 3. Fitur: daftar pemilih dan pratinjau -->
+<section id="fitur" class="section scroll-mt-9" aria-labelledby="fitur-title">
   <div class="container-page flex flex-col gap-7">
-    <Headline id="masalah-title" lead={page.problems.title} rest={page.problems.sub} />
-    <ul class="cols md:grid-cols-3">
-      {page.problems.items.map((it) => (
-        <li >
-          <Icon name={it.icon} size={20} />
+    <Headline id="fitur-title" lead={page.features.title} rest={page.features.sub} />
+    <FeatureSpotlight
+      label={`Fitur ${page.name}`}
+      items={page.features.items.map((it) => ({ ...it, slot: slotFor(it.title) }))}
+    />
+  </div>
+</section>
+
+<!-- 4. Integrasi: diagram cabang -->
+<section class="section" aria-labelledby="integrasi-title">
+  <div class="container-page flex flex-col gap-8">
+    <Headline id="integrasi-title" align="center" lead={page.integration.title} rest={page.integration.sub} />
+    <ProductHub current={page.id} notes={page.integration.notes} />
+  </div>
+</section>
+
+<!-- 5. Segmen: band kanvas dengan kolom bergaris vertikal -->
+<section class="section pfull-band" aria-labelledby="segmen-title">
+  <div class="container-page flex flex-col gap-7">
+    <Headline id="segmen-title" lead={page.segments.title} />
+    <ul class="pfull-segments" style={`--n: ${page.segments.items.length}`}>
+      {page.segments.items.map((it) => (
+        <li>
+          <Icon name={it.icon} size={20} class="text-ink-secondary" />
           <h3 class="item-title">{it.title}</h3>
           <p class="item-text">{it.desc}</p>
         </li>
@@ -65,80 +102,48 @@ const otherNames = `${otherList.slice(0, -1).join(', ')}, dan ${otherList.at(-1)
   </div>
 </section>
 
-<!-- Fitur utama -->
-<section id="fitur" class="section scroll-mt-9" aria-labelledby="fitur-title">
-  <div class="container-page flex flex-col gap-7">
-    <Headline id="fitur-title" lead={page.features.title} rest={page.features.sub} />
-    <FeatureList items={page.features.items.map((it) => ({ icon: it.icon, title: it.title, text: it.desc }))} />
-  </div>
-</section>
-
-
-<!-- Integrasi -->
-<section class="section" aria-labelledby="integrasi-title">
-  <div class="container-page flex flex-col gap-7">
-    <Headline id="integrasi-title" lead={page.integration.title} rest={page.integration.sub} />
-    <ProductGrid
-      columns={others.length}
-      items={others.map((p) => ({
-        name: p.name,
-        icon: p.icon,
-        description: p.desc,
-        audience: page.integration.notes[p.dot],
-        href: p.href,
-      }))}
-    />
-  </div>
-</section>
-
-<!-- Segmen pengguna -->
-<section class="section" aria-labelledby="segmen-title">
-  <div class="container-page grid gap-7 lg:grid-cols-12">
-    <div class="lg:col-span-5">
-      <Headline id="segmen-title" lead={page.segments.title} />
-    </div>
-    <ul class="rows lg:col-span-7">
-      {page.segments.items.map((it) => (
-        <li >
-          <h3 class="item-title flex items-center gap-2"><Icon name={it.icon} size={20} class="text-ink-secondary" />{it.title}</h3>
-          <p class="item-text">{it.desc}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<!-- Kepercayaan -->
+<!-- 6. Keamanan: panel berbingkai -->
 {page.trust && (
   <section class="section" aria-labelledby="kepercayaan-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline id="kepercayaan-title" lead={page.trust.title} rest={page.trust.sub} />
-      <ul class="cols md:grid-cols-3">
-        {page.trust.items.map((it) => (
-          <li >
-            <Icon name={it.icon} size={20} />
-            <h3 class="item-title">{it.title}</h3>
-            <p class="item-text">{it.desc}</p>
-          </li>
-        ))}
-      </ul>
+    <div class="container-page">
+      <div class="pfull-trust">
+        <div class="flex flex-col gap-4">
+          <Icon name="shield-check" size={24} class="text-ink" />
+          <h2 id="kepercayaan-title" class="title-s text-balance">{page.trust.title}</h2>
+          <p class="body text-ink-secondary text-pretty">{page.trust.sub}</p>
+        </div>
+        <ul class="pfull-checks">
+          {page.trust.items.map((it) => (
+            <li>
+              <Icon name={it.icon} size={20} class="text-ink-secondary" />
+              <div class="flex flex-col gap-1">
+                <h3 class="item-title">{it.title}</h3>
+                <p class="item-text">{it.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 )}
 
-<!-- Testimoni -->
+<!-- 7. Testimoni -->
 <section class="section" aria-label="Testimoni pengguna">
   <div class="container-page">
     <Quote quote={page.testimonial.quote} name={page.testimonial.name} role={page.testimonial.role} />
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- 8. FAQ -->
 {faq.length > 0 && (
   <section class="section" aria-labelledby="faq-title">
     <div class="container-page grid gap-7 lg:grid-cols-12">
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-4 flex flex-col gap-4">
         <Headline id="faq-title" lead={`Pertanyaan seputar ${page.name}.`} />
+        <p class="body text-ink-secondary">
+          Pertanyaan Anda belum ada di sini? <a href={demoHref} class="text-ink underline underline-offset-2">Tanyakan langsung ke tim kami</a>.
+        </p>
       </div>
       <div class="lg:col-span-8"><FaqAccordion items={faq} /></div>
     </div>
@@ -150,3 +155,37 @@ const otherNames = `${otherList.slice(0, -1).join(', ')}, dan ${otherList.at(-1)
   sub="Jadwalkan demo bersama tim kami. Kami akan menyesuaikan demonya dengan alur kerja usaha Anda."
   href={demoHref}
 />
+
+<style>
+  /* Masalah: pernyataan bernomor, ukuran lebih besar dari daftar biasa. */
+  .pfull-problems { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .pfull-problems > li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; padding-block: 32px; border-bottom: 1px solid var(--line); }
+  .pfull-problems .step-num { padding-top: 6px; }
+  .pfull-problem-title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 450; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+  @media (max-width: 767px) {
+    .pfull-problems > li { grid-template-columns: 40px minmax(0, 1fr); padding-block: 24px; }
+    .pfull-problem-title { font-size: 19px; line-height: 26px; }
+  }
+
+  /* Segmen: band kanvas yang memotong rel, kolom dipisah garis vertikal. */
+  .pfull-band { background: var(--canvas); }
+  .pfull-segments { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .pfull-segments > li { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .pfull-segments > li > :global(.th-icon) { margin-bottom: 8px; }
+  @media (min-width: 768px) {
+    .pfull-segments { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-bottom: 0; }
+    .pfull-segments > li { padding: 32px 32px 8px; border-bottom: 0; }
+    .pfull-segments > li:first-child { padding-left: 0; }
+    .pfull-segments > li + li { border-left: 1px solid var(--line); }
+  }
+
+  /* Keamanan: satu panel berbingkai. */
+  .pfull-trust { display: grid; gap: 32px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--raised); }
+  .pfull-checks { list-style: none; margin: 0; padding: 0; }
+  .pfull-checks > li { display: flex; gap: 12px; padding-block: 16px; border-top: 1px solid var(--line-subtle); }
+  .pfull-checks > li:first-child { border-top: 0; padding-top: 0; }
+  .pfull-checks :global(.th-icon) { margin-top: 2px; flex: none; }
+  @media (min-width: 1024px) {
+    .pfull-trust { grid-template-columns: 5fr 7fr; gap: 64px; padding: 48px; }
+  }
+</style>

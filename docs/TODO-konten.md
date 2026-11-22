@@ -124,3 +124,25 @@ Gambar besar rasio 16:10, gambar modul rasio 4:3. Isi `src` dan `alt` di data `t
 | `[TANGKAPAN LAYAR HRIS]` | Layar utama HRIS | Placeholder |
 | `[TANGKAPAN LAYAR ABSENSI]` | Absensi HRIS di ponsel | Placeholder |
 | `[TANGKAPAN LAYAR CUTI]` | Pengajuan cuti dan izin HRIS | Placeholder |
+
+### Halaman produk, FeatureSpotlight (`src/components/blocks/FeatureSpotlight.astro`)
+
+Nama slot dibentuk otomatis dari nama produk dan judul fitur di `src/data/produk.ts`. Isi `src` dan `alt` per fitur bila gambar sudah ada.
+
+| Placeholder | Isi yang dibutuhkan | Status |
+| --- | --- | --- |
+| `[TANGKAPAN LAYAR HRIS ABSENSI]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR HRIS CUTI]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR HRIS JADWAL SHIFT]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR HRIS PAYROLL]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR HRIS DATA KARYAWAN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR HRIS LAPORAN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR IPTV KONTEN DAN HIBURAN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR IPTV INFORMASI TAMU ATAU PASIEN]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR IPTV PENGELOLAAN TERPUSAT]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR WILLA KAMAR DAN RESERVASI]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR WILLA PEMESANAN LANGSUNG]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR WILLA SITUS, MAIL, DAN HOSTING]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR NAVAPOS TRANSAKSI DAN STRUK]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR NAVAPOS STOK]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
+| `[TANGKAPAN LAYAR NAVAPOS PEMESANAN LEWAT QR]` | Tangkapan layar fitur di FeatureSpotlight, rasio 16:10 | Placeholder |
