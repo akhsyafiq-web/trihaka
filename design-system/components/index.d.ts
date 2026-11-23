@@ -7,7 +7,7 @@ export interface IconTileProps { name: IconName; label?: string; className?: str
 export declare function IconTile(props: IconTileProps): React.ReactElement;
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** primary = gelap (aksi utama). soft = satu-satunya tombol ungu, untuk "Jadwalkan Demo". */
+  /** primary = ungu berkilap (aksi utama). soft = ungu lembut, untuk "Jadwalkan Demo". */
   variant?: 'primary' | 'secondary' | 'soft' | 'ghost' | 'link';
   size?: 'sm' | 'md' | 'lg';
   icon?: IconName;

@@ -1,6 +1,6 @@
 # Trihaka
 
-Sistem desain untuk trihaka.id: putih, tenang, dan lega. Struktur halamannya mengikuti attio.com dan cap.so. Warna dasarnya netral dingin, tombol utamanya gelap, dan ungu logo Trihaka (#A71281) hanya muncul sebagai tanda kecil.
+Sistem desain untuk trihaka.id: putih, tenang, dan lega. Struktur halamannya mengikuti attio.com dan cap.so. Warna dasarnya netral dingin, tombol utamanya ungu logo Trihaka (#A71281) yang berkilap, dan di luar tombol itu ungu hanya muncul sebagai tanda kecil.
 
 ## Rasa
 
@@ -15,10 +15,12 @@ Hampir semua permukaan memakai netral. Ungu adalah tanda tangan, bukan latar.
 | Permukaan | `page`, `canvas`, `canvas-deep`, `raised` |
 | Teks | `ink`, `ink-secondary`, `ink-muted`, dan `ink-quiet` untuk lanjutan judul dua nada (hanya 24px ke atas) |
 | Garis | `line-subtle`, `line`, dan `line-control` untuk kolom formulir |
-| Aksi | `primary` (gelap) dan `on-primary` |
+| Aksi | Tombol utama memakai `brand` (berkilap) dan `on-primary`. Token `primary` (gelap) tetap ada untuk permukaan gelap seperti simpul ProductHub |
 | Tanda merek | `brand`, `brand-soft`, `brand-line` |
 
-Ungu hanya boleh muncul di enam tempat: Tag, ikon di FeatureList dan IconTile, garis Stat, tombol `soft` ("Jadwalkan Demo"), titik logo di Navbar, dan cincin fokus. Di luar itu, ungu tidak dipakai. Dalam satu layar, luas warna ungu jangan melebihi luas satu tombol.
+Ungu boleh muncul di tujuh tempat: tombol utama ("Hubungi Kami"), Tag, ikon di FeatureList dan IconTile, garis Stat, tombol `soft` ("Jadwalkan Demo"), titik logo di Navbar, dan cincin fokus. Di luar itu, ungu tidak dipakai. Dalam satu layar, ungu solid hanya di tombol utama: tombol di Navbar dan satu tombol utama di konten.
+
+Tombol utama (keputusan pemilik, 23 November 2026) memakai teknik tombol wonder.design dengan warna Trihaka: dasar `brand` tanpa campuran (sudah pekat), gradien vertikal 8% lebih gelap, kilap putih di separuh atas, garis dalam putih di tepi atas. Hover `brightness(1.06)`, tekan `brightness(0.96)` dan turun 0,5px, transisi 150 ms. Kode ada di `components/bundle.css`.
 
 Warna sub brand (`willa`, `navapos`, `iptv`, `hris`) hanya untuk logo dan ilustrasi produk, tidak untuk komponen situs.
 

@@ -6,7 +6,7 @@ Situs company profile PT Tritama Hasil Karya Bersama (Trihaka) untuk trihaka.id.
 
 - `docs/PRD.md`: sitemap, isi per halaman, kebutuhan fungsional, dan fase rilis. Ikuti Fase 1 (MVP) lebih dulu.
 - `design-system/`: token, panduan merek, dan komponen. Baca `design-system/README.md` sebelum menulis UI.
-- Bila PRD dan design system berbeda, **design system v2 yang berlaku**. Arahnya putih dan tenang (acuan attio.com dan cap.so). Tombol utama berwarna gelap (`--primary`), bukan ungu. Ungu #A71281 (`--brand`) hanya tanda kecil di enam tempat yang tercantum di `design-system/README.md`. Bagian "Arah Visual" di PRD sudah usang.
+- Bila PRD dan design system berbeda, **design system v2 yang berlaku**. Arahnya putih dan tenang (acuan attio.com dan cap.so). Tombol utama (`th-btn-primary`) berwarna ungu #A71281 (`--brand`) berkilap, mengikuti teknik tombol wonder.design (keputusan pemilik 23 November 2026). Di luar tombol utama, ungu hanya tanda kecil di tempat yang tercantum di `design-system/README.md`. Bagian "Arah Visual" di PRD sudah usang.
 - Susun halaman memakai tabel "Susunan halaman" di `design-system/README.md`: Headline dua nada, Showcase untuk tangkapan layar, ProductGrid, FeatureList, Stat, Quote, FAQ, CTABand, Footer. Satu jenis susunan per halaman, CTA utama selalu "Hubungi Kami".
 
 ## Stack
