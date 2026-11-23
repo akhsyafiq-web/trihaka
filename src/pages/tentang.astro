@@ -1,17 +1,17 @@
 ---
 /**
- * Tentang Kami dengan susunan v2: hero, empat kata (IconTile), cerita bernomor, kepribadian (FeatureList),
+ * Tentang Kami dengan susunan v2: hero, empat kata (ValueCards, kartu tajam berdecorator kisi), cerita bernomor, kepribadian (FeatureList),
  * tim inti, angka kunci (Stat) dan lokasi, lalu penutup "Hubungi Kami". Blok investor tidak dipakai.
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
-import IconTile from '../components/ui/IconTile.astro';
 import Icon from '../components/ui/Icon.astro';
 import Stat from '../components/ui/Stat.astro';
 import FeatureList from '../components/ui/FeatureList.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
+import ValueCards from '../components/blocks/ValueCards.astro';
 import { SITE } from '../data/site';
 
 const stats = (await getCollection('stats')).sort((a, b) => a.data.order - b.data.order).map((s) => s.data);
@@ -72,16 +72,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <!-- Empat kata -->
   <section class="section" aria-labelledby="nilai-title">
     <div class="container-page flex flex-col gap-7">
-      <Headline id="nilai-title" tag="Brand Foundation" lead="Empat kata yang memandu cara kami bekerja." />
-      <ul class="words">
-        {values.map((v) => (
-          <li >
-            <IconTile name={v.icon} />
-            <h3 class="item-title">{v.name}</h3>
-            <p class="item-text">{v.desc}</p>
-          </li>
-        ))}
-      </ul>
+      <Headline id="nilai-title" align="center" tag="Brand Foundation" lead="Empat kata yang memandu cara kami bekerja." />
+      <ValueCards items={values} />
     </div>
   </section>
 

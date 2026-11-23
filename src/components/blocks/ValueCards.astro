@@ -1,0 +1,58 @@
+---
+/**
+ * ValueCards: kartu nilai berpusat dengan "decorator" kisi (acuan struktur: 21st.dev features-2
+ * oleh meschacirung), dibuat ulang di Astro dengan token design system.
+ *
+ * Bedanya dari acuan: semua sudut tajam (radius 0), mengikuti identitas situs yang dibangun dari garis
+ * tipis dan rel lurus. Kisi di decorator memakai garis `line` yang sama dengan rel halaman dan kisi
+ * cetak biru di band "Sistem khusus", jadi motifnya menyambung, bukan hiasan baru (antislop R-07, R-31).
+ *
+ * Susunan: satu kolom di seluler, dua kolom mulai 640px, empat kolom mulai 1024px.
+ */
+import Icon from '../ui/Icon.astro';
+
+interface Value { icon: string; name: string; desc: string }
+interface Props { items: Value[]; class?: string }
+const { items, class: className } = Astro.props;
+---
+<ul class:list={['vc', className]} role="list">
+  {items.map((v) => (
+    <li class="vc-card">
+      <div class="vc-deco" aria-hidden="true">
+        <div class="vc-grid"></div>
+        <div class="vc-icon"><Icon name={v.icon} size={24} /></div>
+      </div>
+      <h3 class="vc-title">{v.name}</h3>
+      <p class="vc-text">{v.desc}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .vc { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 16px; max-width: 24rem; }
+  .vc-card { display: flex; flex-direction: column; align-items: center; padding: 32px 24px 36px; text-align: center; background: var(--canvas); border-radius: 0; }
+
+  /* Decorator: kisi 24px yang memudar ke tepi dalam bentuk elips, kotak ikon tajam di tengah. */
+  .vc-deco { position: relative; width: 144px; height: 144px; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 70%, transparent 100%); }
+  .vc-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line-control) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line-control) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: .28;
+  }
+  .vc-icon {
+    position: absolute; inset: 0; margin: auto; width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--page); color: var(--brand);
+    border-top: 1px solid var(--line-control); border-left: 1px solid var(--line-control);
+    border-radius: 0;
+  }
+
+  .vc-title { margin: 20px 0 0; font-size: 17px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+  .vc-text { margin: 8px 0 0; max-width: 28ch; font-size: 14px; line-height: 22px; color: var(--ink-muted); text-wrap: pretty; }
+
+  @media (min-width: 640px) { .vc { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; } }
+  @media (min-width: 1024px) { .vc { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+</style>
