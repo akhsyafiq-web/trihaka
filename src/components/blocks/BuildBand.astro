@@ -1,0 +1,307 @@
+---
+/**
+ * BuildBand: band gelap "Sistem khusus" di Beranda. Teks dan satu CTA di kiri, kanvas partikel di kanan.
+ *
+ * Acuan: section "SDK. API. MCP." di attio.com (band gelap, kisi garis putus-putus, gambar garis logo
+ * yang tersusun saat masuk layar) dan konsep partikel bencho.dev/blocks/particles (titik menyebar dari
+ * kursor lalu kembali, klik melempar titik dan menyusunnya menjadi bentuk berikutnya). Kodenya ditulis
+ * sendiri, bukan salinan.
+ *
+ * Alasan (antislop R-07, R-19, R-31):
+ * - Kisi garis gaya cetak biru menyampaikan isi section: sistem yang dirancang dan dibangun dari awal.
+ * - Partikel yang tersusun menjadi logo Trihaka, lalu menjadi ikon empat produk saat diklik,
+ *   memperlihatkan "dibangun dari bagian-bagian". Gerak hanya berjalan saat section terlihat,
+ *   tidak berulang sendiri, dan berhenti total di prefers-reduced-motion.
+ *
+ * Warna memakai token tema gelap design system (`data-theme="dark"`), tanpa hex baru.
+ * Bentuk pertama adalah logo-icon resmi Trihaka (design-system/assets/trihaka-icon.svg).
+ * SVG bentuk harus berisi putih, karena titik diambil dari piksel yang tidak transparan.
+ */
+import Headline from '../ui/Headline.astro';
+import Button from '../ui/Button.astro';
+// Logo-icon resmi Trihaka (isi putih), dari pemilik 23 November 2026.
+import logoSvg from '../../../design-system/assets/trihaka-icon.svg?raw';
+
+const icons = import.meta.glob<string>('/design-system/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const iconSvg = (name: string) => {
+  const raw = icons[`/design-system/icons/${name}.svg`];
+  const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+};
+
+const shapes = [
+  { label: 'Trihaka', svg: logoSvg },
+  { label: 'Willa', svg: iconSvg('hotel') },
+  { label: 'Navapos', svg: iconSvg('store') },
+  { label: 'IPTV', svg: iconSvg('tv') },
+  { label: 'HRIS', svg: iconSvg('users') },
+];
+---
+<section class="bb" data-theme="dark" aria-labelledby="layanan-title">
+  <div class="container-page bb-frame">
+    <div class="bb-cols" aria-hidden="true"></div>
+    <svg class="bb-grid" aria-hidden="true" focusable="false">
+      <line class="bb-h" x1="0" y1="12.5%" x2="100%" y2="12.5%" />
+      <line class="bb-h" x1="0" y1="87.5%" x2="100%" y2="87.5%" />
+    </svg>
+
+    <div class="bb-text">
+      <Headline
+        id="layanan-title"
+        lead="Sistem khusus, dibangun bersama tim Anda."
+        rest="Bila kebutuhan Anda belum terjawab oleh produk kami, kami merancang dan membangunnya dari awal."
+      >
+        <Fragment slot="actions">
+          <Button href="/layanan" variant="secondary">Lihat layanan dan proses kerja</Button>
+        </Fragment>
+      </Headline>
+    </div>
+
+    <div class="bb-art" data-bb-art data-shapes={JSON.stringify(shapes)}>
+      <svg class="bb-lattice" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <line x1="60" y1="-40" x2="360" y2="500" /><line x1="240" y1="-40" x2="540" y2="500" />
+        <line x1="420" y1="-40" x2="720" y2="500" /><line x1="-120" y1="-40" x2="180" y2="500" />
+        <line x1="540" y1="-40" x2="240" y2="500" /><line x1="360" y1="-40" x2="60" y2="500" />
+        <line x1="720" y1="-40" x2="420" y2="500" /><line x1="180" y1="-40" x2="-120" y2="500" />
+      </svg>
+      <canvas class="bb-canvas" aria-hidden="true"></canvas>
+      <span class="bb-corner bb-tl" aria-hidden="true"></span><span class="bb-corner bb-tr" aria-hidden="true"></span>
+      <span class="bb-corner bb-bl" aria-hidden="true"></span><span class="bb-corner bb-br" aria-hidden="true"></span>
+      <p class="bb-caption" aria-hidden="true"><span data-bb-label>[01] Trihaka</span><span class="bb-hint">Klik atau ketuk untuk menyusun ulang</span></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Shape = { label: string; svg: string };
+  type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; on: boolean };
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const loadImage = (svg: string) =>
+    new Promise<HTMLImageElement>((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    });
+
+  /** Ambil titik dari bentuk: gambar SVG ke kanvas tersembunyi lalu baca piksel pada kisi `gap`. */
+  const sample = (img: HTMLImageElement, w: number, h: number, gap: number) => {
+    // Pertahankan rasio bentuk (logo Trihaka 38:49), muat di kotak 70% dari sisi terpendek.
+    const box = Math.min(w, h) * 0.7;
+    const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+    const dw = ratio >= 1 ? box : box * ratio;
+    const dh = ratio >= 1 ? box / ratio : box;
+    const off = document.createElement('canvas');
+    off.width = Math.ceil(w);
+    off.height = Math.ceil(h);
+    const ctx = off.getContext('2d', { willReadFrequently: true })!;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    const data = ctx.getImageData(0, 0, off.width, off.height).data;
+    const pts: [number, number][] = [];
+    for (let y = gap / 2; y < off.height; y += gap) {
+      for (let x = gap / 2; x < off.width; x += gap) {
+        if (data[(Math.floor(y) * off.width + Math.floor(x)) * 4 + 3] > 128) pts.push([x, y]);
+      }
+    }
+    return pts;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-bb-art]').forEach(async (art) => {
+    const canvas = art.querySelector('canvas')!;
+    const label = art.querySelector<HTMLElement>('[data-bb-label]')!;
+    const ctx = canvas.getContext('2d')!;
+    const shapes: Shape[] = JSON.parse(art.dataset.shapes ?? '[]');
+    const images = await Promise.all(shapes.map((s) => loadImage(s.svg)));
+
+    let w = 0, h = 0, dpr = 1, gap = 7;
+    let targets: [number, number][][] = [];
+    let ps: P[] = [];
+    let current = 0;
+    let running = false;
+    let visible = false;
+    let raf = 0;
+    const pointer = { x: -9999, y: -9999, active: false };
+    const styles = getComputedStyle(art);
+    const dot = styles.getPropertyValue('--bb-dot').trim() || 'gray';
+    const dotHot = styles.getPropertyValue('--bb-dot-hot').trim() || 'white';
+
+    const assign = (index: number, scatter: boolean) => {
+      const t = targets[index];
+      // Titik berlebih menumpang ke target acak dan disembunyikan, agar jumlah titik tetap.
+      const need = Math.max(t.length, ps.length);
+      while (ps.length < need) {
+        ps.push({ x: Math.random() * w, y: scatter ? h + Math.random() * 80 : Math.random() * h, vx: 0, vy: 0, tx: 0, ty: 0, on: true });
+      }
+      const order = t.map((_, i) => i).sort(() => Math.random() - 0.5);
+      ps.forEach((p, i) => {
+        const k = i < t.length ? order[i] : order[i % t.length];
+        p.tx = t[k][0];
+        p.ty = t[k][1];
+        p.on = i < t.length;
+      });
+      label.textContent = `[${String(index + 1).padStart(2, '0')}] ${shapes[index].label}`;
+    };
+
+    const resize = () => {
+      const r = art.getBoundingClientRect();
+      w = r.width;
+      h = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      // Kisi rapat agar garis logo yang tipis tetap terbaca tegas.
+      gap = w < 480 ? 4 : 5;
+      targets = images.map((img) => sample(img, w, h, gap));
+      assign(current, false);
+      if (reduce.matches) ps.forEach((p) => { p.x = p.tx; p.y = p.ty; });
+      draw();
+    };
+
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      for (const p of ps) {
+        if (!p.on && Math.abs(p.x - p.tx) + Math.abs(p.y - p.ty) < 2) continue;
+        const speed = Math.abs(p.vx) + Math.abs(p.vy);
+        ctx.fillStyle = speed > 2 ? dotHot : dot;
+        ctx.globalAlpha = p.on ? 1 : 0.35;
+        ctx.fillRect(p.x - 0.9, p.y - 0.9, 1.8, 1.8);
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const step = () => {
+      const R = 70;
+      let moving = 0;
+      for (const p of ps) {
+        // Pegas ke target, redaman, lalu dorongan menjauhi kursor.
+        p.vx += (p.tx - p.x) * 0.045;
+        p.vy += (p.ty - p.y) * 0.045;
+        if (pointer.active) {
+          const dx = p.x - pointer.x, dy = p.y - pointer.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < R * R && d2 > 0.01) {
+            const d = Math.sqrt(d2), f = (1 - d / R) * 2.2;
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        }
+        p.vx *= 0.82;
+        p.vy *= 0.82;
+        p.x += p.vx;
+        p.y += p.vy;
+        moving += Math.abs(p.vx) + Math.abs(p.vy);
+      }
+      draw();
+      // Berhenti sendiri saat semua titik diam dan kursor tidak di atas kanvas.
+      if (moving < ps.length * 0.02 && !pointer.active) { running = false; return; }
+      raf = requestAnimationFrame(step);
+    };
+
+    const start = () => {
+      if (reduce.matches || running || !visible) return;
+      running = true;
+      raf = requestAnimationFrame(step);
+    };
+
+    const shockwave = (x: number, y: number) => {
+      for (const p of ps) {
+        const dx = p.x - x, dy = p.y - y;
+        const d = Math.max(Math.hypot(dx, dy), 1);
+        const f = Math.min(260 / d, 18);
+        p.vx += (dx / d) * f;
+        p.vy += (dy / d) * f;
+      }
+    };
+
+    const next = (x: number, y: number) => {
+      current = (current + 1) % shapes.length;
+      if (reduce.matches) {
+        assign(current, false);
+        ps.forEach((p) => { p.x = p.tx; p.y = p.ty; });
+        draw();
+        return;
+      }
+      shockwave(x, y);
+      setTimeout(() => { assign(current, false); start(); }, 260);
+      start();
+    };
+
+    const local = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    art.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const p = local(e);
+      pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+      start();
+    });
+    art.addEventListener('pointerleave', () => { pointer.active = false; pointer.x = pointer.y = -9999; });
+    art.addEventListener('pointerdown', (e) => { const p = local(e); next(p.x, p.y); });
+
+    // Masuk layar pertama kali: titik naik dari bawah dan tersusun menjadi logo (seperti gambar garis Attio).
+    let entered = false;
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible && !entered) {
+        entered = true;
+        if (!reduce.matches) {
+          ps = [];
+          assign(current, true);
+        }
+      }
+      if (visible) start(); else { cancelAnimationFrame(raf); running = false; }
+    }, { threshold: 0.2 });
+
+    resize();
+    io.observe(art);
+    let t = 0;
+    new ResizeObserver(() => { clearTimeout(t); t = window.setTimeout(resize, 120); }).observe(art);
+  });
+</script>
+
+<style>
+  .bb { position: relative; background: var(--page); color: var(--ink); overflow: hidden; }
+  .bb-frame { position: relative; display: grid; padding-block: var(--space-8); }
+  /* Kisi cetak biru: garis tegak putus-putus tiap 64px dan dua garis datar. */
+  .bb-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* Garis tegak: garis 1px tiap 64px, lalu dipotong menjadi putus-putus 4/6 lewat mask. */
+  .bb-cols {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+    background-size: 64px 100%;
+    -webkit-mask-image: linear-gradient(to bottom, black 4px, transparent 4px);
+    -webkit-mask-size: 100% 10px;
+    mask-image: linear-gradient(to bottom, black 4px, transparent 4px);
+    mask-size: 100% 10px;
+  }
+  .bb-grid line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 6; }
+
+  .bb-text { position: relative; display: flex; align-items: center; padding: 48px 24px; background: var(--page); border: 1px solid var(--line); }
+
+  .bb-art {
+    --bb-dot: var(--ink-muted);
+    --bb-dot-hot: var(--ink);
+    position: relative; min-height: 340px; cursor: pointer; touch-action: pan-y;
+    border: 1px solid var(--line); border-top: 0; background: var(--page);
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .bb-lattice { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bb-lattice line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
+  .bb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Titik sudut: kotak kecil seperti simpul pada gambar garis Attio. */
+  .bb-corner { position: absolute; width: 5px; height: 5px; background: var(--ink-quiet); }
+  .bb-tl { top: -3px; left: -3px; } .bb-tr { top: -3px; right: -3px; }
+  .bb-bl { bottom: -3px; left: -3px; } .bb-br { bottom: -3px; right: -3px; }
+  .bb-caption { position: absolute; left: 16px; right: 16px; bottom: 12px; margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); pointer-events: none; }
+
+  @media (min-width: 1024px) {
+    .bb-frame { grid-template-columns: 1fr 1fr; padding-block: var(--space-9); }
+    .bb-text { padding: 64px 48px; min-height: 460px; }
+    .bb-art { min-height: 460px; border-top: 1px solid var(--line); border-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bb-hint { display: none; } }
+</style>

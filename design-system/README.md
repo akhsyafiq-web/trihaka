@@ -18,7 +18,7 @@ Hampir semua permukaan memakai netral. Ungu adalah tanda tangan, bukan latar.
 | Aksi | Tombol utama memakai `brand` (berkilap) dan `on-primary`. Token `primary` (gelap) tetap ada untuk permukaan gelap seperti simpul ProductHub |
 | Tanda merek | `brand`, `brand-soft`, `brand-line` |
 
-Ungu boleh muncul di tujuh tempat: tombol utama ("Hubungi Kami"), Tag, ikon di FeatureList dan IconTile, garis Stat, tombol `soft` ("Jadwalkan Demo"), titik logo di Navbar, dan cincin fokus. Di luar itu, ungu tidak dipakai. Dalam satu layar, ungu solid hanya di tombol utama: tombol di Navbar dan satu tombol utama di konten.
+Ungu boleh muncul di tujuh tempat: tombol utama ("Hubungi Kami"), Tag, ikon di FeatureList dan IconTile, garis Stat, tombol `soft` ("Jadwalkan Demo"), logo-icon di Navbar dan Footer, dan cincin fokus. Di luar itu, ungu tidak dipakai. Dalam satu layar, ungu solid hanya di tombol utama: tombol di Navbar dan satu tombol utama di konten.
 
 Tombol utama (keputusan pemilik, 23 November 2026) memakai teknik tombol wonder.design dengan warna Trihaka: dasar `brand` tanpa campuran (sudah pekat), gradien vertikal 8% lebih gelap, kilap putih di separuh atas, garis dalam putih di tepi atas. Hover `brightness(1.06)`, tekan `brightness(0.96)` dan turun 0,5px, transisi 150 ms. Kode ada di `components/bundle.css`.
 
@@ -68,7 +68,7 @@ Mengikuti Tone of Voice Brand Foundation: bahasa Indonesia baku yang hangat, "ka
 
 ## Logo
 
-Logo resmi belum ada di sistem ini. Unggah versi SVG ke grup **Logos**. Sampai saat itu, Navbar dan Footer memakai kotak ungu kecil sebagai pengganti.
+Logo-icon resmi Trihaka ada di `assets/trihaka-icon.svg` (rasio 38:49, isi putih, diterima 23 November 2026). Di situs, logo dirender oleh `LogoMark` dengan warna `brand` di Navbar dan Footer, dipakai sebagai favicon, dan menjadi bentuk pertama kanvas partikel di Beranda. Wordmark resmi belum ada, jadi nama "trihaka" ditulis dengan Geist di sebelah logo.
 
 ## Komponen
 

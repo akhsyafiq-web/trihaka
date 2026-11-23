@@ -1,0 +1,28 @@
+---
+/**
+ * LogoMark: logo-icon resmi Trihaka (design-system/assets/trihaka-icon.svg, rasio 38:49), dirender inline
+ * dengan `currentColor` agar warnanya mengikuti token (`--brand` di Navbar dan Footer).
+ * Dekoratif: nama "Trihaka" selalu tertulis di sebelahnya atau di aria-label tautannya.
+ */
+import raw from '../../../design-system/assets/trihaka-icon.svg?raw';
+
+interface Props { height?: number; class?: string }
+const { height = 18, class: className } = Astro.props;
+const width = Math.round((height * 38) / 49 * 10) / 10;
+const inner = raw
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/fill="white"/g, 'fill="currentColor"')
+  .trim();
+---
+<svg
+  class:list={['th-logo', className]}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 38 49"
+  width={width}
+  height={height}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  set:html={inner}
+/>

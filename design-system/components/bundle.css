@@ -149,7 +149,7 @@ select.th-input { appearance: none; padding-right: 32px; }
 /* Navbar */
 .th-nav { display: flex; align-items: center; gap: 32px; height: 60px; padding: 0 24px; background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .th-nav-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
-.th-nav-mark { width: 14px; height: 14px; border-radius: 4px; background: var(--brand); display: inline-block; }
+.th-nav-mark { flex: none; color: var(--brand); display: block; }
 .th-nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .th-nav-link { display: inline-flex; align-items: center; gap: 2px; padding: 6px 10px; border-radius: var(--radius-md); font-size: 14px; line-height: 20px; font-weight: 450; color: var(--ink-secondary); text-decoration: none; }
 .th-nav-link:hover, .th-nav-link[aria-current="page"] { color: var(--ink); }

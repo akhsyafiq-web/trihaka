@@ -6,11 +6,11 @@ Daftar placeholder di situs yang menunggu data atau konfirmasi tim Trihaka. Cari
 
 | Item | Lokasi | Status |
 | --- | --- | --- |
-| Logo resmi Trihaka (SVG, versi ikon dan wordmark) | `src/components/layout/Navbar.astro`, `Footer.astro`, `public/favicon.svg` | Sementara memakai kotak ungu |
+| Logo resmi Trihaka (SVG, versi ikon dan wordmark) | `src/components/layout/Navbar.astro`, `Footer.astro`, `public/favicon.svg` | Logo-icon sudah ada di `design-system/assets/trihaka-icon.svg` (23 Nov), dipakai di Navbar, Footer, favicon, dan kanvas partikel Beranda. Wordmark resmi belum ada, sementara memakai teks "trihaka" |
 | Nomor WhatsApp bisnis | `src/data/site.ts` (`whatsappNumber`) | Kosong. Tombol WhatsApp membuka pemilih kontak |
 | Email kontak | `src/data/site.ts` (`email`) | Kosong |
 | Alamat kantor Yogyakarta | `src/data/site.ts` (`address`) | Placeholder |
-| Gambar Open Graph final | `public/og/default.png` | Versi sementara dengan logo pengganti |
+| Gambar Open Graph final | `public/og/default.png` | Versi sementara dengan logo pengganti. Perlu dibuat ulang dengan logo-icon resmi |
 
 ## Beranda
 
@@ -22,7 +22,7 @@ Daftar placeholder di situs yang menunggu data atau konfirmasi tim Trihaka. Cari
 | Mega-menu | Deskripsi, kemampuan, dan segmen tiap produk | `src/content/products.json` | Disusun dari PRD dan pemetaan ikon. Perlu dikonfirmasi tim produk. ProductGrid dihapus dari Beranda pada 22 Nov |
 | 4. Fitur per produk | Kalimat bab dan dua modul per produk (ProductTour) | `src/pages/index.astro` (`tour`) | Dari PRODUCTTOUR-SPEC. Perlu dikonfirmasi tim produk. Gambar lihat "Ditambahkan selama build" |
 | 5. Solusi | Kombinasi produk per industri | `src/pages/index.astro` (`solutions`) | Perlu dikonfirmasi. Belum ditautkan karena halaman Solusi masuk Fase 2 |
-| 6. Layanan | Deskripsi lima layanan | `src/pages/index.astro` (`services`) | Perlu dikonfirmasi |
+| 5. Layanan | Band gelap "Sistem khusus" dengan satu CTA ke /layanan | `src/components/blocks/BuildBand.astro` | Daftar lima layanan dihapus dari Beranda pada 23 Nov |
 | (dihapus) | Empat kata | Pindah sepenuhnya ke Tentang Kami pada 22 Nov | |
 | 8. Angka | Jumlah properti Willa, outlet Navapos, proyek kustom | `src/content/stats.json` | `[ANGKA]`. Hanya "2020" yang sudah pasti |
 | 8. Studi kasus | Nama klien, metrik, judul, ringkasan, kutipan, nama dan jabatan | `src/content/cases.json` | Seluruhnya placeholder |

@@ -12,6 +12,7 @@ import Quote from '../components/blocks/Quote.astro';
 import LogoStrip from '../components/blocks/LogoStrip.astro';
 import FaqAccordion from '../components/blocks/FaqAccordion.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
+import BuildBand from '../components/blocks/BuildBand.astro';
 
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
 
@@ -104,13 +105,6 @@ const solutions = [
   },
 ] as const;
 
-const services = [
-  { name: 'Website', desc: 'Situs perusahaan dan landing page yang cepat dimuat dan bisa diperbarui tim Anda sendiri.' },
-  { name: 'CMS', desc: 'Pengelolaan konten yang mengikuti alur persetujuan di tim Anda.' },
-  { name: 'Admin tool', desc: 'Dasbor internal untuk data dan proses yang belum tertangani sistem yang ada.' },
-  { name: 'IoT', desc: 'Data dari perangkat dan sensor di lapangan, terbaca di sistem yang Anda pakai.' },
-  { name: 'UI/UX', desc: 'Riset pengguna dan desain antarmuka, sebelum satu baris kode ditulis.' },
-];
 ---
 <BaseLayout
   description="Trihaka membangun teknologi untuk hospitality: Willa, Navapos, IPTV, dan HRIS yang saling terhubung, serta layanan pengembangan website, CMS, IoT, dan UI/UX."
@@ -179,33 +173,9 @@ const services = [
     </div>
   </section>
 
-  <!-- 5. Layanan pengembangan -->
-  <section class="section" aria-labelledby="layanan-title">
-    <div class="container-page grid gap-7 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <Headline
-          id="layanan-title"
-          lead="Sistem khusus, dibangun bersama tim Anda."
-          rest="Bila kebutuhan Anda belum terjawab oleh produk kami, kami merancang dan membangunnya dari awal."
-        >
-          <Fragment slot="actions">
-            <Button href="/kontak?keperluan=proyek" variant="secondary">Diskusikan Proyek</Button>
-          </Fragment>
-        </Headline>
-      </div>
-      <div class="lg:col-span-7 flex flex-col gap-5">
-        <ul class="rows">
-          {services.map((s) => (
-            <li >
-              <h3 class="item-title">{s.name}</h3>
-              <p class="item-text">{s.desc}</p>
-            </li>
-          ))}
-        </ul>
-        <div><Button href="/layanan" variant="link" arrow>Lihat semua layanan</Button></div>
-      </div>
-    </div>
-  </section>
+  <!-- 5. Layanan pengembangan: band gelap dengan kanvas partikel, satu CTA ke halaman Layanan.
+       Daftar layanan dihapus dari Beranda karena sudah ada di /layanan (23 Nov). -->
+  <BuildBand />
 
   <!-- 6. Bukti: Stat, studi kasus, lalu Quote. Empat nilai pindah sepenuhnya ke Tentang Kami (review no. 11). -->
 

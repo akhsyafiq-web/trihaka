@@ -1,4 +1,5 @@
 ---
+import LogoMark from '../ui/LogoMark.astro';
 /**
  * Footer v2: latar canvas, blok merek di kiri, tiga kelompok tautan (Produk, Perusahaan, Legal), lalu baris legal.
  * Tiga kelompok, bukan empat kolom template: tautan layanan per jenis sudah ada di halaman Layanan (review no. 13).
@@ -12,8 +13,7 @@ const year = new Date().getFullYear();
   <div class="th-foot" style={`--cols: ${FOOTER.length}`}>
     <div class="th-foot-brand">
       <a href="/" class="th-nav-brand" aria-label="Trihaka, ke beranda">
-        <!-- PLACEHOLDER: ganti dengan logo resmi Trihaka (SVG) -->
-        <span class="th-nav-mark" aria-hidden="true"></span>
+        <LogoMark class="th-nav-mark" />
         <span>trihaka</span>
       </a>
       <p>Teknologi yang tumbuh bersama bisnis Anda. Berakar di hospitality sejak {SITE.foundingYear}.</p>

@@ -1,4 +1,5 @@
 ---
+import LogoMark from '../ui/LogoMark.astro';
 /**
  * Navigasi utama: logo, mega-menu Produk, tautan, dan satu CTA primer.
  * Desktop (>= 1024px): mega-menu muncul saat tombol Produk diklik, ditutup dengan Escape atau klik di luar.
@@ -15,8 +16,7 @@ const isProduk = path.startsWith('/produk');
 <header class="site-header" data-nav>
   <nav class="th-nav" aria-label="Navigasi utama">
     <a href="/" class="th-nav-brand" aria-label="Trihaka, ke beranda">
-      <!-- PLACEHOLDER: ganti dengan logo resmi Trihaka (SVG) -->
-      <span class="th-nav-mark" aria-hidden="true"></span>
+      <LogoMark class="th-nav-mark" />
       <span>trihaka</span>
     </a>
 
