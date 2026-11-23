@@ -2,9 +2,9 @@
 /**
  * Halaman ringkasan produk (Willa, Navapos). Tugasnya mengantar pengunjung yang sudah tertarik ke
  * keputusan berikutnya: menghubungi Trihaka, atau membaca detail di situs resmi produk (F5).
- * Tanpa Showcase atau tangkapan layar, karena pratinjau UI sudah ada di Beranda (review 22 Nov, lanjutan 2).
+ * Pratinjau UI lengkap ada di Beranda; di sini cukup cuplikan dalam bento (review 22 Nov, lanjutan 2 dan 3).
  *
- * 1. Hero terbelah dan strip ringkasan (untuk siapa, manfaat, terhubung dengan).
+ * 1. Hero terbelah dan strip ringkasan (untuk siapa, manfaat, terhubung dengan), lalu ProductPeek (sekilas produk).
  * 2. Manfaat: judul menempel di kiri, pernyataan bernomor di kanan.
  * 3. Integrasi: ProductHub, diagram cabang ke produk lain.
  * 4. Penutup "Hubungi Kami".
@@ -15,6 +15,7 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import ProductHero from './ProductHero.astro';
 import ProductHub from '../blocks/ProductHub.astro';
+import ProductPeek from '../blocks/ProductPeek.astro';
 import CtaBlock from '../blocks/CtaBlock.astro';
 import { NAV, withUtm } from '../../data/site';
 import type { SummaryProduct } from '../../data/produk';
@@ -33,6 +34,11 @@ const facts = [
   { label: 'Bisa dipakai bersama', value: listNames(others), mark: [page.id] },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
+const shotSlot = (name: string) => `[TANGKAPAN LAYAR ${name.toUpperCase()}]`;
+const peekTiles = [
+  { label: 'Tampilan utama', title: page.name, slot: shotSlot(page.shot) },
+  ...page.benefits.items.slice(1, 3).map((it) => ({ label: 'Modul', title: it.title, slot: shotSlot(`${page.name} ${it.title}`) })),
+];
 ---
 <ProductHero h1={page.h1} lead={page.lead} facts={facts}>
   <Fragment slot="actions">
@@ -41,6 +47,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
       data-track="outbound_click" data-track-location="hero">{page.site.label}</Button>
   </Fragment>
 </ProductHero>
+
+<!-- Sekilas produk: bento tampilan utama dan modul -->
+<section class="section" aria-labelledby="sekilas-title">
+  <div class="container-page flex flex-col gap-7">
+    <Headline id="sekilas-title" lead={`Sekilas ${page.name}.`} rest="Tampilan utama dan beberapa modulnya." />
+    <ProductPeek tiles={peekTiles} />
+  </div>
+</section>
+
 
 <!-- 2. Manfaat: judul menempel di kiri, pernyataan bernomor di kanan -->
 <section class="section" aria-labelledby="manfaat-title">

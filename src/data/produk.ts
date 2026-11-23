@@ -132,7 +132,7 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
     lead: 'Hadirkan hiburan dan informasi layanan di layar kamar tamu, ruang rawat, dan area tunggu.',
     metaTitle: 'IPTV untuk hotel dan rumah sakit',
     metaDescription:
-      'IPTV Trihaka menghadirkan konten hiburan dan informasi layanan di layar kamar hotel, ruang rawat, dan area tunggu rumah sakit.',
+      'IPTV Trihaka menghadirkan konten hiburan dan informasi layanan di layar kamar hotel, ruang rawat rumah sakit, ruang publik, ruang rapat, dan ruang privat.',
     shot: 'IPTV',
     whatsappMessage: 'Halo Trihaka, saya ingin menjadwalkan demo IPTV.',
     problems: {
@@ -162,10 +162,14 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
       },
     },
     segments: {
-      title: 'Dipakai di tempat tamu dan pasien menghabiskan waktu.',
+      title: 'Dari kamar tamu sampai ruang rapat.',
       items: [
         { icon: 'hotel', title: 'Hotel dan penginapan', desc: 'Layar kamar menjadi kanal informasi dan hiburan untuk tamu.' },
         { icon: 'hospital', title: 'Rumah sakit', desc: 'Ruang rawat dan area tunggu menampilkan hiburan serta informasi layanan.' },
+        // PLACEHOLDER: tiga segmen di bawah ditambahkan 23 Nov atas permintaan pemilik. Penjelasannya perlu dikonfirmasi tim produk.
+        { icon: 'armchair', title: 'Ruang publik', desc: 'Lobi, area tunggu, dan ruang umum menampilkan informasi dan hiburan untuk pengunjung.' },
+        { icon: 'presentation', title: 'Ruang rapat', desc: 'Layar di ruang rapat menampilkan informasi dan konten untuk peserta.' },
+        { icon: 'door-closed', title: 'Ruang privat', desc: 'Kamar VIP dan ruang pribadi lain mendapat hiburan dan informasi di layarnya sendiri.' },
       ],
     },
     testimonial: { quote: '[KUTIPAN PENGGUNA IPTV MENUNGGU IZIN]', name: '[NAMA]', role: '[JABATAN, NAMA PROPERTI]' },

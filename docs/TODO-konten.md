@@ -125,3 +125,30 @@ Gambar besar rasio 16:10, gambar modul rasio 4:3. Isi `src` dan `alt` di data `t
 | `[TANGKAPAN LAYAR HRIS]` | Layar utama HRIS | Placeholder |
 | `[TANGKAPAN LAYAR ABSENSI]` | Absensi HRIS di ponsel | Placeholder |
 | `[TANGKAPAN LAYAR CUTI]` | Pengajuan cuti dan izin HRIS | Placeholder |
+
+### Halaman produk, ProductPeek (`src/components/blocks/ProductPeek.astro`, ditambahkan 23 Nov)
+
+Bento sekilas produk tepat setelah hero. Tile utama memakai slot yang sama dengan Showcase Beranda, jadi cukup satu gambar untuk keduanya. Tile modul dipotong di tepi bawah, jadi bagian atas layar yang paling penting.
+
+| Produk | Placeholder | Keterangan | Status |
+| --- | --- | --- | --- |
+| Willa | `[TANGKAPAN LAYAR WILLA PMS]` | Tampilan utama, sama dengan slot Showcase Beranda | Placeholder |
+| Willa | `[TANGKAPAN LAYAR WILLA PEMESANAN LANGSUNG]` | Modul, potongan bagian atas layar | Placeholder |
+| Willa | `[TANGKAPAN LAYAR WILLA SITUS, MAIL, DAN HOSTING]` | Modul, potongan bagian atas layar | Placeholder |
+| Navapos | `[TANGKAPAN LAYAR NAVAPOS]` | Tampilan utama, sama dengan slot Showcase Beranda | Placeholder |
+| Navapos | `[TANGKAPAN LAYAR NAVAPOS STOK]` | Modul, potongan bagian atas layar | Placeholder |
+| Navapos | `[TANGKAPAN LAYAR NAVAPOS PEMESANAN LEWAT QR]` | Modul, potongan bagian atas layar | Placeholder |
+| IPTV | `[TANGKAPAN LAYAR IPTV]` | Tampilan utama, sama dengan slot Showcase Beranda | Placeholder |
+| IPTV | `[TANGKAPAN LAYAR IPTV KONTEN DAN HIBURAN]` | Modul, potongan bagian atas layar | Placeholder |
+| IPTV | `[TANGKAPAN LAYAR IPTV INFORMASI TAMU ATAU PASIEN]` | Modul, potongan bagian atas layar | Placeholder |
+| HRIS | `[TANGKAPAN LAYAR HRIS]` | Tampilan utama, sama dengan slot Showcase Beranda | Placeholder |
+| HRIS | `[TANGKAPAN LAYAR HRIS ABSENSI]` | Modul, potongan bagian atas layar | Placeholder |
+| HRIS | `[TANGKAPAN LAYAR HRIS CUTI]` | Modul, potongan bagian atas layar | Placeholder |
+| HRIS | `[TANGKAPAN LAYAR HRIS JADWAL SHIFT]` | Modul, potongan bagian atas layar | Placeholder |
+
+### IPTV, segmen baru (ditambahkan 23 Nov)
+
+| Item | Lokasi | Status |
+| --- | --- | --- |
+| Penjelasan segmen Ruang publik, Ruang rapat, dan Ruang privat | `src/data/produk.ts` (`iptv.segments`) | Ditulis dari permintaan pemilik. Perlu dikonfirmasi tim produk, terutama fungsi IPTV di ruang rapat |
+| Jawaban FAQ "Di mana IPTV bisa dipakai?" | `src/content/faq.json` (`iptv-lokasi`) | Diperbarui dengan tiga segmen baru |

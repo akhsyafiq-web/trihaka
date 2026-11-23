@@ -62,6 +62,9 @@ Modul televisi berbasis internet.
 | `monitor-play.svg` | Konten dan hiburan |
 | `hospital.svg` | Rumah sakit |
 | `info.svg` | Informasi tamu atau pasien |
+| `armchair.svg` | Ruang publik (lobi, area tunggu) |
+| `presentation.svg` | Ruang rapat |
+| `door-closed.svg` | Ruang privat |
 
 ## HRIS
 

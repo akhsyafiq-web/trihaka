@@ -1,10 +1,9 @@
 ---
 /**
- * Halaman produk lengkap (IPTV, HRIS). Halaman ini untuk memutuskan, bukan untuk melihat ulang UI:
- * pratinjau UI ada di Beranda, jadi di sini tidak ada Showcase atau tangkapan layar (review 22 Nov, lanjutan 2).
- * Setiap section memakai komposisi berbeda:
+ * Halaman produk lengkap (IPTV, HRIS). Halaman ini untuk memutuskan. Pratinjau UI lengkap ada di Beranda;
+ * di sini cukup cuplikan dalam bento (review 22 Nov, lanjutan 2 dan 3). Setiap section memakai komposisi berbeda:
  *
- * 1. Hero terbelah dan strip ringkasan (untuk siapa, modul, terhubung dengan).
+ * 1. Hero terbelah dan strip ringkasan (untuk siapa, modul, terhubung dengan), lalu ProductPeek (sekilas produk).
  * 2. Masalah dan fitur dalam satu tabel "Sekarang / Dengan produk", modul lain di bawahnya.
  * 3. Integrasi: ProductHub, diagram cabang ke produk lain.
  * 4. Segmen: band kanvas selebar layar dengan kolom bergaris vertikal.
@@ -21,6 +20,7 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import ProductHero from './ProductHero.astro';
 import ProductHub from '../blocks/ProductHub.astro';
+import ProductPeek from '../blocks/ProductPeek.astro';
 import Quote from '../blocks/Quote.astro';
 import FaqAccordion from '../blocks/FaqAccordion.astro';
 import CtaBlock from '../blocks/CtaBlock.astro';
@@ -46,6 +46,11 @@ const facts = [
   { label: 'Modul', value: listNames(page.features.items.map((f) => f.title.toLowerCase())).replace(/^./, (c) => c.toUpperCase()) },
   { label: 'Bisa dipakai bersama', value: listNames(others.map((p) => p.name)), mark: [page.id] },
 ];
+const shotSlot = (name: string) => `[TANGKAPAN LAYAR ${name.toUpperCase()}]`;
+const peekTiles = [
+  { label: 'Tampilan utama', title: page.name, slot: shotSlot(page.shot) },
+  ...page.features.items.slice(0, page.features.items.length >= 6 ? 3 : 2).map((it) => ({ label: 'Modul', title: it.title, slot: shotSlot(`${page.name} ${it.title}`) })),
+];
 ---
 <ProductHero h1={page.h1} lead={page.lead} facts={facts}>
   <Fragment slot="actions">
@@ -53,6 +58,15 @@ const facts = [
     <Button href="#fitur" variant="secondary" size="lg">Lihat Fitur</Button>
   </Fragment>
 </ProductHero>
+
+<!-- Sekilas produk: bento tampilan utama dan modul -->
+<section class="section" aria-labelledby="sekilas-title">
+  <div class="container-page flex flex-col gap-7">
+    <Headline id="sekilas-title" lead={`Sekilas ${page.name}.`} rest="Tampilan utama dan beberapa modulnya." />
+    <ProductPeek tiles={peekTiles} />
+  </div>
+</section>
+
 
 <!-- 2. Masalah dan fitur: tabel "Sekarang / Dengan produk" -->
 <section id="fitur" class="section scroll-mt-9" aria-labelledby="masalah-title">
@@ -115,7 +129,7 @@ const facts = [
 <section class="section pfull-band" aria-labelledby="segmen-title">
   <div class="container-page flex flex-col gap-7">
     <Headline id="segmen-title" lead={page.segments.title} />
-    <ul class="pfull-segments" style={`--n: ${page.segments.items.length}`}>
+    <ul class="pfull-segments" style={`--n: ${Math.min(page.segments.items.length, 3)}`}>
       {page.segments.items.map((it) => (
         <li>
           <Icon name={it.icon} size={20} class="text-ink-secondary" />
@@ -218,10 +232,12 @@ const facts = [
   .pfull-segments > li { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line); }
   .pfull-segments > li > :global(.th-icon) { margin-bottom: 8px; }
   @media (min-width: 768px) {
+    /* Maksimal tiga kolom. Lebih dari tiga segmen turun ke baris berikutnya, dipisah garis datar. */
     .pfull-segments { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-bottom: 0; }
-    .pfull-segments > li { padding: 32px 32px 8px; border-bottom: 0; }
-    .pfull-segments > li:first-child { padding-left: 0; }
-    .pfull-segments > li + li { border-left: 1px solid var(--line); }
+    .pfull-segments > li { padding: 32px 32px 24px; border-bottom: 0; }
+    .pfull-segments > li:nth-child(3n + 1) { padding-left: 0; }
+    .pfull-segments > li:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line); }
+    .pfull-segments > li:nth-child(n + 4) { border-top: 1px solid var(--line); }
   }
 
   /* Keamanan: satu panel berbingkai. */
