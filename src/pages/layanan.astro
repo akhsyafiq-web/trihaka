@@ -1,14 +1,14 @@
 ---
 /**
- * Layanan pengembangan dengan susunan v2: hero, lima layanan sebagai daftar bergaris
- * (nama, penjelasan, contoh pekerjaan) dan satu ajakan, proses kerja, teknologi, lalu penutup.
- * Daftar menggantikan grid kartu agar halaman tidak memakai susunan yang sama dengan Beranda (review no. 12).
+ * Layanan pengembangan: hero, lima layanan dalam ServiceIndex (indeks menempel di kiri, satu baris per layanan
+ * dengan penjelasan, contoh pekerjaan bercentang, tautan diskusi, dan gambar, acuan superpresence.co),
+ * satu ajakan, proses kerja, teknologi, lalu penutup.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
 import Tag from '../components/ui/Tag.astro';
-import Icon from '../components/ui/Icon.astro';
+import ServiceIndex from '../components/blocks/ServiceIndex.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
 
 const projectHref = '/kontak?keperluan=proyek';
@@ -88,15 +88,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <section class="section" aria-labelledby="daftar-title">
     <div class="container-page flex flex-col gap-7">
       <Headline id="daftar-title" lead="Lima jenis pekerjaan yang kami tangani." />
-      <ul class="svc">
-        {services.map((s) => (
-          <li id={s.id}>
-            <h3 class="item-title flex items-center gap-2"><Icon name={s.icon} size={20} class="text-ink-secondary" />{s.name}</h3>
-            <p class="svc-desc">{s.desc}</p>
-            <p class="svc-ex"><span class="sr-only-focusable">Contoh: </span>{s.items.join(' · ')}</p>
-          </li>
-        ))}
-      </ul>
+      <ServiceIndex
+        items={services.map((sv) => ({
+          ...sv,
+          slot: `[FOTO ATAU CONTOH PROYEK ${sv.name.toUpperCase()}]`,
+          cta: { label: `Diskusikan proyek ${sv.name}`, href: projectHref },
+        }))}
+      />
       <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p class="body text-ink-secondary">Belum yakin layanan mana yang Anda butuhkan? Ceritakan masalahnya, kami bantu memetakannya.</p>
         <Button href={projectHref} variant="link" arrow>Diskusikan proyek</Button>
@@ -151,13 +149,3 @@ const pad = (n: number) => String(n).padStart(2, '0');
   />
 </BaseLayout>
 
-<style>
-  /* Daftar layanan: nama, penjelasan, contoh pekerjaan. Tiga kolom di desktop, bertumpuk di seluler. */
-  .svc { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-  .svc > li { display: grid; gap: var(--space-2); padding-block: var(--space-5); border-top: 1px solid var(--line); scroll-margin-top: 72px; }
-  .svc-desc { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-secondary); text-wrap: pretty; }
-  .svc-ex { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
-  @media (min-width: 1024px) {
-    .svc > li { grid-template-columns: 3fr 5fr 4fr; gap: var(--space-6); align-items: baseline; }
-  }
-</style>

@@ -56,6 +56,7 @@ Isi halaman ada di `src/data/produk.ts`. FAQ per produk ada di `src/content/faq.
 | Item | Status |
 | --- | --- |
 | Deskripsi lima layanan dan contoh pekerjaan di tiap kartu | Disusun dari PRD. Perlu dikonfirmasi, terutama "Situs multi-bahasa" dan "Notifikasi berbasis kondisi" |
+| Foto atau contoh proyek per layanan di ServiceIndex (`[FOTO ATAU CONTOH PROYEK WEBSITE]`, `CMS`, `ADMIN TOOL`, `IOT`, `UI/UX`), rasio 1:1 di desktop dan 4:3 di seluler | Placeholder (ditambahkan 23 Nov). Hanya pakai proyek yang boleh ditampilkan klien |
 | Penjelasan lima tahap proses (Brief, Rancang, Bangun, Uji, Dampingi) | Nama tahap dari PRD. Penjelasannya perlu dikonfirmasi |
 | Daftar teknologi yang digunakan | 8 slot `[TEKNOLOGI]` |
 
