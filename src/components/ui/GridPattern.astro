@@ -1,0 +1,62 @@
+---
+/**
+ * GridPattern: latar kisi SVG, dibuat ulang di Astro dari GridPattern Magic UI
+ * (magicui.design, dillionverma, MIT). Varian putus-putus memakai `strokeDasharray`, misalnya "4 2".
+ *
+ * Kisi memudar ke tepi lewat `mask` (lingkaran radial di tengah), jadi teks di atasnya tetap tenang.
+ * Warna garis dari token `line-control` dengan opasitas 20%, sama dengan kisi di ValueCards dan
+ * band "Sistem khusus", agar motif cetak biru situs menyambung (antislop R-07, R-31).
+ * Dekoratif: `aria-hidden`, tidak bisa difokus, dan tidak menangkap klik.
+ */
+interface Props {
+  width?: number;
+  height?: number;
+  x?: number;
+  y?: number;
+  strokeDasharray?: string;
+  /** Kotak terisi pada koordinat kisi [kolom, baris], opsional. */
+  squares?: [number, number][];
+  /** Nilai CSS mask, default lingkaran radial 300px di tengah seperti demo Magic UI. */
+  mask?: string;
+  class?: string;
+}
+const {
+  width = 30,
+  height = 30,
+  x = -1,
+  y = -1,
+  strokeDasharray = '0',
+  squares = [],
+  mask = 'radial-gradient(300px circle at center, white, transparent)',
+  class: className,
+} = Astro.props;
+const id = `grid-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg
+  class:list={['grid-pattern', className]}
+  style={`-webkit-mask-image: ${mask}; mask-image: ${mask};`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <pattern id={id} width={width} height={height} patternUnits="userSpaceOnUse" x={x} y={y}>
+      <path d={`M.5 ${height}V.5H${width}`} fill="none" stroke-dasharray={strokeDasharray} />
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" stroke-width="0" fill={`url(#${id})`} />
+  {squares.length > 0 && (
+    <svg x={x} y={y} class="grid-pattern-squares">
+      {squares.map(([sx, sy]) => (
+        <rect stroke-width="0" width={width - 1} height={height - 1} x={sx * width + 1} y={sy * height + 1} />
+      ))}
+    </svg>
+  )}
+</svg>
+
+<style>
+  .grid-pattern { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Opasitas 20% agar kisi tetap samar dan kontras teks di atasnya tetap tinggi. */
+  .grid-pattern path { stroke: var(--line-control); stroke-opacity: .2; }
+  .grid-pattern-squares { overflow: visible; }
+  .grid-pattern-squares rect { fill: var(--line-control); fill-opacity: .12; }
+</style>

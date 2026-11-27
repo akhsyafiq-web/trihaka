@@ -28,9 +28,11 @@ const segment = (await getEntry('products', page.id))?.data.segment.replace(/^Un
 const others = NAV.products.filter((p) => p.dot !== page.id).map((p) => p.name);
 const listNames = (names: string[]) =>
   names.length < 3 ? names.join(' dan ') : `${names.slice(0, -1).join(', ')}, dan ${names.at(-1)}`;
+// Huruf kecil hanya di huruf pertama, agar singkatan seperti QR, PMS, dan HRIS tetap utuh.
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const facts = [
   { label: 'Untuk', value: segment.replace(/^./, (c) => c.toUpperCase()) },
-  { label: 'Isinya', value: listNames(page.benefits.items.map((b) => b.title.toLowerCase())).replace(/^./, (c) => c.toUpperCase()) },
+  { label: 'Isinya', value: listNames(page.benefits.items.map((b) => lowerFirst(b.title))).replace(/^./, (c) => c.toUpperCase()) },
   { label: 'Bisa dipakai bersama', value: listNames(others), mark: [page.id] },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');

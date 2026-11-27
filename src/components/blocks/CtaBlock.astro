@@ -1,10 +1,12 @@
 ---
 /**
- * CTA penutup tepat sebelum footer: Headline rata tengah dengan satu tombol "Hubungi Kami".
+ * CTA penutup tepat sebelum footer: Headline rata tengah dengan satu tombol "Hubungi Kami",
+ * di atas latar kisi putus-putus (GridPattern) yang memudar ke tepi.
  * `href` boleh membawa parameter prefill formulir, misalnya /kontak?produk=hris.
  */
 import Headline from '../ui/Headline.astro';
 import Button from '../ui/Button.astro';
+import GridPattern from '../ui/GridPattern.astro';
 
 interface Props {
   title?: string;
@@ -17,8 +19,10 @@ const {
   href = '/kontak',
 } = Astro.props;
 ---
-<section class="section" aria-labelledby="cta-penutup">
-  <div class="container-page">
+<section class="section cta-grid" aria-labelledby="cta-penutup">
+  <!-- Latar kisi putus-putus (GridPattern Magic UI, varian dashed: 30px, garis 4/2, mask radial). -->
+  <GridPattern strokeDasharray="4 2" mask="radial-gradient(420px circle at center, white, transparent)" />
+  <div class="container-page cta-grid-content">
     <Headline id="cta-penutup" align="center" lead={title} body={sub}>
       <Fragment slot="actions">
         <Button href={href} variant="primary" size="lg">Hubungi Kami</Button>
@@ -26,3 +30,8 @@ const {
     </Headline>
   </div>
 </section>
+
+<style>
+  .cta-grid { position: relative; isolation: isolate; overflow: hidden; }
+  .cta-grid-content { position: relative; }
+</style>
