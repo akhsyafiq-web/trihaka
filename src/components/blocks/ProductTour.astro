@@ -6,8 +6,8 @@
  * berfungsi sebagai lompatan anchor. Selama gambar belum ada, slot menampilkan nama placeholder
  * dari docs/TODO-konten.md.
  */
-interface Module { title: string; text: string; src?: string; alt?: string; slot: string }
-interface Chapter { id: string; dot?: string; name: string; lead: string; rest: string; src?: string; alt?: string; slot: string; modules: Module[] }
+interface Module { text: string; src: string; alt: string; w: number; h: number; top: number }
+interface Chapter { id: string; dot?: string; name: string; lead: string; rest: string; src: string; alt: string; modules: Module[] }
 interface Props { items: Chapter[]; offset?: number; label?: string; class?: string }
 // offset: tinggi Navbar (.th-nav 60px + garis bawah 1px).
 const { items, offset = 61, label = 'Produk', class: className } = Astro.props;
@@ -28,22 +28,12 @@ import ProductMark from '../ui/ProductMark.astro';
           {it.dot && <ProductMark products={[it.dot]} decorative />}
           <h3 id={`${it.id}-lead`} class="tour-lead">{it.lead} <span>{it.rest}</span></h3>
         </div>
-        <div class="tour-stage">
-          <div class="tour-shot">
-            {it.src
-              ? <img src={it.src} alt={it.alt ?? ''} loading="lazy" decoding="async" />
-              : <span class="tour-slot" role="img" aria-label={`Tempat gambar ${it.slot}`}>{it.slot}</span>}
-          </div>
-        </div>
+        <img class="tour-stage" src={it.src} width="959" height="548" alt={it.alt} loading="lazy" decoding="async" />
         <div class="tour-cells">
           {it.modules.map((m) => (
             <div class="tour-cell">
-              <h4>{m.title} <span>{m.text}</span></h4>
-              <div class="tour-mini">
-                {m.src
-                  ? <img src={m.src} alt={m.alt ?? ''} loading="lazy" decoding="async" />
-                  : <span class="tour-slot" role="img" aria-label={`Tempat gambar ${m.slot}`}>{m.slot}</span>}
-              </div>
+              <img src={m.src} width={m.w} height={m.h} style={`margin-top:${m.top}px`} alt={m.alt} loading="lazy" decoding="async" />
+              <p>{m.text}</p>
             </div>
           ))}
         </div>
@@ -87,9 +77,9 @@ import ProductMark from '../ui/ProductMark.astro';
 <style>
   .tour { display: grid; grid-template-columns: 240px minmax(0, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .tour-nav { position: relative; border-right: 1px solid var(--line); }
-  .tour-nav ul { position: sticky; top: var(--tour-top); margin: 0; padding: 64px 24px 64px 32px; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-  .tour-nav a { position: relative; display: block; padding: 4px 0; font-size: 14px; line-height: 20px; font-weight: 450; color: var(--ink-muted); text-decoration: none; transition: color .25s ease; }
-  .tour-nav a::before { content: ""; position: absolute; left: -32px; top: 4px; bottom: 4px; width: 1px; background: var(--brand); opacity: 0; transition: opacity .25s ease; }
+  .tour-nav ul { position: sticky; top: var(--tour-top); margin: 0; padding: 64px 24px; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .tour-nav a { position: relative; display: block; padding: 5px 0; font-size: 14px; line-height: 20px; font-weight: 450; color: var(--ink-muted); text-decoration: none; transition: color .25s ease; }
+  .tour-nav a::before { content: ""; position: absolute; left: -24px; top: 4px; bottom: 4px; width: 1px; background: var(--brand); opacity: 0; transition: opacity .25s ease; }
   .tour-nav a:hover { color: var(--ink-secondary); }
   .tour-nav a[aria-current="true"] { color: var(--ink); }
   .tour-nav a[aria-current="true"]::before { opacity: 1; }
@@ -97,23 +87,22 @@ import ProductMark from '../ui/ProductMark.astro';
 
   .tour-ch { border-bottom: 1px solid var(--line); scroll-margin-top: var(--tour-top); }
   .tour-ch:last-child { border-bottom: 0; }
-  .tour-head { display: flex; flex-direction: column; gap: 16px; padding: 64px 48px; }
+  .tour-head { display: flex; flex-direction: column; gap: 16px; padding: 48px; }
+  /* Kotak produk aktif di bab ini memakai tanda plum (desain Beranda, Des 2026). */
+  .tour-head :global(.pmark-box.is-on) { background: var(--brand); }
   .tour-lead { margin: 0; max-width: 29em; font-size: 20px; line-height: 28px; font-weight: 450; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
   .tour-lead span { color: var(--ink-muted); }
-  .tour-stage { display: flex; justify-content: center; padding: 48px; background: var(--canvas); border-block: 1px solid var(--line); }
-  .tour-shot { width: 100%; max-width: 720px; aspect-ratio: 16 / 10; border-radius: var(--radius-xl); background: var(--raised); box-shadow: var(--shadow-shot); overflow: hidden; display: grid; place-items: center; }
+  .tour-stage { display: block; width: 100%; height: auto; aspect-ratio: 960 / 548; object-fit: cover; }
   .tour-cells { display: grid; grid-template-columns: 1fr 1fr; }
-  .tour-cell { display: flex; flex-direction: column; gap: 24px; padding: 32px; }
+  .tour-cell {
+    display: flex; flex-direction: column; align-items: center; min-height: 438px; padding-bottom: 44px;
+    background: radial-gradient(circle, var(--line) 1px, transparent 1.5px) 0 0 / 16px 16px, var(--raised);
+  }
   .tour-cell + .tour-cell { border-left: 1px solid var(--line); }
-  .tour-cell h4 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 450; letter-spacing: -0.01em; color: var(--ink); }
-  .tour-cell h4 span { display: block; font-weight: 400; color: var(--ink-muted); }
-  .tour-mini { width: 100%; max-width: 320px; align-self: center; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--raised); border: 1px solid var(--line-subtle); box-shadow: var(--shadow-card); overflow: hidden; display: grid; place-items: center; }
-  .tour-shot img, .tour-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tour-slot { padding: 0 16px; text-align: center; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
-
+  .tour-cell img { max-width: calc(100% - 32px); height: auto; }
+  .tour-cell p { width: 100%; box-sizing: border-box; margin: auto 0 0; padding-inline: 36px; font-size: 15px; line-height: 24px; color: var(--ink-muted); text-wrap: pretty; }
   @media (max-width: 767px) {
-    /* Penuh selebar layar: batalkan padding .container-page agar padding 16px tidak berlipat. */
-    .tour { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--space-4)); }
+    .tour { grid-template-columns: 1fr; }
     .tour-nav { position: sticky; top: var(--tour-top); z-index: 1; background: var(--page); border-right: 0; border-bottom: 1px solid var(--line); }
     .tour-nav ul { position: static; flex-direction: row; gap: 16px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }
     .tour-nav ul::-webkit-scrollbar { display: none; }
@@ -123,9 +112,9 @@ import ProductMark from '../ui/ProductMark.astro';
     .tour-ch { scroll-margin-top: calc(var(--tour-top) + 45px); }
     .tour-head { padding: 40px 16px; }
     .tour-lead { font-size: 18px; line-height: 26px; }
-    .tour-stage { padding: 24px 16px; }
     .tour-cells { grid-template-columns: 1fr; }
-    .tour-cell { padding: 24px 16px; }
+    .tour-cell { min-height: 0; padding-bottom: 24px; gap: 24px; }
+    .tour-cell p { padding-inline: 16px; }
     .tour-cell + .tour-cell { border-left: 0; border-top: 1px solid var(--line); }
   }
   @media (prefers-reduced-motion: reduce) {

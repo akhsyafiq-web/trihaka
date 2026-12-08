@@ -13,10 +13,10 @@ export const SITE = {
     'Trihaka membangun teknologi untuk hospitality: Willa untuk hotel, Navapos untuk kasir, IPTV, dan HRIS yang saling terhubung, serta layanan pengembangan khusus.',
   // PLACEHOLDER: nomor WhatsApp bisnis belum dikonfirmasi. Format 62xxxxxxxxxx tanpa tanda plus.
   whatsappNumber: '',
-  // PLACEHOLDER: email kontak belum dikonfirmasi.
-  email: '',
-  // PLACEHOLDER: alamat lengkap kantor belum dikonfirmasi.
-  address: '[ALAMAT KANTOR YOGYAKARTA]',
+  // Dari desain Beranda pemilik (Des 2026). Pastikan kotak masuk ini aktif.
+  email: 'contact@trihaka.id',
+  // Dari desain Beranda pemilik (Des 2026).
+  address: 'Jln. Letjend Soeprapto No.1 Ngampilan Yogyakarta 55261',
   // PLACEHOLDER: URL sematan Google Maps (Bagikan > Sematkan peta). Kosong = peta belum ditampilkan.
   mapEmbedUrl: '',
 } as const;
@@ -59,9 +59,17 @@ export const FOOTER = [
     links: NAV.products.map((p) => ({ name: p.name, href: p.href })),
   },
   {
+    title: 'Layanan',
+    links: [
+      { name: 'Website', href: '/layanan' },
+      { name: 'CMS dan admin tool', href: '/layanan' },
+      { name: 'IoT', href: '/layanan' },
+      { name: 'UI/UX', href: '/layanan' },
+    ],
+  },
+  {
     title: 'Perusahaan',
     links: [
-      { name: 'Layanan pengembangan', href: '/layanan' },
       { name: 'Tentang Kami', href: '/tentang' },
       { name: 'Kontak', href: '/kontak' },
     ],

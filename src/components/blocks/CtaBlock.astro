@@ -12,13 +12,32 @@ interface Props {
   title?: string;
   sub?: string;
   href?: string;
+  /** 'split': judul di kiri, tombol di kanan, gradasi merah muda dan cahaya buram (Beranda). */
+  variant?: 'center' | 'split';
+  label?: string;
 }
 const {
   title = 'Ceritakan kebutuhan bisnis Anda.',
   sub = 'Tim kami akan mempelajari kebutuhan Anda dan menyarankan kombinasi produk atau layanan yang paling sesuai.',
   href = '/kontak',
+  variant = 'center',
+  label = 'Hubungi Kami',
 } = Astro.props;
 ---
+{variant === 'split' ? (
+<section class="cta-split" aria-labelledby="cta-penutup">
+  <div class="container-page flush">
+    <div class="cta-split-row">
+      <div class="flex flex-col gap-4">
+        <h2 id="cta-penutup" class="cta-split-title">{title}</h2>
+        <p class="cta-split-sub">{sub}</p>
+      </div>
+      <Button href={href} variant="primary" size="lg">{label}</Button>
+    </div>
+    <div class="hatch cta-split-hatch" aria-hidden="true"></div>
+  </div>
+</section>
+) : (
 <section class="section cta-grid" aria-labelledby="cta-penutup">
   <!-- Latar kisi putus-putus (GridPattern Magic UI, varian dashed: 30px, garis 4/2, mask radial). -->
   <GridPattern strokeDasharray="4 2" mask="radial-gradient(420px circle at center, white, transparent)" />
@@ -30,8 +49,23 @@ const {
     </Headline>
   </div>
 </section>
+)}
 
 <style>
   .cta-grid { position: relative; isolation: isolate; overflow: hidden; }
   .cta-grid-content { position: relative; }
+  .cta-split-row {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); box-sizing: border-box; min-height: 234px; padding: var(--space-7);
+    background: linear-gradient(0deg, transparent, var(--page) 100%), linear-gradient(90deg, color-mix(in srgb, var(--brand) 18%, var(--page)), var(--brand-soft) 50%, color-mix(in srgb, var(--navapos) 14%, var(--page)));
+    border-bottom: 1px solid var(--line);
+  }
+  .cta-split-title { font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  .cta-split-sub { max-width: 34em; font-size: 18px; line-height: 28px; color: var(--ink); text-wrap: pretty; }
+  .cta-split-hatch { height: 120px; }
+  @media (max-width: 767px) {
+    .cta-split-row { flex-direction: column; align-items: flex-start; padding: var(--space-7) var(--space-4); }
+    .cta-split-title { font-size: 30px; line-height: 36px; }
+    .cta-split-sub { font-size: 16px; line-height: 26px; }
+    .cta-split-hatch { height: 72px; }
+  }
 </style>

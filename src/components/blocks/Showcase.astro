@@ -21,36 +21,77 @@ interface Props {
   ratio?: string;
   label?: string;
   eager?: boolean;
+  /** Tab dan caption dalam satu baris di dalam panel (hero Beranda). */
+  inline?: boolean;
+  /** Nilai tampilan yang aktif saat dimuat. */
+  initial?: string;
   class?: string;
 }
-const { views, ratio = '16 / 9', label = 'Pilih tampilan', eager = false, class: className } = Astro.props;
+const { views, ratio = '16 / 9', label = 'Pilih tampilan', eager = false, inline = false, initial, class: className } = Astro.props;
+const active = initial ?? views[0]?.value;
 const multi = views.length > 1;
+const captions = views.filter((v) => v.caption);
 ---
-<figure class:list={['th-show m-0', className]} data-showcase>
+<figure class:list={['th-show m-0', inline && 'th-show-inline', className]} data-showcase>
   <div class="th-show-panel">
     {views.map((v, i) => (
-      <div class="th-show-shot" style={`--ratio: ${ratio}`} data-view={v.value} hidden={i !== 0}>
+      <div class="th-show-shot" style={`--ratio: ${ratio}`} data-view={v.value} hidden={v.value !== active}>
         {v.src ? (
-          <img src={v.src} alt={v.alt ?? ''} loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <img src={v.src} alt={v.alt ?? ''} loading={eager && v.value === active ? 'eager' : 'lazy'} decoding="async" />
         ) : (
           <span class="th-slot" role="img" aria-label={`Tempat tangkapan layar ${v.slot}`}>[TANGKAPAN LAYAR {v.slot.toUpperCase()}]</span>
         )}
       </div>
     ))}
-    {multi && (
+    {inline ? (
+      <div class="th-show-row">
+        {multi && (
+          <div class="th-seg" role="group" aria-label={label}>
+            {views.map((v, i) => (
+              <button type="button" aria-pressed={v.value === active ? 'true' : 'false'} data-view={v.value}>{v.label}</button>
+            ))}
+          </div>
+        )}
+        {captions.map((v) => (
+          <p class="th-show-cap" data-view={v.value} hidden={v.value !== active} aria-live={multi ? 'polite' : undefined}>
+            <b>{v.title}.</b> {v.caption}
+          </p>
+        ))}
+      </div>
+    ) : multi && (
       <div class="th-seg" role="group" aria-label={label}>
         {views.map((v, i) => (
-          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-view={v.value}>{v.label}</button>
+          <button type="button" aria-pressed={v.value === active ? 'true' : 'false'} data-view={v.value}>{v.label}</button>
         ))}
       </div>
     )}
   </div>
-  {views.filter((v) => v.caption).map((v, i) => (
-    <figcaption class="th-show-cap" data-view={v.value} hidden={i !== 0} aria-live={multi ? 'polite' : undefined}>
+  {!inline && captions.map((v, i) => (
+    <figcaption class="th-show-cap" data-view={v.value} hidden={v.value !== active} aria-live={multi ? 'polite' : undefined}>
       <b>{v.title}.</b> {v.caption}
     </figcaption>
   ))}
 </figure>
+
+<style is:global>
+  /* Varian hero Beranda: panel bergradasi tipis, tab dan caption satu baris. */
+  .th-show-inline { max-width: 962px; margin-inline: auto; width: 100%; }
+  .th-show-inline .th-show-panel {
+    padding: 24px; gap: 24px; border-radius: var(--radius-2xl); border: 1px solid var(--line-subtle);
+    background: linear-gradient(250deg, color-mix(in srgb, var(--brand-soft) 60%, transparent), color-mix(in srgb, var(--page) 70%, transparent) 48%, color-mix(in srgb, var(--brand-soft) 60%, transparent));
+    backdrop-filter: blur(8px);
+  }
+  .th-show-inline .th-show-shot { border-radius: 17px; }
+  .th-show-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .th-show-inline .th-seg { flex: none; background: var(--canvas); }
+  .th-show-inline .th-seg button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-xs); }
+  .th-show-row .th-show-cap { text-align: left; max-width: 30em; }
+  @media (max-width: 767px) {
+    .th-show-inline .th-show-panel { padding: 12px; gap: 16px; }
+    .th-show-row { flex-direction: column; align-items: stretch; gap: 12px; }
+    .th-show-row .th-show-cap { text-align: center; max-width: none; }
+  }
+</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {

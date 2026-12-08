@@ -153,3 +153,27 @@ Bento sekilas produk tepat setelah hero. Tile utama memakai slot yang sama denga
 | --- | --- | --- |
 | Penjelasan segmen Ruang publik, Ruang rapat, dan Ruang privat | `src/data/produk.ts` (`iptv.segments`) | Ditulis dari permintaan pemilik. Perlu dikonfirmasi tim produk, terutama fungsi IPTV di ruang rapat |
 | Jawaban FAQ "Di mana IPTV bisa dipakai?" | `src/content/faq.json` (`iptv-lokasi`) | Diperbarui dengan tiga segmen baru |
+
+### Beranda, susunan Desember 2026 (desain "Home - Main Page")
+
+| Item | Lokasi | Status |
+| --- | --- | --- |
+| Kutipan Ni Kadek Ari Sukartini (Bliss Surfer Hotel, Bali) | `src/pages/index.astro` (`quote`) | Dari desain pemilik. Pastikan izin tampil dari klien |
+| Kota "Bali" di kalimat strip logo | `src/pages/index.astro` | Dari desain pemilik. Perlu dikonfirmasi |
+| Angka di desain ("5+", ">200", "+200 Juta") | `src/content/stats.json` | Belum dipakai. Masukkan ke stats.json dan set `confirmed: true` bila sudah pasti |
+| `[LOGO ISO 27001]`, `[NOMOR ISO 27001]` | Section keamanan, `src/pages/index.astro` (`security`) | Placeholder. Klaim sertifikasi perlu bukti sertifikat |
+| `[LOGO ISO 27701]`, `[NOMOR ISO 27701]` | Section keamanan | Placeholder. Klaim sertifikasi perlu bukti sertifikat |
+| `[LOGO PSE KOMDIGI]`, `[NOMOR PSE]` | Section keamanan | Placeholder |
+| "TLS 1.2+ · AES-256" | Section keamanan | Dari desain pemilik. Perlu dikonfirmasi tim teknis |
+| `[LOGO PSE]` di lencana footer | `src/components/layout/Footer.astro` | Placeholder |
+| Ilustrasi kartu modul ProductTour (komposisi kartu UI) | `src/components/blocks/ProductTour.astro` | Masih slot nama gambar. Isi `src` di data `tour` |
+| Alamat kantor dan email contact@trihaka.id | `src/data/site.ts` | Dari desain pemilik. Pastikan kotak masuk aktif |
+
+#### Penyesuaian ke Figma (8 Des 2026)
+
+| Item | Status |
+| --- | --- |
+| Gambar di `public/home/` (mockup produk, ilustrasi modul, logo logoipsum) | Contoh dari desainer. Navapos, IPTV, dan HRIS masih memakai layar jadwal bertuliskan "Willa PMS". Ganti dengan tangkapan layar asli |
+| Angka "5+", ">200", "+200 Juta" di Beranda (`index.astro` `stats`) | Dari Figma, belum dikonfirmasi |
+| Teks kartu IPTV kedua | Di Figma masih teks Navapos. Perlu teks IPTV |
+| Tombol penutup "Konsultasi Sekarang" | Mengikuti Figma, berbeda dari aturan "Hubungi Kami" di CLAUDE.md |

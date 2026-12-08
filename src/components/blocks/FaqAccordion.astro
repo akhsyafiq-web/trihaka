@@ -2,12 +2,12 @@
 /** FAQ v2: garis pemisah tipis dan ikon plus yang berputar saat dibuka. Berbasis <details>, jalan tanpa JavaScript. */
 import Icon from '../ui/Icon.astro';
 interface Item { q: string; a: string }
-interface Props { items: readonly Item[]; class?: string }
-const { items, class: className } = Astro.props;
+interface Props { items: readonly Item[]; /** Buka item pertama saat dimuat. */ firstOpen?: boolean; class?: string }
+const { items, firstOpen = false, class: className } = Astro.props;
 ---
 <div class:list={['th-faq', className]}>
-  {items.map((it) => (
-    <details>
+  {items.map((it, i) => (
+    <details open={firstOpen && i === 0}>
       <summary>{it.q}<Icon name="plus" size={18} /></summary>
       <p>{it.a}</p>
     </details>

@@ -1,8 +1,8 @@
 ---
 import LogoMark from '../ui/LogoMark.astro';
 /**
- * Footer v2: latar canvas, blok merek di kiri, tiga kelompok tautan (Produk, Perusahaan, Legal), lalu baris legal.
- * Tiga kelompok, bukan empat kolom template: tautan layanan per jenis sudah ada di halaman Layanan (review no. 13).
+ * Footer v2: latar canvas, blok merek di kiri, empat kelompok tautan (Produk, Layanan, Perusahaan, Legal),
+ * lalu baris legal dengan lencana PSE. Kolom Layanan kembali mengikuti desain Beranda pemilik (Des 2026).
  */
 import Icon from '../ui/Icon.astro';
 import { FOOTER, SITE } from '../../data/site';
@@ -45,10 +45,13 @@ const year = new Date().getFullYear();
     ))}
 
     <div class="th-foot-legal">
-      <span>© {year} {SITE.legalName}. Hak cipta dilindungi.</span>
+      <span class="foot-pse">
+        <img src="/home/komdigi.webp" width="64" height="46" alt="Komdigi" loading="lazy" decoding="async" />
+        <span>Terdaftar Sebagai<br />Penyelenggara Sistem Elektronik (PSE)</span>
+      </span>
       <span class="flex gap-4">
         <button type="button" class="foot-consent" data-consent-open hidden>Pengaturan cookie</button>
-        <span>{SITE.city}, Indonesia</span>
+        <span>© {year} {SITE.legalName}. Hak cipta dilindungi.</span>
       </span>
     </div>
   </div>

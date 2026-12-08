@@ -8,8 +8,6 @@ import ProductMark from '../components/ui/ProductMark.astro';
 import Stat from '../components/ui/Stat.astro';
 import Showcase from '../components/blocks/Showcase.astro';
 import ProductTour from '../components/blocks/ProductTour.astro';
-import Quote from '../components/blocks/Quote.astro';
-import LogoStrip from '../components/blocks/LogoStrip.astro';
 import FaqAccordion from '../components/blocks/FaqAccordion.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
 import BuildBand from '../components/blocks/BuildBand.astro';
@@ -18,70 +16,74 @@ const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.or
 
 const products = (await getCollection('products')).sort(byOrder).map((p) => p.data);
 const productIds = (await getCollection('products')).sort(byOrder).map((p) => p.id);
-const clients = (await getCollection('clients')).sort(byOrder).map((c) => c.data);
-const stats = (await getCollection('stats')).sort(byOrder).map((s) => s.data);
+// Angka dari Figma Beranda. Belum dikonfirmasi (docs/TODO-konten.md).
+const stats = [
+  { value: '5+', label: 'Berpengalaman dalam produk SaaS' },
+  { value: '>200', label: 'Hotel room yang memakai Willa' },
+  { value: '+200 Juta', label: 'Perputaran dana menggunakan Navapos' },
+  { value: '[ANGKA]', label: 'Proyek pengembangan khusus' },
+];
 const faq = (await getCollection('faq', (f) => f.data.page.includes('beranda'))).sort(byOrder).map((f) => f.data);
-const featuredCase = (await getCollection('cases', (c) => c.data.featured))[0]?.data;
+
+// Kutipan dari desain Beranda pemilik (Des 2026). Izin tampil perlu dikonfirmasi (docs/TODO-konten.md).
+const quote = {
+  text: 'Willa adalah booking engine baru dengan tampilan yang sederhana dan elegan. Extranet mudah digunakan, dan tim internalnya cepat merespons.',
+  by: 'Ni Kadek Ari Sukartini',
+  role: ' | E-Commerce, Bliss Surfer Hotel, Bali',
+};
+
+// Section keamanan. Klaim sertifikasi dari desain pemilik; logo dan nomor masih placeholder.
+const security = [
+  { logo: 'logo ISO 27001', title: 'ISO/IEC 27001', text: 'Sistem manajemen keamanan informasi tersertifikasi.', note: 'No. sertifikat [NOMOR]' },
+  { logo: 'logo ISO 27701', title: 'ISO/IEC 27701', text: 'Pengelolaan privasi dan data pribadi tersertifikasi.', note: 'No. sertifikat [NOMOR]' },
+  { img: '/home/komdigi.webp', title: 'PSE Komdigi', text: 'Terdaftar sebagai Penyelenggara Sistem Elektronik di Indonesia.', note: 'No. registrasi [NOMOR]' },
+  { icon: 'lock', title: 'Enkripsi data', text: 'Data dienkripsi saat dikirim dan saat disimpan.', note: 'TLS 1.2+ · AES-256' },
+];
 
 
-const views = products.map((p, i) => ({
-  value: productIds[i],
-  label: p.name,
-  title: p.name,
-  caption: p.headline,
-  slot: p.shot,
-}));
+// Aset dari Figma "Home - Main Page" (public/home). Isi mockup masih contoh dari desainer.
+const views = products.map((p, i) => {
+  const id = productIds[i];
+  return {
+    value: id,
+    label: p.name,
+    title: p.name,
+    caption: id === 'hris' ? 'Urus penjadwalan, absensi, hingga payroll di satu tempat.' : p.headline,
+    slot: p.shot,
+    src: id === 'hris' ? '/home/hero-hris.webp' : `/home/stage-${id}.webp`,
+    alt: `Contoh tampilan ${p.name}`,
+  };
+});
 
-// Section Fitur (ProductTour). Isi dari PRODUCTTOUR-SPEC; gambar masih placeholder (docs/TODO-konten.md).
+// Section Fitur (ProductTour). Teks dan ilustrasi mengikuti Figma. w, h, top: ukuran ilustrasi di kartu 480x438.
+const chapter = (key: string, name: string, lead: string, rest: string, modules: { text: string; alt: string; w: number; h: number; top: number }[]) => ({
+  id: `tur-${key}`,
+  dot: key,
+  name,
+  lead,
+  rest,
+  src: `/home/stage-${key}.webp`,
+  alt: `Contoh tampilan ${name}`,
+  modules: modules.map((m, i) => ({ ...m, src: `/home/mod-${key}-${i + 1}.webp` })),
+});
+
 const tour = [
-  {
-    id: 'tur-willa',
-    dot: 'willa',
-    name: 'Willa',
-    lead: 'Willa PMS.',
-    rest: 'Status kamar, reservasi, dan tagihan tamu dalam satu layar untuk resepsionis dan manajer.',
-    slot: '[TANGKAPAN LAYAR WILLA PMS]',
-    modules: [
-      { title: 'Booking Engine.', text: 'Tamu memesan langsung dari situs hotel Anda.', slot: '[TANGKAPAN LAYAR BOOKING ENGINE]' },
-      { title: 'Landing page dan CMS.', text: 'Perbarui kamar, foto, dan promo sendiri.', slot: '[TANGKAPAN LAYAR CMS]' },
-    ],
-  },
-  {
-    id: 'tur-navapos',
-    dot: 'navapos',
-    name: 'Navapos',
-    lead: 'Navapos.',
-    rest: 'Kasir untuk restoran, kedai kopi, toko, dan ritel, dengan menu dan stok di satu tempat.',
-    slot: '[TANGKAPAN LAYAR NAVAPOS]',
-    modules: [
-      { title: 'Untuk F&B.', text: 'Pesanan dapur dan kasir berjalan bersama.', slot: '[TANGKAPAN LAYAR NAVAPOS F&B]' },
-      { title: 'Untuk ritel.', text: 'Transaksi dan stok barang tercatat otomatis.', slot: '[TANGKAPAN LAYAR NAVAPOS RITEL]' },
-    ],
-  },
-  {
-    id: 'tur-iptv',
-    dot: 'iptv',
-    name: 'IPTV',
-    lead: 'IPTV.',
-    rest: 'Hiburan dan informasi di layar kamar hotel dan ruang rawat rumah sakit.',
-    slot: '[FOTO TAMPILAN IPTV]',
-    modules: [
-      { title: 'Untuk hotel.', text: 'Sambutan tamu dan informasi fasilitas di TV kamar.', slot: '[FOTO IPTV HOTEL]' },
-      { title: 'Untuk rumah sakit.', text: 'Informasi dan hiburan di ruang rawat pasien.', slot: '[FOTO IPTV RUMAH SAKIT]' },
-    ],
-  },
-  {
-    id: 'tur-hris',
-    dot: 'hris',
-    name: 'HRIS',
-    lead: 'HRIS.',
-    rest: 'Absensi, cuti, dan jadwal shift karyawan hospitality, dari ponsel masing-masing.',
-    slot: '[TANGKAPAN LAYAR HRIS]',
-    modules: [
-      { title: 'Absensi.', text: 'Kehadiran tercatat dari ponsel karyawan.', slot: '[TANGKAPAN LAYAR ABSENSI]' },
-      { title: 'Cuti dan izin.', text: 'Pengajuan dan persetujuan tanpa formulir kertas.', slot: '[TANGKAPAN LAYAR CUTI]' },
-    ],
-  },
+  chapter('willa', 'Willa', 'Willa PMS.', 'Status kamar, reservasi, dan tagihan tamu dalam satu layar untuk resepsionis dan manajer.', [
+    { text: 'Tidak perlu lagi menggunakan pihak ketiga, saatnya tamu memesan langsung dari situs hotel Anda.', alt: 'Alur pemesanan: pilih tanggal, kamar tersedia, pesanan dibuat, masuk ke Willa PMS', w: 308, h: 249, top: 54 },
+    { text: 'Perbarui kamar, foto, dan promo sendiri dengan Willa Landing Page & CMS secara seamless.', alt: 'Panel untuk memperbarui kamar, foto, dan promo', w: 284, h: 280, top: 43 },
+  ]),
+  chapter('navapos', 'Navapos', 'Navapos.', 'Kasir untuk restoran, kedai kopi, toko, dan ritel, dengan menu dan stok di satu tempat.', [
+    { text: 'Tracking pesanan dari dapur dan kasir, agar proses penjualan dan manajemen stok berjalan bersama.', alt: 'Menu kasir dan pesanan meja yang dibayar dengan QRIS', w: 417, h: 228, top: 56 },
+    { text: 'Saatnya ritel naik kelas, transaksi dan stok barang tercatat otomatis.', alt: 'Penjualan tercatat dan status stok toko', w: 297, h: 247, top: 42 },
+  ]),
+  chapter('iptv', 'IPTV', 'IPTV.', 'Layar interaktif untuk ruang publik, ruang rapat, dan ruang privat.', [
+    { text: 'Untuk ruang publik dan rapat, pengumuman dan jadwal ruang di layar bersama.', alt: 'Jadwal dan pengumuman ruang rapat', w: 331, h: 232, top: 66 },
+    { text: 'Tracking pesanan dari dapur dan kasir, agar proses penjualan dan manajemen stok berjalan bersama.', alt: 'Penjualan tercatat dan status stok toko', w: 297, h: 247, top: 42 },
+  ]),
+  chapter('hris', 'HRIS', 'HRIS.', 'Absensi, cuti, dan jadwal shift karyawan hospitality, dari ponsel masing-masing.', [
+    { text: 'Shift terjadwal dengan catatan kehadiran mudah dari ponsel karyawan.', alt: 'Shift hari ini dan check in presensi dengan wajah dan lokasi', w: 310, h: 309, top: 25 },
+    { text: 'Saatnya beranjak untuk otomatisasi. Pengajuan dan persetujuan tanpa formulir kertas.', alt: 'Pengajuan cuti dan izin beserta status persetujuan', w: 344, h: 251, top: 44 },
+  ]),
 ];
 
 const solutions = [
@@ -99,7 +101,7 @@ const solutions = [
   },
   {
     icon: 'hospital',
-    name: 'Rumah Sakit',
+    name: 'Ruang Publik, Kantor, Rumah Sakit',
     desc: 'Sampaikan hiburan dan informasi di ruang rawat serta area tunggu, dan kelola tim yang bekerja bergantian.',
     products: ['iptv', 'hris'],
   },
@@ -110,59 +112,61 @@ const solutions = [
   description="Trihaka membangun teknologi untuk hospitality: Willa, Navapos, IPTV, dan HRIS yang saling terhubung, serta layanan pengembangan website, CMS, IoT, dan UI/UX."
   whatsappMessage="Halo Trihaka, saya melihat situs Anda dan ingin berdiskusi tentang kebutuhan bisnis saya."
 >
-  <!-- 1. Hero: Headline display, lalu Showcase -->
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- 1. Hero: Headline display, lalu Showcase dalam panel bergradasi, di atas cahaya buram dan garis vertikal -->
+  <section class="hero hero-home" aria-labelledby="hero-title">
     <div class="container-page flex flex-col gap-8">
       <Headline
         id="hero-title"
         size="display"
         align="center"
         lead="Teknologi yang tumbuh bersama bisnis Anda."
-        body="Reservasi hotel, kasir, TV kamar, dan absensi karyawan yang saling terhubung. Bila belum ada yang cocok, kami membangunnya."
+        body="Reservasi hotel, kasir, TV Internet, dan absensi karyawan yang saling terhubung. Bila belum ada yang cocok, kami membangunnya."
       >
         <Fragment slot="actions">
           <Button href="/kontak" variant="primary" size="lg">Hubungi Kami</Button>
           <Button href="#produk" variant="secondary" size="lg">Lihat Produk</Button>
         </Fragment>
       </Headline>
-      <Showcase views={views} label="Pilih produk" eager />
+      <Showcase views={views} label="Pilih produk" ratio="912 / 630" initial="hris" inline eager />
     </div>
   </section>
 
-  <!-- 2. Strip logo klien -->
-  <section class="section-tight" aria-labelledby="klien-title">
-    <div class="container-page flex flex-col gap-5">
-      <h2 id="klien-title" class="small text-ink-muted text-center">
-        Dipakai oleh properti dan usaha di Yogyakarta dan Jambi.
-      </h2>
-      <LogoStrip logos={clients} />
+  <!-- 2. Strip logo klien. Gambar logo masih contoh (logoipsum) dari Figma. -->
+  <section class="klien" aria-labelledby="klien-title">
+    <div class="container-page flex flex-col items-center gap-6">
+      <h2 id="klien-title" class="klien-title">Telah dipercaya oleh properti dan usaha di Yogyakarta, Bali, dan Jambi.</h2>
+      <img src="/home/klien.webp" width="1009" height="28" alt="Contoh logo klien" loading="lazy" decoding="async" />
     </div>
   </section>
 
-  <!-- 3. Produk: Headline, lalu ProductTour (daftar produk menempel, satu bab per produk).
-       ProductGrid dihapus dari Beranda agar produk tidak dijelaskan dua kali (review 22 Nov, no. 11). -->
-  <section id="produk" class="section scroll-mt-9" aria-labelledby="produk-title">
-    <div class="container-page flex flex-col gap-7">
+  <!-- 3. Produk: Headline, lalu ProductTour (daftar produk menempel, satu bab per produk). -->
+  <section id="produk" class="scroll-mt-9" aria-labelledby="produk-title">
+    <div class="container-page head-band">
       <Headline
         id="produk-title"
         lead="Empat produk untuk operasional hospitality."
-        rest="Reservasi, kasir, TV kamar, dan absensi karyawan. Datanya bisa saling terhubung bila Anda memakai lebih dari satu."
+        rest="Reservasi, kasir, IPTV, dan absensi karyawan. Datanya bisa saling terhubung bila Anda memakai lebih dari satu."
       />
+    </div>
+    <div class="container-page flush">
       <ProductTour items={tour} label="Produk Trihaka" />
+      <div class="hatch" aria-hidden="true"></div>
     </div>
   </section>
 
   <!-- 4. Solusi per industri -->
-  <section class="section" aria-labelledby="solusi-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline
-        id="solusi-title"
-        lead="Kombinasi produk untuk cara kerja industri Anda."
-        rest="Kami merangkai produk yang relevan untuk setiap jenis usaha, sehingga Anda tidak perlu menyusunnya sendiri."
-      />
-      <ul class="cols md:grid-cols-3">
+  <section aria-labelledby="solusi-title">
+    <div class="container-page flush">
+      <div class="head-band">
+        <Headline
+          id="solusi-title"
+          lead="Kombinasi produk untuk cara kerja industri Anda."
+          rest="Kami merangkai produk yang relevan untuk setiap jenis usaha, sehingga Anda tidak perlu menyusunnya sendiri."
+        />
+      </div>
+      <ul class="sol-row">
         {solutions.map((s) => (
-          <li >
+          <li>
             <Icon name={s.icon} size={20} />
             <h3 class="item-title">{s.name}</h3>
             <p class="item-text">{s.desc}</p>
@@ -170,57 +174,73 @@ const solutions = [
           </li>
         ))}
       </ul>
+      <div class="hatch" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- 5. Layanan pengembangan: band gelap dengan kanvas partikel, satu CTA ke halaman Layanan.
-       Daftar layanan dihapus dari Beranda karena sudah ada di /layanan (23 Nov). -->
+  <!-- 5. Layanan pengembangan: band gelap dengan kanvas partikel, satu CTA ke halaman Layanan. -->
   <BuildBand />
 
-  <!-- 6. Bukti: Stat, studi kasus, lalu Quote. Empat nilai pindah sepenuhnya ke Tentang Kami (review no. 11). -->
-
-  <section class="section" aria-labelledby="bukti-title">
-    <div class="container-page flex flex-col gap-8">
-      <Headline id="bukti-title" tag="Bukti" lead="Hasil dari bisnis yang berjalan bersama kami." />
+  <!-- 6. Angka -->
+  <section class="section" aria-labelledby="angka-title">
+    <div class="container-page">
+      <h2 id="angka-title" class="sr-only">Hasil dari bisnis yang berjalan bersama kami.</h2>
       <div class="th-stats">
         {stats.map((s) => <Stat value={s.value} label={s.label} />)}
       </div>
-
-      {featuredCase && (
-        <article class="grid gap-5 md:grid-cols-12 border-y border-line py-6" aria-labelledby="kasus-title">
-          <div class="md:col-span-5 flex flex-col gap-2">
-            <p class="mono text-ink-muted">{featuredCase.industry} · {featuredCase.client}</p>
-            <p class="title tabular">{featuredCase.metric}</p>
-          </div>
-          <div class="md:col-span-7 flex flex-col gap-3">
-            <h3 id="kasus-title" class="title-s text-balance">{featuredCase.title}</h3>
-            <p class="body text-ink-secondary">{featuredCase.summary}</p>
-            <ProductMark products={featuredCase.products} label />
-          </div>
-        </article>
-      )}
-      {featuredCase?.quote && (
-        <Quote quote={featuredCase.quote} name={featuredCase.quoteBy ?? ''} />
-      )}
     </div>
   </section>
 
-  <!-- 7. FAQ -->
+  <!-- 7. Kutipan klien di atas canvas -->
+  <section class="section quote-band" aria-label="Kutipan klien">
+    <div class="container-page">
+      <figure class="th-quote">
+        <blockquote>{quote.text}</blockquote>
+        <figcaption><b>{quote.by}</b>{quote.role}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 8. Keamanan dan sertifikasi -->
+  <section class="sec" aria-labelledby="keamanan-title">
+    <div class="container-page flush">
+      <div class="sec-head">
+        <h2 id="keamanan-title" class="th-hl-title">Data tamu dan karyawan Anda tersimpan dengan standar yang teraudit.</h2>
+        <p>Sertifikasi dan pendaftaran resmi yang bisa Anda verifikasi sendiri, bukan sekadar janji.</p>
+      </div>
+      <ul class="sec-row">
+        {security.map((c) => (
+          <li>
+            {c.img ? (
+              <img class="sec-img" src={c.img} width="77" height="56" alt="Logo Komdigi" loading="lazy" decoding="async" />
+            ) : c.icon ? (
+              <span class="sec-logo is-icon"><Icon name={c.icon} size={24} /></span>
+            ) : (
+              <span class="sec-logo" role="img" aria-label={`Tempat ${c.logo}`}>{c.logo}</span>
+            )}
+            <h3 class="sec-title">{c.title}</h3>
+            <p class="sec-text">{c.text}</p>
+            <p class="sec-note">{c.note}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="hatch" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
   <section class="section" aria-labelledby="faq-title">
-    <div class="container-page grid gap-7 lg:grid-cols-12">
-      <div class="lg:col-span-4">
+    <div class="container-page grid gap-7 lg:grid-cols-[352px_minmax(0,1fr)]">
+      <div>
         <Headline
           id="faq-title"
           lead="Pertanyaan yang sering diajukan."
-          rest="Belum menemukan jawabannya? Tim kami siap membantu."
         />
       </div>
-      <div class="lg:col-span-8">
-        <FaqAccordion items={faq} />
-      </div>
+      <FaqAccordion items={faq} firstOpen />
     </div>
   </section>
 
-  <!-- 8. Penutup -->
-  <CtaBlock />
+  <!-- 10. Penutup -->
+  <CtaBlock variant="split" label="Konsultasi Sekarang" />
 </BaseLayout>
