@@ -177,3 +177,6 @@ Bento sekilas produk tepat setelah hero. Tile utama memakai slot yang sama denga
 | Angka "5+", ">200", "+200 Juta" di Beranda (`index.astro` `stats`) | Dari Figma, belum dikonfirmasi |
 | Teks kartu IPTV kedua | Di Figma masih teks Navapos. Perlu teks IPTV |
 | Tombol penutup "Konsultasi Sekarang" | Mengikuti Figma, berbeda dari aturan "Hubungi Kami" di CLAUDE.md |
+
+- Gambar contoh di `public/produk/` dan `public/layanan/` (dari Figma): ganti dengan tangkapan layar asli tiap produk dan contoh proyek.
+- Kutipan Bliss Surfer Hotel kini juga tampil di HRIS, IPTV, dan Layanan: pastikan izin dan kesesuaiannya.

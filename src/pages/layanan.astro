@@ -7,8 +7,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
-import Tag from '../components/ui/Tag.astro';
+import ProductHero from '../components/product/ProductHero.astro';
 import ServiceIndex from '../components/blocks/ServiceIndex.astro';
+import Quote from '../components/blocks/Quote.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
 
 const projectHref = '/kontak?keperluan=proyek';
@@ -67,38 +68,29 @@ const pad = (n: number) => String(n).padStart(2, '0');
   description="Trihaka membangun website, CMS, admin tool, solusi IoT, dan desain UI/UX sesuai kebutuhan usaha Anda, dengan proses Brief, Rancang, Bangun, Uji, dan Dampingi."
   whatsappMessage={waMessage}
 >
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="layanan-h1">
-    <div class="container-page">
-      <Headline
-        id="layanan-h1"
-        size="display"
-        lead="Sistem yang dibangun untuk cara kerja Anda."
-        body="Website, CMS, dasbor internal, IoT, dan desain antarmuka. Kami mulai dari masalah yang ingin Anda selesaikan."
-      >
-        <Fragment slot="actions">
-          <Button href={projectHref} variant="primary" size="lg">Hubungi Kami</Button>
-          <Button href="#proses" variant="secondary" size="lg">Lihat Proses Kerja</Button>
-        </Fragment>
-      </Headline>
-    </div>
-  </section>
+  <ProductHero
+    h1="Sistem yang dibangun untuk cara kerja Anda."
+    lead="Website, CMS, dasbor internal, IoT, dan desain antarmuka. Kami mulai dari masalah yang ingin Anda selesaikan."
+  >
+    <Fragment slot="actions">
+      <Button href={projectHref} variant="primary" size="lg">Hubungi Kami</Button>
+      <Button href="#daftar" variant="secondary" size="lg">Lihat Layanan</Button>
+    </Fragment>
+  </ProductHero>
 
   <!-- Lima layanan -->
-  <section class="section" aria-labelledby="daftar-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline id="daftar-title" lead="Lima jenis pekerjaan yang kami tangani." />
+  <section id="daftar" class="section peek-sec scroll-mt-9" aria-labelledby="daftar-title">
+    <div class="container-page flush">
+      <div class="head-band"><Headline id="daftar-title" lead="Lima jenis pekerjaan yang kami tangani." /></div>
       <ServiceIndex
         items={services.map((sv) => ({
           ...sv,
           slot: `[FOTO ATAU CONTOH PROYEK ${sv.name.toUpperCase()}]`,
+          src: '/layanan/art.webp',
+          alt: `Contoh tampilan untuk proyek ${sv.name}.`,
           cta: { label: `Diskusikan proyek ${sv.name}`, href: projectHref },
         }))}
       />
-      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <p class="body text-ink-secondary">Belum yakin layanan mana yang Anda butuhkan? Ceritakan masalahnya, kami bantu memetakannya.</p>
-        <Button href={projectHref} variant="link" arrow>Diskusikan proyek</Button>
-      </div>
     </div>
   </section>
 
@@ -132,17 +124,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
           rest="Kami memilih teknologi berdasarkan kebutuhan proyek dan kemudahan pemeliharaannya setelah rilis."
         />
       </div>
-      <div class="lg:col-span-6">
-        <ul class="flex flex-wrap gap-2 list-none m-0 p-0">
-          {Array.from({ length: 8 }).map(() => (
-            <li><Tag tone="neutral">[TEKNOLOGI]</Tag></li>
-          ))}
-        </ul>
+      <div class="lg:col-span-6 flex lg:justify-end">
+        <img src="/layanan/tech.webp" width="422" height="422" loading="lazy" decoding="async" class="w-full max-w-[422px] h-auto rounded-xl" alt="Ilustrasi teknologi yang dipakai." />
       </div>
     </div>
   </section>
 
+  <section class="section" aria-label="Testimoni pengguna">
+    <div class="container-page">
+      <Quote quote="Willa adalah booking engine baru dengan tampilan yang sederhana dan elegan. Extranet mudah digunakan, dan tim internalnya cepat merespons." name="Ni Kadek Ari Sukartini" role="E-Commerce, Bliss Surfer Hotel, Bali" />
+    </div>
+  </section>
+
   <CtaBlock
+    variant="split"
+    label="Konsultasi Sekarang"
     title="Ceritakan sistem yang ingin Anda bangun."
     sub="Tujuan, pengguna, dan tenggat waktunya. Tim kami akan menghubungi Anda untuk membahas langkah berikutnya."
     href={projectHref}

@@ -21,9 +21,9 @@ interface Fact {
 interface Props {
   h1: string;
   lead: string;
-  facts: Fact[];
+  facts?: Fact[];
 }
-const { h1, lead, facts } = Astro.props;
+const { h1, lead, facts = [] } = Astro.props;
 ---
 <section class="hero" aria-labelledby="produk-h1">
   <div class="container-page flex flex-col gap-8">
@@ -34,6 +34,7 @@ const { h1, lead, facts } = Astro.props;
         <div class="th-hl-actions"><slot name="actions" /></div>
       </div>
     </div>
+    {facts.length > 0 && (
     <dl class="pfacts" style={`--n: ${facts.length}`}>
       {facts.map((f) => (
         <div class="pfact">
@@ -51,6 +52,7 @@ const { h1, lead, facts } = Astro.props;
         </div>
       ))}
     </dl>
+    )}
   </div>
 </section>
 

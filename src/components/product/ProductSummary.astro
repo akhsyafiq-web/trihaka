@@ -36,11 +36,6 @@ const facts = [
   { label: 'Bisa dipakai bersama', value: listNames(others), mark: [page.id] },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
-const shotSlot = (name: string) => `[TANGKAPAN LAYAR ${name.toUpperCase()}]`;
-const peekTiles = [
-  { label: 'Tampilan utama', title: page.name, slot: shotSlot(page.shot) },
-  ...page.benefits.items.slice(1, 3).map((it) => ({ label: 'Modul', title: it.title, slot: shotSlot(`${page.name} ${it.title}`) })),
-];
 ---
 <ProductHero h1={page.h1} lead={page.lead} facts={facts}>
   <Fragment slot="actions">
@@ -50,14 +45,13 @@ const peekTiles = [
   </Fragment>
 </ProductHero>
 
-<!-- Sekilas produk: bento tampilan utama dan modul -->
-<section class="section" aria-labelledby="sekilas-title">
-  <div class="container-page flex flex-col gap-7">
-    <Headline id="sekilas-title" lead={`Sekilas ${page.name}.`} rest="Tampilan utama dan beberapa modulnya." />
-    <ProductPeek tiles={peekTiles} />
+<!-- Sekilas produk -->
+<section class="section peek-sec" aria-labelledby="sekilas-title">
+  <div class="container-page flush">
+    <div class="head-band"><Headline id="sekilas-title" lead={`Sekilas ${page.name}.`} rest="Tampilan utama dan beberapa modulnya." /></div>
+    <ProductPeek name={page.name} src={`/produk/${page.id}.webp`} flip={page.id === 'navapos' || page.id === 'hris'} />
   </div>
 </section>
-
 
 <!-- 2. Manfaat: judul menempel di kiri, pernyataan bernomor di kanan -->
 <section class="section" aria-labelledby="manfaat-title">
@@ -100,6 +94,8 @@ const peekTiles = [
 </section>
 
 <CtaBlock
+  variant="split"
+  label="Konsultasi Sekarang"
   title={`Ceritakan kebutuhan ${audience} Anda.`}
   sub={`Kami bantu menilai apakah ${page.name} cocok untuk ${audience} Anda, dan apa yang perlu disiapkan.`}
   href={contactHref}

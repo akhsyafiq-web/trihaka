@@ -120,7 +120,7 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
         { icon: 'building-2', title: 'Kepatuhan', desc: '[STATUS PSE KOMINFO DAN KESESUAIAN UU PDP MENUNGGU KONFIRMASI]' },
       ],
     },
-    testimonial: { quote: '[KUTIPAN PENGGUNA HRIS MENUNGGU IZIN]', name: '[NAMA]', role: '[JABATAN, NAMA USAHA]' },
+    testimonial: { quote: 'Willa adalah booking engine baru dengan tampilan yang sederhana dan elegan. Extranet mudah digunakan, dan tim internalnya cepat merespons.', name: 'Ni Kadek Ari Sukartini', role: 'E-Commerce, Bliss Surfer Hotel, Bali' },
   },
 
   iptv: {
@@ -172,7 +172,7 @@ export const PRODUCT_PAGES: Record<ProductId, ProductPage> = {
         { icon: 'door-closed', title: 'Ruang privat', desc: 'Kamar VIP dan ruang pribadi lain mendapat hiburan dan informasi di layarnya sendiri.' },
       ],
     },
-    testimonial: { quote: '[KUTIPAN PENGGUNA IPTV MENUNGGU IZIN]', name: '[NAMA]', role: '[JABATAN, NAMA PROPERTI]' },
+    testimonial: { quote: 'Willa adalah booking engine baru dengan tampilan yang sederhana dan elegan. Extranet mudah digunakan, dan tim internalnya cepat merespons.', name: 'Ni Kadek Ari Sukartini', role: 'E-Commerce, Bliss Surfer Hotel, Bali' },
   },
 
   willa: {
