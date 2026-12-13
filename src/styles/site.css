@@ -283,3 +283,10 @@
 
 /* Halaman produk dan Layanan: section yang isinya menempel pada rel. */
 .section.peek-sec { padding-block: 0; }
+
+/* Kepala section berbantalan di dalam rel (frame Figma Tentang dan Kontak). */
+.head-band.head-pad .th-hl { max-width: none; }
+@media (min-width: 768px) {
+  .head-band.head-pad { padding: var(--head-pad, 48px); }
+  .head-band.head-pad.head-narrow .th-hl { max-width: 720px; }
+}

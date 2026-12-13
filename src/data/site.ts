@@ -16,7 +16,7 @@ export const SITE = {
   // Dari desain Beranda pemilik (Des 2026). Pastikan kotak masuk ini aktif.
   email: 'contact@trihaka.id',
   // Dari desain Beranda pemilik (Des 2026).
-  address: 'Jln. Letjend Soeprapto No.1 Ngampilan Yogyakarta 55261',
+  address: 'Jln. Letjend Soeprapto No.1 Ngampilan, Yogyakarta 55261',
   // PLACEHOLDER: URL sematan Google Maps (Bagikan > Sematkan peta). Kosong = peta belum ditampilkan.
   mapEmbedUrl: '',
 } as const;
