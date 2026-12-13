@@ -1,6 +1,6 @@
 ---
 /**
- * Kontak (pola Attio "Talk to Sales"): dua kolom, judul, kutipan, dan jalur kontak di kiri, formulir di kanan.
+ * Kontak mengikuti frame Figma "Kontak": judul dan jalur kontak di kiri, formulir di kanan, langkah lanjutan, lalu kantor.
  * Formulir divalidasi di browser, punya honeypot anti-spam, dan dikirim ke PUBLIC_FORM_ENDPOINT.
  * Selama endpoint belum diisi, pengiriman disimulasikan agar alurnya bisa diuji (lihat docs/TODO-konten.md).
  * Prefill: ?produk=willa|navapos|iptv|hris dan ?keperluan=proyek.
@@ -9,9 +9,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
+import Tag from '../components/ui/Tag.astro';
 import TextField from '../components/ui/TextField.astro';
 import WhatsAppGlyph from '../components/ui/WhatsAppGlyph.astro';
-import Quote from '../components/blocks/Quote.astro';
 import { SITE, whatsappUrl } from '../data/site';
 
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
@@ -31,6 +31,12 @@ const skala = [
   { value: 'besar', label: '[RENTANG SKALA 3]' },
   { value: 'grup', label: 'Lebih dari satu properti atau outlet' },
 ];
+const langkah = [
+  { judul: 'Kami pelajari kebutuhan Anda.', teks: 'Tim kami membaca pesan Anda dan menyiapkan pertanyaan lanjutan bila diperlukan.' },
+  { judul: 'Kami hubungi Anda.', teks: 'Kami menghubungi Anda melalui email atau WhatsApp untuk mengatur waktu berbincang.' },
+  { judul: 'Kita bahas langkahnya.', teks: 'Demo produk atau diskusi proyek, sesuai dengan kebutuhan usaha Anda.' },
+];
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`;
 const produk = [
   { value: 'willa', label: 'Willa' },
   { value: 'navapos', label: 'Navapos' },
@@ -45,63 +51,64 @@ const produk = [
   description="Ceritakan kebutuhan usaha Anda kepada tim Trihaka melalui formulir, WhatsApp, atau email. Kami melayani hotel, F&B, ritel, dan rumah sakit."
   whatsappMessage={waMessage}
 >
-  <section class="hero" aria-labelledby="kontak-h1">
-    <div class="container-page grid gap-8 lg:grid-cols-12">
-      <!-- Kiri: judul, kutipan, jalur kontak -->
-      <div class="lg:col-span-5 flex flex-col gap-7">
-        <Headline
-          id="kontak-h1"
-          size="display"
-          lead="Hubungi Kami"
-          body="Ceritakan kebutuhan usaha Anda. Tim kami akan mempelajarinya dan menghubungi Anda untuk membahas langkah berikutnya."
-        />
+  <section class="section peek-sec" aria-labelledby="kontak-h1">
+    <div class="container-page flush">
+      <div class="kontak-grid">
+        <!-- Kiri: judul dan jalur kontak -->
+        <div class="kontak-intro">
+          <div class="flex flex-col items-start gap-5">
+            <Tag>Kontak</Tag>
+            <h1 id="kontak-h1" class="kontak-title">Ceritakan kebutuhan perusahaan Anda.</h1>
+            <p class="lead text-ink-muted">Tim kami akan mempelajarinya, lalu menghubungi Anda untuk membahas langkah berikutnya.</p>
+          </div>
 
-        <Quote class="quote-start" quote="[KUTIPAN KLIEN MENUNGGU IZIN]" name="[NAMA]" role="[JABATAN, NAMA USAHA]" />
-
-        <ul class="rows">
-          <li>
-            <h2 class="item-title">WhatsApp</h2>
-            <p class="item-text">
-              <a class="contact-link" href={whatsappUrl(waMessage)} target="_blank" rel="noopener"
-                data-track="whatsapp_click" data-track-location="kontak">
-                <WhatsAppGlyph size={16} />Chat WhatsApp<span class="sr-only-focusable"> (membuka tab baru)</span>
+          <ul class="kontak-jalur">
+            <li>
+              <a href={whatsappUrl(waMessage)} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-location="kontak">
+                <WhatsAppGlyph size={20} />
+                <span><b>WhatsApp</b>Mulai percakapan dengan tim kami<span class="sr-only-focusable"> (membuka tab baru)</span></span>
+                <Icon name="arrow-up-right" size={16} />
               </a>
-            </p>
-          </li>
-          <li>
-            <h2 class="item-title">Email</h2>
-            <p class="item-text">
-              {SITE.email ? (
-                <a class="contact-link" href={`mailto:${SITE.email}`}><Icon name="mail" size={16} />{SITE.email}</a>
-              ) : (
-                <span>[EMAIL MENUNGGU KONFIRMASI]</span>
-              )}
-            </p>
-          </li>
-          <li>
-            <h2 class="item-title">Kantor</h2>
-            <p class="item-text">{SITE.address}</p>
-          </li>
-        </ul>
-      </div>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`}>
+                <Icon name="mail" size={20} />
+                <span><b>Email</b>{SITE.email}</span>
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            </li>
+            <li>
+              <div>
+                <Icon name="map-pin" size={20} />
+                <span><b>Kantor</b>{SITE.address}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-      <!-- Kanan: formulir -->
-      <div class="lg:col-span-7">
-        <div class="form-panel">
+        <!-- Kanan: formulir -->
+        <div class="kontak-form">
           <form id="form-kontak" action={endpoint || undefined} method="post" novalidate data-endpoint={endpoint} aria-labelledby="form-title">
-            <h2 id="form-title" class="title-s">Ceritakan kebutuhan Anda.</h2>
+            <h2 id="form-title" class="form-title">Kirim pesan kepada kami.</h2>
             <p class="small text-ink-muted mt-1">Kolom bertanda <span class="th-req" aria-hidden="true">*</span><span class="sr-only-focusable">bintang</span> wajib diisi.</p>
 
-            <div class="grid gap-5 md:grid-cols-2 mt-6">
-              <TextField id="nama" label="Nama" required autocomplete="name" />
-              <TextField id="perusahaan" label="Perusahaan" autocomplete="organization" />
-              <TextField id="email" label="Email" type="email" required autocomplete="email" />
-              <TextField id="whatsapp" label="Nomor WhatsApp" type="tel" autocomplete="tel" hint="Contoh: 0812 3456 7890" />
-              <TextField id="jenis_usaha" label="Jenis usaha" as="select" options={jenisUsaha} />
-              <TextField id="skala" label="Skala" as="select" options={skala} hint="Jumlah kamar atau outlet." />
-              <TextField id="produk" label="Produk atau layanan yang diminati" as="select" options={produk} class="md:col-span-2" />
+            <div class="grid gap-5 md:grid-cols-2 mt-5">
+              <TextField id="nama" label="Nama" required autocomplete="name" placeholder="Nama lengkap" />
+              <TextField id="perusahaan" label="Perusahaan" autocomplete="organization" placeholder="Nama usaha" />
+              <TextField id="email" label="Email" type="email" required autocomplete="email" placeholder="nama@perusahaan.com" />
+              <TextField id="whatsapp" label="Nomor WhatsApp" type="tel" autocomplete="tel" placeholder="0812 3456 7890" />
+              <TextField id="jenis_usaha" label="Jenis usaha" as="select" options={jenisUsaha} placeholder="Pilih jenis usaha" />
+              <TextField id="skala" label="Skala" as="select" options={skala} placeholder="Jumlah kamar atau outlet" />
+              <fieldset class="chips md:col-span-2">
+                <legend class="th-label">Produk atau layanan yang diminati</legend>
+                <div>
+                  {produk.map((p) => (
+                    <label class="chip"><input type="radio" name="produk" value={p.value} /><span>{p.label}</span></label>
+                  ))}
+                </div>
+              </fieldset>
               <TextField id="pesan" label="Pesan" as="textarea" required class="md:col-span-2"
-                hint="Ceritakan kebutuhan atau masalah yang ingin diselesaikan." />
+                placeholder="Ceritakan kebutuhan atau masalah yang ingin diselesaikan." />
             </div>
 
             <!-- Honeypot anti-spam: disembunyikan dari pengguna dan pembaca layar. -->
@@ -128,24 +135,96 @@ const produk = [
           </div>
         </div>
       </div>
+      <div class="hatch" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Setelah formulir terkirim -->
+  <section class="section peek-sec" aria-labelledby="langkah-title">
+    <div class="container-page flush">
+      <div class="head-band"><Headline id="langkah-title" lead="Setelah pesan terkirim." rest="Berikut langkah yang kami jalankan bersama Anda." /></div>
+      <ol class="langkah">
+        {langkah.map((l, i) => (
+          <li>
+            <span class="step-num text-brand" aria-hidden="true">[0{i + 1}]</span>
+            <h3>{l.judul}</h3>
+            <p>{l.teks}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <!-- Peta: dimuat hanya setelah diklik, agar tidak memasang cookie pihak ketiga sejak awal -->
-  <section class="section" aria-labelledby="peta-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline id="peta-title" lead={`Kantor kami di ${SITE.city}.`} rest={SITE.address} />
-      <div class="map-panel" data-map={SITE.mapEmbedUrl}>
-        {SITE.mapEmbedUrl ? (
-          <Button variant="secondary" data-map-load>Tampilkan peta</Button>
-        ) : (
-          <span class="th-slot">[PETA LOKASI KANTOR]</span>
-        )}
+  <section class="section peek-sec" aria-labelledby="peta-title">
+    <div class="container-page flush">
+      <div class="head-band"><Headline id="peta-title" lead={`Kantor kami di ${SITE.city}.`} /></div>
+      <div class="peta">
+        <div class="peta-pin" data-map={SITE.mapEmbedUrl}>
+          {SITE.mapEmbedUrl ? (
+            <Button variant="secondary" data-map-load>Tampilkan peta</Button>
+          ) : (
+            <span class="peta-mark"><Icon name="map-pin" size={24} /></span>
+            <span class="step-num">[PETA LOKASI KANTOR]</span>
+          )}
+        </div>
+        <div class="peta-card">
+          <p class="item-title">{SITE.legalName}</p>
+          <p class="small text-ink-muted">{SITE.address}</p>
+          <a href={mapsUrl} target="_blank" rel="noopener">Buka di Google Maps<Icon name="arrow-up-right" size={16} /><span class="sr-only-focusable"> (membuka tab baru)</span></a>
+        </div>
       </div>
-      {SITE.mapEmbedUrl && <p class="small text-ink-muted">Peta disediakan oleh Google Maps dan dimuat setelah Anda menekan tombol.</p>}
+      <div class="hatch" aria-hidden="true"></div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .kontak-grid { display: grid; border-bottom: 1px solid var(--line); }
+  .kontak-intro { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-7); padding: var(--space-7) var(--space-4); }
+  .kontak-form { min-width: 0; padding: var(--space-7) var(--space-4); }
+  .kontak-title { margin: 0; font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+  .kontak-jalur { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .kontak-jalur li + li { border-top: 1px solid var(--line); }
+  .kontak-jalur li > * { display: grid; grid-template-columns: 20px 1fr 16px; gap: 14px; padding-block: 20px; font-size: 14px; line-height: 22px; color: var(--ink-muted); overflow-wrap: anywhere; }
+  .kontak-jalur b { display: block; font-weight: 500; line-height: 20px; color: var(--ink); }
+  .kontak-jalur :global(li > * > svg:first-child) { color: var(--brand); }
+  .form-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 400; color: var(--ink); }
+
+  .chips { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .chips > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: block; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9999px; font-size: 14px; line-height: 22px; color: var(--ink); }
+  .chip input:checked + span { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .langkah { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+  .langkah li { display: flex; flex-direction: column; gap: 12px; padding: var(--space-6) var(--space-4); background: var(--page); }
+  .langkah h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 400; color: var(--ink); }
+  .langkah p { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-muted); }
+
+  .peta { position: relative; display: flex; flex-direction: column; border-block: 1px solid var(--line); background-color: var(--canvas);
+    background-image: linear-gradient(var(--line-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--line-subtle) 1px, transparent 1px); background-size: 40px 40px; }
+  .peta-pin { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 240px; }
+  .peta-pin :global(iframe) { width: 100%; height: 440px; border: 0; }
+  .peta-mark { display: grid; padding: 14px; border-radius: 9999px; background: var(--page); border: 1px solid var(--line); box-shadow: var(--shadow-card); color: var(--brand); }
+  .peta-card { display: flex; flex-direction: column; gap: 12px; margin: var(--space-4); padding: var(--space-5); background: var(--page); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+  .peta-card a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--brand); }
+
+  @media (min-width: 768px) {
+    .kontak-intro, .kontak-form { padding: 72px var(--space-7); }
+    .kontak-title { font-size: 56px; line-height: 60px; }
+    .langkah { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .langkah li { padding: var(--space-6); }
+    .peta { min-height: 440px; justify-content: flex-end; }
+    .peta-pin { position: absolute; inset: 0 0 0 360px; }
+    .peta-card { position: relative; width: 360px; margin: var(--space-6); }
+  }
+  @media (min-width: 1024px) {
+    .kontak-grid { grid-template-columns: 480px minmax(0, 1fr); }
+  }
+</style>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#form-kontak');
@@ -155,9 +234,8 @@ const produk = [
     // Prefill dari URL: ?produk= dan ?keperluan=proyek
     const params = new URLSearchParams(location.search);
     const pilihan = params.get('keperluan') === 'proyek' ? 'proyek' : params.get('produk');
-    if (pilihan && [...field('produk').querySelectorAll('option')].some((o) => o.value === pilihan)) {
-      field('produk').value = pilihan;
-    }
+    const chip = [...form.querySelectorAll<HTMLInputElement>('input[name="produk"]')].find((o) => o.value === pilihan);
+    if (chip) chip.checked = true;
 
     const rules: Record<string, (v: string) => string> = {
       nama: (v) => (v.trim() ? '' : 'Isi nama Anda.'),

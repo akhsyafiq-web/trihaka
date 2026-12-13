@@ -1,17 +1,16 @@
 ---
 /**
- * Tentang Kami dengan susunan v2: hero, empat kata (ValueCards, kartu tajam berdecorator kisi), cerita bernomor, kepribadian (FeatureList),
- * tim inti, angka kunci (Stat) dan lokasi, lalu penutup "Hubungi Kami". Blok investor tidak dipakai.
+ * Tentang Kami mengikuti frame Figma "Tentang": hero terbelah, empat kata, cerita bernomor,
+ * tim inti, kutipan klien, angka kunci, lalu penutup.
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Headline from '../components/ui/Headline.astro';
-import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import Stat from '../components/ui/Stat.astro';
-import FeatureList from '../components/ui/FeatureList.astro';
 import CtaBlock from '../components/blocks/CtaBlock.astro';
 import ValueCards from '../components/blocks/ValueCards.astro';
+import Quote from '../components/blocks/Quote.astro';
 import { SITE } from '../data/site';
 
 const stats = (await getCollection('stats')).sort((a, b) => a.data.order - b.data.order).map((s) => s.data);
@@ -30,12 +29,12 @@ const story = [
     desc: `Trihaka berdiri di Yogyakarta pada ${SITE.foundingYear}. [CERITA AWAL PENDIRIAN MENUNGGU KONFIRMASI]`,
   },
   {
-    period: '[TAHUN]',
+    period: '2021',
     title: 'Produk pertama',
-    desc: '[CERITA PRODUK PERTAMA MENUNGGU KONFIRMASI]',
+    desc: 'Pada masa pandemi Covid-19, Trihaka membantu para pemilik layanan hospitality agar tetap bertahan dengan meluncurkan iPiring dan iSayur. Dua platform ini merambah luas di Yogyakarta hingga Jambi.',
   },
   {
-    period: '[TAHUN]',
+    period: '2023',
     title: 'Membangun ekosistem',
     desc: 'Willa, Navapos, IPTV, dan HRIS tumbuh menjadi satu keluarga produk untuk hospitality, yang dirancang untuk saling terhubung.',
   },
@@ -46,7 +45,7 @@ const story = [
   },
 ];
 
-const team = Array.from({ length: 4 }, () => ({ name: '[NAMA]', role: '[JABATAN]' }));
+const team = Array.from({ length: 8 }, () => ({ name: '[NAMA]', role: '[JABATAN]' }));
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout
@@ -54,69 +53,47 @@ const pad = (n: number) => String(n).padStart(2, '0');
   description={`${SITE.legalName} (Trihaka) adalah perusahaan teknologi berakar di hospitality yang berdiri di Yogyakarta pada ${SITE.foundingYear}. Kenali cerita, nilai, dan tim kami.`}
   whatsappMessage="Halo Trihaka, saya ingin mengenal Trihaka lebih jauh."
 >
-  <!-- Pernyataan misi -->
+  <!-- Hero -->
   <section class="hero" aria-labelledby="tentang-h1">
-    <div class="container-page flex flex-col gap-5">
-      <Headline
-        id="tentang-h1"
-        size="display"
-        lead="Tim teknologi dari Yogyakarta untuk bisnis hospitality."
-        body={`Berdiri pada ${SITE.foundingYear}. Kami membuat sistem hotel, kasir, IPTV, dan HRIS, serta membangun sistem khusus untuk kebutuhan yang belum terjawab produk kami.`}
-      />
-      <p class="lead text-ink-muted max-w-sub text-pretty">
-        [BRAND STATEMENT LENGKAP DARI BRAND FOUNDATION MENUNGGU KONFIRMASI]
+    <div class="container-page grid gap-7 lg:grid-cols-2 lg:gap-8 lg:items-center">
+      <Headline id="tentang-h1" size="display" lead="Tim teknologi dari Yogyakarta untuk bisnis hospitality." />
+      <p class="lead text-ink-secondary text-pretty">
+        Berdiri pada {SITE.foundingYear}. Kami membuat sistem hotel, kasir, IPTV, dan HRIS, serta membangun sistem khusus untuk kebutuhan yang belum terjawab produk kami.
       </p>
     </div>
   </section>
 
   <!-- Empat kata -->
-  <section class="section" aria-labelledby="nilai-title">
-    <div class="container-page flex flex-col gap-7">
-      <Headline id="nilai-title" align="center" tag="Brand Foundation" lead="Empat kata yang memandu cara kami bekerja." />
+  <section class="section peek-sec" aria-labelledby="nilai-title">
+    <div class="container-page flush">
+      <div class="head-band"><Headline id="nilai-title" tag="Brand Foundation" lead="Empat kata yang memandu cara kami bekerja." /></div>
       <ValueCards items={values} />
+      <div class="hatch" aria-hidden="true"></div>
     </div>
   </section>
 
   <!-- Cerita bernomor -->
   <section class="section" aria-labelledby="cerita-title">
-    <div class="container-page grid gap-7 lg:grid-cols-12">
-      <div class="lg:col-span-5">
+    <div class="container-page grid gap-7 lg:grid-cols-2 lg:gap-8">
+      <div>
         <div class="lg:sticky lg:top-9">
           <Headline id="cerita-title" lead="Dari Yogyakarta, untuk bisnis yang terus tumbuh." />
         </div>
       </div>
-      <ol class="rows lg:col-span-7">
+      <ol class="rows">
         {story.map((s, i) => (
-          <li >
+          <li class="story-row">
             <div class="flex md:flex-col gap-3 md:gap-1">
               <span class="step-num">[{pad(i + 1)}]</span>
-              <span class="mono text-ink-muted">{s.period}</span>
+              <span class="step-num">{s.period}</span>
             </div>
             <div class="flex flex-col gap-2">
-              <h3 class="item-title">{s.title}</h3>
+              <h3 class="story-title">{s.title}</h3>
               <p class="item-text">{s.desc}</p>
             </div>
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <!-- Kepribadian -->
-  <section class="section" aria-labelledby="kepribadian-title">
-    <div class="container-page grid gap-7 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-5">
-        <Headline
-          id="kepribadian-title"
-          lead="Cara kami hadir untuk klien."
-          rest="Kepribadian ini membentuk cara kami berbicara, bekerja, dan mengambil keputusan."
-        />
-      </div>
-      <FeatureList
-        class="lg:col-span-7"
-        columns={2}
-        items={Array.from({ length: 4 }, () => ({ title: '[SIFAT]', text: '[PENJELASAN KEPRIBADIAN DARI BRAND FOUNDATION]' }))}
-      />
     </div>
   </section>
 
@@ -127,7 +104,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <ul class="grid gap-5 grid-cols-2 lg:grid-cols-4 list-none m-0 p-0">
         {team.map((m) => (
           <li class="flex flex-col gap-3">
-            <div class="aspect-square rounded-xl bg-canvas border border-line-subtle grid place-items-center text-ink-quiet">
+            <div class="team-photo">
               <Icon name="users" size={24} label="Foto belum tersedia" />
             </div>
             <div class="flex flex-col">
@@ -140,28 +117,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- Angka kunci dan lokasi -->
+  <section class="section" aria-label="Testimoni pengguna">
+    <div class="container-page">
+      <Quote quote="Willa adalah booking engine baru dengan tampilan yang sederhana dan elegan. Extranet mudah digunakan, dan tim internalnya cepat merespons." name="Ni Kadek Ari Sukartini" role="E-Commerce, Bliss Surfer Hotel, Bali" />
+    </div>
+  </section>
+
+  <!-- Angka kunci -->
   <section class="section" aria-labelledby="fakta-title">
-    <div class="container-page flex flex-col gap-8">
+    <div class="container-page flex flex-col gap-7">
       <Headline id="fakta-title" lead="Trihaka dalam angka." />
       <div class="th-stats">
         {stats.map((s) => <Stat value={s.value} label={s.label} />)}
-      </div>
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-y border-line py-5">
-        <div class="flex gap-3">
-          <Icon name="map-pin" size={20} class="text-ink-secondary mt-[2px]" />
-          <div class="flex flex-col">
-            <h3 class="item-title">Kantor {SITE.city}</h3>
-            <p class="item-text">{SITE.address}</p>
-          </div>
-        </div>
-        <Button href="/kontak" variant="secondary">Lihat Kontak</Button>
       </div>
     </div>
   </section>
 
   <CtaBlock
-    title="Ceritakan bisnis Anda kepada kami."
-    sub="Ceritakan kebutuhan usaha Anda. Kami akan membantu menemukan kombinasi produk atau layanan yang sesuai."
+    variant="split"
+    label="Konsultasi Sekarang"
+    title="Ceritakan sistem yang ingin Anda bangun."
+    sub="Tujuan, pengguna, dan tenggat waktunya. Tim kami akan menghubungi Anda untuk membahas langkah berikutnya."
   />
 </BaseLayout>
+
+<style>
+  .rows > .story-row { padding-block: var(--space-6); }
+  .story-title { margin: 0; font-size: 18px; line-height: 28px; color: var(--ink); }
+  .team-photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--canvas); border: 1px solid var(--line); border-bottom-width: 6px; color: var(--ink-quiet); }
+</style>

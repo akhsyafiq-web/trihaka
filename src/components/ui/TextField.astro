@@ -38,7 +38,7 @@ const describedBy = [hintId, errorId].filter(Boolean).join(' ');
     <div class="th-select-wrap">
       <select id={id} name={name} class="th-input" required={required}
         aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined}>
-        <option value="">Pilih salah satu</option>
+        <option value="">{placeholder ?? 'Pilih salah satu'}</option>
         {options.map((o) => <option value={o.value}>{o.label}</option>)}
       </select>
       <span class="th-chev"><Icon name="chevron-down" size={16} /></span>
