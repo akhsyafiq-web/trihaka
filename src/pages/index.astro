@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BeamBadge from '../components/ui/BeamBadge.astro';
 import Headline from '../components/ui/Headline.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -115,18 +116,21 @@ const solutions = [
   <!-- 1. Hero: Headline display, lalu Showcase dalam panel bergradasi, di atas cahaya buram dan garis vertikal -->
   <section class="hero hero-home" aria-labelledby="hero-title">
     <div class="container-page flex flex-col gap-8">
-      <Headline
-        id="hero-title"
-        size="display"
-        align="center"
-        lead="Teknologi yang tumbuh bersama bisnis Anda."
-        body="Reservasi hotel, kasir, TV Internet, dan absensi karyawan yang saling terhubung. Bila belum ada yang cocok, kami membangunnya."
-      >
-        <Fragment slot="actions">
-          <Button href="/kontak" variant="primary" size="lg">Hubungi Kami</Button>
-          <Button href="#produk" variant="secondary" size="lg">Lihat Produk</Button>
-        </Fragment>
-      </Headline>
+      <div class="flex flex-col items-center gap-5">
+        <BeamBadge text="Sistem hospitality terintegrasi" action="Lihat produk" href="#produk" />
+        <Headline
+          id="hero-title"
+          size="display"
+          align="center"
+          lead="Teknologi yang tumbuh bersama bisnis Anda."
+          body="Reservasi hotel, kasir, TV Internet, dan absensi karyawan yang saling terhubung. Bila belum ada yang cocok, kami membangunnya."
+        >
+          <Fragment slot="actions">
+            <Button href="/kontak" variant="primary" size="lg">Hubungi Kami</Button>
+            <Button href="#produk" variant="secondary" size="lg">Lihat Produk</Button>
+          </Fragment>
+        </Headline>
+      </div>
       <Showcase views={views} label="Pilih produk" ratio="912 / 630" initial="hris" inline eager />
     </div>
   </section>

@@ -1,0 +1,62 @@
+---
+/**
+ * BeamBadge: pil di atas headline hero dengan cahaya lembut yang berganti warna
+ * (acuan: badge hero uistacks.dev). Seluruh pil adalah satu tautan.
+ * Warnanya berganti biru langit, kuning-oranye, lalu ungu. Saat kursor di atas pil, cahaya mengikutinya.
+ * Dengan prefers-reduced-motion, cahaya diam.
+ */
+import Icon from './Icon.astro';
+
+interface Props { text: string; action: string; href: string }
+const { text, action, href } = Astro.props;
+---
+<a class="beam" href={href}>
+  <span class="beam-light" aria-hidden="true"></span>
+  <span class="beam-text">{text}</span>
+  <span class="beam-action">{action}<Icon name="arrow-right" size={16} /></span>
+</a>
+
+<style>
+  .beam {
+    position: relative; isolation: isolate; overflow: hidden; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 4px 12px; max-width: 100%; padding: 6px 16px; border: 1px solid var(--line); border-radius: 9999px;
+    background: var(--page); box-shadow: var(--shadow-card); font-size: 13px; line-height: 20px; color: var(--ink-secondary);
+  }
+  /* Satu pendar tipis di dasar pil; hanya warnanya yang berganti perlahan, pil tetap dominan putih. */
+  .beam-light {
+    position: absolute; z-index: -1; width: 56%; height: 24px; border-radius: 50%; pointer-events: none;
+    left: var(--beam-x, 50%); top: var(--beam-y, 100%); transform: translate(-50%, -50%);
+    transition: left .25s ease-out, top .25s ease-out;
+    background: var(--beam-sky); filter: blur(11px); opacity: .55;
+    animation: beam-warna 9s ease-in-out infinite;
+  }
+  .beam-action { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; border-left: 1px solid var(--line); font-weight: 500; color: var(--ink); }
+  .beam :global(svg) { transition: transform .2s ease; }
+  .beam:hover :global(svg) { transform: translateX(2px); }
+  @keyframes beam-warna {
+    0%, 100% { background-color: var(--beam-sky); }
+    33% { background-color: var(--beam-amber); }
+    66% { background-color: var(--brand); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beam-light { animation: none; transition: none; }
+    .beam :global(svg) { transition: none; }
+  }
+</style>
+
+<script>
+  // Pendar mengikuti kursor; kembali ke dasar pil saat kursor keluar. Dilewati pada reduced motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.beam').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--beam-x', `${e.clientX - r.left}px`);
+        el.style.setProperty('--beam-y', `${e.clientY - r.top}px`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.removeProperty('--beam-x');
+        el.style.removeProperty('--beam-y');
+      });
+    });
+  }
+</script>

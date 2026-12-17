@@ -290,3 +290,7 @@
   .head-band.head-pad { padding: var(--head-pad, 48px); }
   .head-band.head-pad.head-narrow .th-hl { max-width: 720px; }
 }
+/* Layar menengah (tanpa rel samping): beri jarak lebih lega dari tepi. */
+@media (min-width: 480px) and (max-width: 767px) {
+  .flush.container-page > .head-band.head-pad { padding-inline: var(--space-6); }
+}
