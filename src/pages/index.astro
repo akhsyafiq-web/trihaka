@@ -51,8 +51,10 @@ const views = products.map((p, i) => {
     title: p.name,
     caption: id === 'hris' ? 'Urus penjadwalan, absensi, hingga payroll di satu tempat.' : p.headline,
     slot: p.shot,
-    src: id === 'hris' ? '/home/hero-hris.webp' : `/home/stage-${id}.webp`,
+    // Foto lobi menjadi latar; tampilan produk digambar oleh Lottie di atasnya.
+    src: '/home/hero-lobby.webp',
     alt: `Contoh tampilan ${p.name}`,
+    lottie: `/home/lottie/${id}.json`,
   };
 });
 
@@ -79,7 +81,7 @@ const tour = [
   ]),
   chapter('iptv', 'IPTV', 'IPTV.', 'Layar interaktif untuk ruang publik, ruang rapat, dan ruang privat.', [
     { text: 'Untuk ruang publik dan rapat, pengumuman dan jadwal ruang di layar bersama.', alt: 'Jadwal dan pengumuman ruang rapat', w: 331, h: 232, top: 66 },
-    { text: 'Tracking pesanan dari dapur dan kasir, agar proses penjualan dan manajemen stok berjalan bersama.', alt: 'Penjualan tercatat dan status stok toko', w: 297, h: 247, top: 42 },
+    { text: 'Susun komponen visual IPTV agar menarik dan interaktif sesuai preferensi hospitality Anda.', alt: 'Menyusun komponen layar IPTV di kanvas template', w: 418, h: 218, top: 66 },
   ]),
   chapter('hris', 'HRIS', 'HRIS.', 'Absensi, cuti, dan jadwal shift karyawan hospitality, dari ponsel masing-masing.', [
     { text: 'Shift terjadwal dengan catatan kehadiran mudah dari ponsel karyawan.', alt: 'Shift hari ini dan check in presensi dengan wajah dan lokasi', w: 310, h: 309, top: 25 },
@@ -131,7 +133,7 @@ const solutions = [
           </Fragment>
         </Headline>
       </div>
-      <Showcase views={views} label="Pilih produk" ratio="912 / 630" initial="hris" inline eager />
+      <Showcase views={views} label="Pilih produk" ratio="912 / 630" initial="hris" inline autoplay eager />
     </div>
   </section>
 

@@ -15,6 +15,8 @@ export interface ShowcaseView {
   slot: string;
   src?: string;
   alt?: string;
+  /** Animasi Lottie (JSON) yang diputar di atas gambar. Gambar menjadi poster sampai animasi siap. */
+  lottie?: string;
 }
 interface Props {
   views: readonly ShowcaseView[];
@@ -23,16 +25,18 @@ interface Props {
   eager?: boolean;
   /** Tab dan caption dalam satu baris di dalam panel (hero Beranda). */
   inline?: boolean;
+  /** Geser otomatis ke tab berikutnya saat animasi selesai (tab tanpa animasi: setelah 6 detik). Berhenti saat pengguna memilih tab. */
+  autoplay?: boolean;
   /** Nilai tampilan yang aktif saat dimuat. */
   initial?: string;
   class?: string;
 }
-const { views, ratio = '16 / 9', label = 'Pilih tampilan', eager = false, inline = false, initial, class: className } = Astro.props;
+const { views, ratio = '16 / 9', label = 'Pilih tampilan', eager = false, inline = false, autoplay = false, initial, class: className } = Astro.props;
 const active = initial ?? views[0]?.value;
 const multi = views.length > 1;
 const captions = views.filter((v) => v.caption);
 ---
-<figure class:list={['th-show m-0', inline && 'th-show-inline', className]} data-showcase>
+<figure class:list={['th-show m-0', inline && 'th-show-inline', className]} data-showcase data-autoplay={autoplay ? '' : undefined}>
   <div class="th-show-panel">
     {views.map((v, i) => (
       <div class="th-show-shot" style={`--ratio: ${ratio}`} data-view={v.value} hidden={v.value !== active}>
@@ -41,6 +45,7 @@ const captions = views.filter((v) => v.caption);
         ) : (
           <span class="th-slot" role="img" aria-label={`Tempat tangkapan layar ${v.slot}`}>[TANGKAPAN LAYAR {v.slot.toUpperCase()}]</span>
         )}
+        {v.lottie && <div class="th-lottie" data-lottie={v.lottie} aria-hidden="true"></div>}
       </div>
     ))}
     {inline ? (
@@ -53,7 +58,7 @@ const captions = views.filter((v) => v.caption);
           </div>
         )}
         {captions.map((v) => (
-          <p class="th-show-cap" data-view={v.value} hidden={v.value !== active} aria-live={multi ? 'polite' : undefined}>
+          <p class="th-show-cap" data-view={v.value} hidden={v.value !== active} aria-live={multi && !autoplay ? 'polite' : undefined}>
             <b>{v.title}.</b> {v.caption}
           </p>
         ))}
@@ -67,25 +72,29 @@ const captions = views.filter((v) => v.caption);
     )}
   </div>
   {!inline && captions.map((v, i) => (
-    <figcaption class="th-show-cap" data-view={v.value} hidden={v.value !== active} aria-live={multi ? 'polite' : undefined}>
+    <figcaption class="th-show-cap" data-view={v.value} hidden={v.value !== active} aria-live={multi && !autoplay ? 'polite' : undefined}>
       <b>{v.title}.</b> {v.caption}
     </figcaption>
   ))}
 </figure>
 
 <style is:global>
+  .th-show-shot { position: relative; }
+  .th-lottie { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
+  .th-lottie.is-ready { opacity: 1; }
+  .th-lottie svg { display: block; width: 100%; height: 100%; }
   /* Varian hero Beranda: panel bergradasi tipis, tab dan caption satu baris. */
   .th-show-inline { max-width: 962px; margin-inline: auto; width: 100%; }
   .th-show-inline .th-show-panel {
     padding: 24px; gap: 24px; border-radius: var(--radius-2xl); border: 1px solid var(--line-subtle);
-    background: linear-gradient(250deg, color-mix(in srgb, var(--brand-soft) 60%, transparent), color-mix(in srgb, var(--page) 70%, transparent) 48%, color-mix(in srgb, var(--brand-soft) 60%, transparent));
-    backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--page) 28%, transparent); border-color: color-mix(in srgb, var(--page) 70%, transparent);
+    backdrop-filter: blur(12px);
   }
   .th-show-inline .th-show-shot { border-radius: 17px; }
   .th-show-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .th-show-inline .th-seg { flex: none; background: var(--canvas); }
   .th-show-inline .th-seg button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-xs); }
-  .th-show-row .th-show-cap { text-align: left; max-width: 30em; }
+  .th-show-row .th-show-cap { text-align: left; max-width: 30em; color: var(--ink-secondary); }
   @media (max-width: 767px) {
     .th-show-inline .th-show-panel { padding: 12px; gap: 16px; }
     .th-show-row { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -94,16 +103,119 @@ const captions = views.filter((v) => v.caption);
 </style>
 
 <script>
+  // Lottie dimuat malas: hanya saat tampilannya aktif dan terlihat, dan gambar di bawahnya menjadi latar.
+  // Bila pengguna meminta gerak dikurangi, hanya satu bingkai diam yang ditampilkan.
+  type Anim = { play(): void; pause(): void; goToAndPlay(v: number, frame?: boolean): void; goToAndStop(v: number, frame?: boolean): void; totalFrames: number; addEventListener(n: string, cb: () => void): void };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DWELL_MS = 6000;
+  const players = new WeakMap<HTMLElement, Anim>();
+  const loading = new WeakSet<HTMLElement>();
+  const visible = new WeakMap<HTMLElement, boolean>();
+
+  async function start(el: HTMLElement) {
+    if (loading.has(el)) return;
+    loading.add(el);
+    try {
+      const [{ default: lottie }, data] = await Promise.all([
+        import('lottie-web/build/player/lottie_light'),
+        fetch(el.dataset.lottie!).then((r) => r.json()),
+      ]);
+      const anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false, animationData: data, rendererSettings: { preserveAspectRatio: 'xMidYMid slice' } }) as unknown as Anim;
+      players.set(el, anim);
+      anim.addEventListener('DOMLoaded', () => {
+        // Gerak dikurangi: tampilkan bingkai saat tampilan produk sudah lengkap.
+        if (reduce) anim.goToAndStop(Math.floor(anim.totalFrames * 0.75), true);
+        el.classList.add('is-ready');
+      });
+      // Satu putaran selesai: beri tahu showcase agar bisa lanjut ke tab berikutnya.
+      anim.addEventListener('loopComplete', () => el.dispatchEvent(new CustomEvent('lottie-loop', { bubbles: true })));
+      sync(el);
+    } catch {
+      // Gagal dimuat: tab ini diperlakukan sebagai tab tanpa animasi agar geser otomatis tidak macet.
+      el.dispatchEvent(new CustomEvent('lottie-error', { bubbles: true }));
+      el.remove();
+    }
+  }
+
+  function sync(el: HTMLElement) {
+    const shot = el.closest<HTMLElement>('.th-show-shot')!;
+    const on = !shot.hidden && visible.get(el);
+    if (on) { start(el); if (!reduce) players.get(el)?.play(); } else players.get(el)?.pause();
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const el = e.target as HTMLElement;
+      visible.set(el, e.isIntersecting);
+      sync(el);
+    });
+  });
+  document.querySelectorAll<HTMLElement>('.th-lottie').forEach((el) => io.observe(el));
+
   document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
-    const buttons = root.querySelectorAll<HTMLButtonElement>('.th-seg button');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.th-seg button')];
+    // Geser otomatis tidak berjalan bila pengguna meminta gerak dikurangi (WCAG 2.2.2).
+    let auto = root.hasAttribute('data-autoplay') && !reduce && buttons.length > 1;
+    let held = false;
+    let inView = true;
+    let timer: number | undefined;
+
+    const current = () => buttons.find((b) => b.getAttribute('aria-pressed') === 'true')!;
+    const lottieOf = (value?: string) => root.querySelector<HTMLElement>(`.th-show-shot[data-view="${value}"] .th-lottie`);
+
+    function select(btn: HTMLButtonElement, restart = false) {
+      const value = btn.dataset.view;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      root.querySelectorAll<HTMLElement>('.th-show-shot, .th-show-cap').forEach((el) => {
+        el.hidden = el.dataset.view !== value;
+      });
+      root.querySelectorAll<HTMLElement>('.th-lottie').forEach((el) => {
+        visible.set(el, !el.closest<HTMLElement>('.th-show-shot')!.hidden);
+        sync(el);
+      });
+      if (restart) players.get(lottieOf(value)!)?.goToAndPlay(0, true);
+      schedule();
+    }
+
+    function next() {
+      const i = buttons.indexOf(current());
+      select(buttons[(i + 1) % buttons.length], true);
+    }
+
+    // Tab tanpa animasi menunggu DWELL_MS; tab beranimasi lanjut lewat event lottie-loop.
+    function schedule() {
+      clearTimeout(timer);
+      if (!auto || lottieOf(current().dataset.view)) return;
+      timer = window.setTimeout(() => (held || !inView ? schedule() : next()), DWELL_MS);
+    }
+
+    root.addEventListener('lottie-error', () => queueMicrotask(schedule));
+
+    root.addEventListener('lottie-loop', (e) => {
+      if (!auto || held || !inView) return;
+      if ((e.target as HTMLElement) === lottieOf(current().dataset.view)) next();
+    });
+
+    // Pengguna memilih tab sendiri: geser otomatis berhenti, caption kembali diumumkan pembaca layar.
     buttons.forEach((btn) =>
       btn.addEventListener('click', () => {
-        const value = btn.dataset.view;
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        root.querySelectorAll<HTMLElement>('.th-show-shot, .th-show-cap').forEach((el) => {
-          el.hidden = el.dataset.view !== value;
-        });
+        if (auto) {
+          auto = false;
+          clearTimeout(timer);
+          root.querySelectorAll('.th-show-cap').forEach((c) => c.setAttribute('aria-live', 'polite'));
+        }
+        select(btn);
       }),
     );
+
+    if (auto) {
+      new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(root);
+      const hold = (v: boolean) => () => (held = v);
+      root.addEventListener('pointerenter', hold(true));
+      root.addEventListener('pointerleave', hold(false));
+      root.addEventListener('focusin', hold(true));
+      root.addEventListener('focusout', hold(false));
+      schedule();
+    }
   });
 </script>

@@ -4,14 +4,22 @@
  * kartu modul di atas latar titik, menempel pada rel. `flip` menukar posisi panel besar.
  * Gambar masih contoh dari desain (docs/TODO-konten.md).
  */
-interface Props { name: string; src: string; flip?: boolean }
-const { name, src, flip = false } = Astro.props;
+interface Props { id: string; name: string; flip?: boolean }
+const { id, name, flip = false } = Astro.props;
+
+const ALT: Record<string, [string, string, string]> = {
+  willa: ['halaman pemesanan kamar di situs hotel', 'status kamar, reservasi, dan tagihan tamu tersinkron di Willa PMS', 'memilih bagian situs hotel yang akan diterbitkan'],
+  navapos: ['layar pesanan kasir', 'pesanan dari meja lewat kode QR', 'persediaan berkurang setelah penjualan'],
+  hris: ['laporan eksekutif karyawan', 'absensi dengan wajah dan lokasi', 'absensi dan cuti menjadi dasar payroll'],
+  iptv: ['pengelolaan channel televisi', 'pengumuman dan layanan di layar ruang', 'memilih saluran dan konten'],
+};
+const [main, first, second] = ALT[id];
 ---
 <div class:list={['peek', flip && 'peek-flip']}>
-  <img class="peek-main" src={src} width="662" height="614" loading="lazy" decoding="async" alt={`Contoh tampilan ${name}: kartu status kamar, reservasi, dan tagihan tamu.`} />
+  <img class="peek-main" src={`/produk/peek-${id}.webp`} width="662" height="614" loading="lazy" decoding="async" alt={`Contoh tampilan ${name}: ${main}.`} />
   <div class="peek-side">
-    <img src="/produk/modul.webp" width="536" height="307" loading="lazy" decoding="async" alt="Contoh modul: memilih bagian situs hotel yang akan diterbitkan." />
-    <img src="/produk/modul.webp" width="536" height="307" loading="lazy" decoding="async" alt="" />
+    <img src={`/produk/peek-${id}-1.webp`} width="536" height="308" loading="lazy" decoding="async" alt={`Contoh modul: ${first}.`} />
+    <img src={`/produk/peek-${id}-2.webp`} width="536" height="308" loading="lazy" decoding="async" alt={`Contoh modul: ${second}.`} />
   </div>
 </div>
 

@@ -40,7 +40,6 @@ const others = NAV.products.filter((p) => p.dot !== current);
           </span>
           <span class="hub-node-desc">{p.desc}</span>
           {notes[p.dot] && <span class="hub-node-note">{notes[p.dot]}</span>}
-          <span class="hub-node-go">Lihat {p.name}<Icon name="arrow-right" size={16} /></span>
         </a>
       </li>
     ))}
@@ -66,7 +65,6 @@ const others = NAV.products.filter((p) => p.dot !== current);
   .hub-node-name { font-size: 15px; line-height: 24px; font-weight: 500; color: var(--ink); }
   .hub-node-desc { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
   .hub-node-note { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
-  .hub-node-go { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
 
   @media (max-width: 767px) {
     .hub { align-items: stretch; }

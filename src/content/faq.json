@@ -77,7 +77,7 @@
     "page": [
       "hris",
       "iptv"
-    ],
+    , "willa", "navapos"],
     "q": "Apakah produk ini bisa dipakai tanpa produk Trihaka lain?",
     "a": "Ya. Anda dapat memulai dari satu produk, lalu menambahkan produk lain saat bisnis Anda berkembang."
   },
@@ -132,8 +132,8 @@
     "page": [
       "hris",
       "iptv"
-    ],
+    , "willa", "navapos"],
     "q": "Bagaimana cara melihat demo?",
-    "a": "Pilih Jadwalkan Demo atau hubungi kami lewat WhatsApp. Tim kami akan mengatur waktu demo bersama Anda."
+    "a": "Hubungi kami lewat halaman Kontak atau WhatsApp. Tim kami akan mengatur waktu demo bersama Anda."
   }
 ]

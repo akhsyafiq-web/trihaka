@@ -60,7 +60,7 @@ const facts = [
 <section class="section peek-sec" aria-labelledby="sekilas-title">
   <div class="container-page flush">
     <div class="head-band"><Headline id="sekilas-title" lead={`Sekilas ${page.name}.`} rest="Tampilan utama dan beberapa modulnya." /></div>
-    <ProductPeek name={page.name} src={`/produk/${page.id}.webp`} flip={page.id === 'navapos' || page.id === 'hris'} />
+    <ProductPeek id={page.id} name={page.name} flip={page.id === 'navapos' || page.id === 'hris'} />
   </div>
 </section>
 

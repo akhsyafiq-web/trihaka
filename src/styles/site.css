@@ -234,7 +234,10 @@
 .foot-consent:hover { color: var(--ink); }
 
 /* ---------- Beranda (Figma "Home - Main Page") ---------- */
-.hero-home { background: url('/home/hero-bg.webp') center bottom / max(100%, 1440px) auto no-repeat; }
+.hero-home { overflow: hidden; background: var(--page) url('/home/hero-bg-glass.webp') calc(50% - 27px) bottom / max(2362px, 100%) auto no-repeat; }
+@media (max-width: 1023px) { .hero-home { background-size: auto 100%; background-position: 62% bottom; } }
+/* Navbar Beranda: garis tegak di tepi kolom 1200px, mengikuti Figma. */
+body:has(.hero-home) .site-header .th-nav { border-inline: 1px solid var(--line); }
 .flush.container-page { padding-inline: 0; }
 @media (max-width: 767px) { .flush.container-page > :not(.hatch, .cta-split-row, .tour) { padding-inline: var(--space-4); } }
 .hatch { height: 96px; background: repeating-linear-gradient(135deg, transparent 0 9px, var(--canvas-deep) 9px 10px); opacity: .7; }
