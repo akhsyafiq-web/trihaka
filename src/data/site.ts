@@ -46,6 +46,13 @@ export const NAV = {
     { name: 'IPTV', href: '/produk/iptv', icon: 'tv', dot: 'iptv', desc: 'Televisi berbasis internet untuk hotel dan rumah sakit.' },
     { name: 'HRIS', href: '/produk/hris', icon: 'users', dot: 'hris', desc: 'Absensi, cuti, shift, dan payroll karyawan.' },
   ],
+  services: [
+    { name: 'Website', href: '/layanan#website', icon: 'code' },
+    { name: 'CMS', href: '/layanan#cms', icon: 'layout-template' },
+    { name: 'Admin tool', href: '/layanan#admin', icon: 'layout-dashboard' },
+    { name: 'IoT', href: '/layanan#iot', icon: 'cpu' },
+    { name: 'UI/UX', href: '/layanan#uiux', icon: 'pen-tool' },
+  ],
   links: [
     { name: 'Layanan', href: '/layanan' },
     { name: 'Tentang Kami', href: '/tentang' },

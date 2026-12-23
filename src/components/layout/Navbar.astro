@@ -34,15 +34,29 @@ const isProduk = path.startsWith('/produk');
           <Icon name="chevron-down" size={14} class="nav-chev" />
         </button>
         <div id="mega-produk" class="mega" hidden data-mega>
-          {NAV.products.map((p) => (
-            <a href={p.href} class="mega-item" aria-current={path === p.href ? 'page' : undefined}>
-              <IconTile name={p.icon} />
-              <span class="flex flex-col gap-1">
-                <span class="mega-item-name">{p.name}</span>
-                <span class="mega-item-desc">{p.desc}</span>
-              </span>
-            </a>
-          ))}
+          <div class="mega-col mega-products">
+            <p class="mega-title">Produk</p>
+            <div class="mega-grid">
+              {NAV.products.map((p) => (
+                <a href={p.href} class="mega-item" aria-current={path === p.href ? 'page' : undefined}>
+                  <img class="mega-thumb" src={`/nav/${p.dot}.webp`} width="112" height="72" alt="" loading="lazy" decoding="async" />
+                  <span class="flex flex-col gap-1">
+                    <span class="mega-item-name">{p.name}</span>
+                    <span class="mega-item-desc">{p.desc}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div class="mega-col">
+            <p class="mega-title">Layanan pengembangan</p>
+            {NAV.services.map((sv) => (
+              <a href={sv.href} class="mega-item mega-service">
+                <Icon name={sv.icon} size={20} />
+                <span class="mega-item-name">{sv.name}</span>
+              </a>
+            ))}
+          </div>
           <div class="mega-foot">
             <span>Satu ekosistem untuk hotel, F&B, ritel, dan rumah sakit.</span>
             <a href="/#produk" class="th-btn th-btn-link th-btn-sm">
@@ -106,8 +120,33 @@ const isProduk = path.startsWith('/produk');
       if (!toggle || !panel) return;
       toggle.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
+      if (!open) openedByHover = false;
     };
-    toggle?.addEventListener('click', () => setMega(toggle.getAttribute('aria-expanded') !== 'true'));
+    const isOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
+    // Dengan mouse, panel juga terbuka saat disorot. Jeda tutup memberi waktu kursor pindah ke panel.
+    let closing: number | undefined;
+    let openedByHover = false;
+    const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+    [toggle, panel].forEach((el) => {
+      el?.addEventListener('pointerenter', () => {
+        if (!hoverable.matches) return;
+        clearTimeout(closing);
+        if (!isOpen()) {
+          openedByHover = true;
+          setMega(true);
+        }
+      });
+      el?.addEventListener('pointerleave', () => {
+        if (!hoverable.matches) return;
+        closing = window.setTimeout(() => setMega(false), 200);
+      });
+    });
+    toggle?.addEventListener('click', () => {
+      // Klik setelah panel terbuka karena sorotan tidak langsung menutupnya lagi.
+      setMega(openedByHover ? true : !isOpen());
+      openedByHover = false;
+    });
+    panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMega(false)));
     document.addEventListener('click', (e) => {
       if (panel && !panel.hidden && !toggle?.contains(e.target as Node) && !panel.contains(e.target as Node)) setMega(false);
     });
